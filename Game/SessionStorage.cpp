@@ -250,11 +250,7 @@ void GameSessionLogic::ProcessReward(Engine& Runtime, GameValue Self)
 	const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
 	const GameValue Level = Runtime.At(Runtime.Field(Hero, FieldId::BattleActorProgressValues), 0);
 
-	switch (RewardIndex)
-	{
-	case 0:
-	case 1:
-	case 2:
+	if (RewardIndex == 0 || RewardIndex == 1 || RewardIndex == 2)
 	{
 		GameValue Coins = RewardRules::SmallPurse;
 
@@ -270,18 +266,14 @@ void GameSessionLogic::ProcessReward(Engine& Runtime, GameValue Self)
 
 		const GameValue Wallet = Runtime.Field(Hero, FieldId::HeroStatsWallet);
 		Runtime.SetAt(Wallet, 0, IntMath::Add(Runtime.At(Wallet, 0), Coins));
-		break;
 	}
-	case 3:
-	case 4:
+	else if (RewardIndex == 3 || RewardIndex == 4)
+	{
 		GrantRewardLevels(Runtime, Self, Hero, Level, RewardIndex == 4);
-		break;
-	case 5:
-	case 6:
+	}
+	else if (RewardIndex == 5 || RewardIndex == 6)
+	{
 		GrantStageEquipment(Runtime, Self);
-		break;
-	default:
-		break;
 	}
 
 	SaveProgress(Runtime, Self);
@@ -561,17 +553,16 @@ void GameSessionLogic::SaveProgress(Engine& Runtime, GameValue Self)
 		NumberIndex = IntMath::Add(NumberIndex, 1);
 	}
 
-	switch (int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex)))
+	const int RewardIndex = int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex));
+
+	if (RewardIndex == 0 || RewardIndex == 1 || RewardIndex == 2)
 	{
-	case 0:
-	case 1:
-	case 2:
 		Runtime.SetAt(SaveProgressCells,
 			505,
 			Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::HeroStatsWallet), 0));
-		break;
-	case 3:
-	case 4:
+	}
+	else if (RewardIndex == 3 || RewardIndex == 4)
+	{
 		Runtime.SetAt(SaveProgressCells,
 			496,
 			Runtime.At(
@@ -592,9 +583,8 @@ void GameSessionLogic::SaveProgress(Engine& Runtime, GameValue Self)
 		Runtime.SetAt(SaveProgressCells,
 			504,
 			Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHudValues), 0));
-		break;
-	case 5:
-	case 6:
+	}
+	else if (RewardIndex == 5 || RewardIndex == 6)
 	{
 		Runtime.SetAt(SaveProgressCells,
 			499,
@@ -667,11 +657,6 @@ void GameSessionLogic::SaveProgress(Engine& Runtime, GameValue Self)
 			Runtime.SetAt(
 				SaveProgressCells, Index4, Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardStatus), Index11));
 		}
-
-		break;
-	}
-	default:
-		break;
 	}
 
 	GameValue Index12 = 1;
@@ -910,17 +895,25 @@ void GameSessionLogic::GrantStageEquipment(Engine& Runtime, GameValue Self)
 
 		switch (Runtime.At(Definition, 2))
 		{
-		case 21:
-			TriggerEvent(Runtime, Self, 99);
-			break;
-		case 23:
-			TriggerEvent(Runtime, Self, 101);
-			break;
-		case 25:
-			TriggerEvent(Runtime, Self, 109);
-			break;
-		default:
-			break;
+			case 21:
+			{
+				TriggerEvent(Runtime, Self, 99);
+				break;
+			}
+			case 23:
+			{
+				TriggerEvent(Runtime, Self, 101);
+				break;
+			}
+			case 25:
+			{
+				TriggerEvent(Runtime, Self, 109);
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		const GameValue Slot = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 78);

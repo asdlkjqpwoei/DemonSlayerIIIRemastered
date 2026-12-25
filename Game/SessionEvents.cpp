@@ -506,13 +506,75 @@ void GameSessionLogic::HandleDialogInput(Engine& Runtime, GameValue Self, GameVa
 			Runtime.At(MenuSelection, Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage))),
 			0))))
 	{
-	case 0:
-	{
-		if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 0)
+		case 0:
+		{
+			if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 0)
+			{
+				if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 34) > 0)
+				{
+					Runtime.SetField(Self, FieldId::GameSessionDialogState, 1);
+				}
+				else
+				{
+					const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
+					Runtime.SetAt(EquipmentValues,
+						10,
+						int16_t(DrawingContextLogic::RandomBelow(
+							Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
+					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 16, int16_t(44));
+					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 37);
+					Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
+				}
+			}
+			else
+			{
+				if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 1)
+				{
+					const GameValue RecordStorage = Runtime.New(Kind::RecordStorage);
+					RecordStorageLogic::InitializeRecordStorage(
+						Runtime, RecordStorage, Runtime.Field(Self, FieldId::ProgressDataDialogStoreName));
+					const GameValue Read = RecordStorageLogic::Read(Runtime, RecordStorage, 1);
+					const GameValue Bytes = Runtime.Array(Kind::ArrayOfByte, Runtime.Length(Read));
+
+					Runtime.SetAt(Bytes, 0, int8_t(-1));
+					RecordStorageLogic::Write(Runtime, RecordStorage, 1, Bytes, 0, Runtime.Length(Bytes));
+					RecordStorageLogic::Close(Runtime, RecordStorage);
+					const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+					Runtime.SetAt(Counters, 34, int16_t(int16_t(Runtime.At(Bytes, 0))));
+					const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
+					Runtime.SetAt(EquipmentValues,
+						10,
+						int16_t(DrawingContextLogic::RandomBelow(
+							Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
+					Runtime.SetField(Self, FieldId::GameSessionDialogObject, 0);
+					Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
+
+					if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 34) < 0)
+					{
+						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 16, int16_t(44));
+						DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 37);
+					}
+					else
+					{
+						DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 32);
+					}
+				}
+			}
+
+			break;
+		}
+		case 1:
 		{
 			if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 34) > 0)
 			{
-				Runtime.SetField(Self, FieldId::GameSessionDialogState, 1);
+				const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
+				Runtime.SetAt(EquipmentValues,
+					10,
+					int16_t(
+						DrawingContextLogic::RandomBelow(Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
+				Runtime.SetField(Self, FieldId::GameSessionDialogObject, 0);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 32);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
 			}
 			else
 			{
@@ -525,92 +587,42 @@ void GameSessionLogic::HandleDialogInput(Engine& Runtime, GameValue Self, GameVa
 				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 37);
 				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
 			}
+
+			break;
 		}
-		else
+		case 2:
 		{
-			if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 1)
-			{
-				const GameValue RecordStorage = Runtime.New(Kind::RecordStorage);
-				RecordStorageLogic::InitializeRecordStorage(
-					Runtime, RecordStorage, Runtime.Field(Self, FieldId::ProgressDataDialogStoreName));
-				const GameValue Read = RecordStorageLogic::Read(Runtime, RecordStorage, 1);
-				const GameValue Bytes = Runtime.Array(Kind::ArrayOfByte, Runtime.Length(Read));
-
-				Runtime.SetAt(Bytes, 0, int8_t(-1));
-				RecordStorageLogic::Write(Runtime, RecordStorage, 1, Bytes, 0, Runtime.Length(Bytes));
-				RecordStorageLogic::Close(Runtime, RecordStorage);
-				const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-				Runtime.SetAt(Counters, 34, int16_t(int16_t(Runtime.At(Bytes, 0))));
-				const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
-				Runtime.SetAt(EquipmentValues,
-					10,
-					int16_t(
-						DrawingContextLogic::RandomBelow(Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
-				Runtime.SetField(Self, FieldId::GameSessionDialogObject, 0);
-				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
-
-				if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 34) < 0)
-				{
-					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 16, int16_t(44));
-					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 37);
-				}
-				else
-				{
-					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 32);
-				}
-			}
+			GameSessionLogic::StopMusic(Runtime, Self);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 66, int16_t(0));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 67, int16_t(2));
+			GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
+			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 4);
+			break;
 		}
-
-		break;
-	}
-	case 1:
-	{
-		if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 34) > 0)
+		case 3:
 		{
-			const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
-			Runtime.SetAt(EquipmentValues,
-				10,
-				int16_t(DrawingContextLogic::RandomBelow(Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
-			Runtime.SetField(Self, FieldId::GameSessionDialogObject, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 32);
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
+			GameSessionLogic::StopMusic(Runtime, Self);
+			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
+			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 5);
+			break;
 		}
-		else
+		case 6:
 		{
-			const GameValue EquipmentValues = Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
-			Runtime.SetAt(EquipmentValues,
-				10,
-				int16_t(DrawingContextLogic::RandomBelow(Runtime, RandomRules::GameSessionHandleDialogInputChoices)));
-			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 16, int16_t(44));
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 37);
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
+			GameSessionLogic::StopMusic(Runtime, Self);
+			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
+			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 3);
+			break;
 		}
-
-		break;
-	}
-	case 2:
-		GameSessionLogic::StopMusic(Runtime, Self);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 66, int16_t(0));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 67, int16_t(2));
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 4);
-		break;
-	case 3:
-		GameSessionLogic::StopMusic(Runtime, Self);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 5);
-		break;
-	case 6:
-		GameSessionLogic::StopMusic(Runtime, Self);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 3);
-		break;
-	case 7:
-		GameCanvasLogic::RequestExit(Runtime, Runtime.Field(Self, FieldId::GameSessionCanvas));
-		break;
-	default:
-		break;
+		case 7:
+		{
+			GameCanvasLogic::RequestExit(Runtime, Runtime.Field(Self, FieldId::GameSessionCanvas));
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	GameSessionLogic::StopMusic(Runtime, Self);
@@ -731,281 +743,288 @@ void GameSessionLogic::HandleScoreInput(
 
 	switch (int(Selection))
 	{
-	case 40:
-	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+		case 40:
 		{
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 1);
-			const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
-			Runtime.SetAt(DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 41);
-		}
-
-		break;
-	}
-	case 41:
-	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 ||
-			GameSessionLogic::IsHeld(Runtime, Self, 53) == 1)
-		{
-			Runtime.SetField(
-				Self, FieldId::GameSessionScoreText, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
-			const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
-			Runtime.SetAt(DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 45);
-		}
-
-		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
-		{
-			Matches = 1;
-		}
-
-		break;
-	}
-	case 43:
-	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 ||
-			GameSessionLogic::IsHeld(Runtime, Self, 53) == 1)
-		{
-			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-			GameCanvasLogic::HandleExternalText(
-				Runtime, Canvas, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
-			GameSessionLogic::StopMusic(Runtime, Self);
-		}
-
-		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
-		{
-			Matches = 1;
-		}
-
-		break;
-	}
-	case 44:
-	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
-		{
-			Matches = 1;
-		}
-
-		break;
-	}
-	case 45:
-	{
-		if (Runtime.Field(Self, FieldId::GameSessionScoreConfirmed) != 0)
-		{
-			switch (int(KeyCode))
-			{
-			case 42:
-			{
-				if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) <= 1)
-				{
-					Runtime.SetField(Self,
-						FieldId::GameSessionScoreText,
-						Runtime.Substring(Runtime.Field(Self, FieldId::GameSessionScoreText), 0, 0));
-				}
-				else
-				{
-					const GameValue ScoreText = Runtime.Field(Self, FieldId::GameSessionScoreText);
-					Runtime.SetField(Self,
-						FieldId::GameSessionScoreText,
-						Runtime.Substring(ScoreText,
-							0,
-							IntMath::Subtract(
-								Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)), 1)));
-				}
-
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 48:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(
-						Runtime.AppendText(TextBuilder, Runtime.Intern(GameMessages::GameCanvasFormatTimePartLabel))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 49:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 50:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel2))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 51:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel3))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 52:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel4))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 53:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel5))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 54:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel6))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 55:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel7))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 56:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel8))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			case 57:
-			{
-				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-				const GameValue TextBuilder =
-					Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.FinishText(Runtime.AppendText(
-						TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel9))));
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-				break;
-			}
-			default:
-				break;
-			}
-
-			if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) > 13)
-			{
-				Runtime.SetField(Self,
-					FieldId::GameSessionScoreText,
-					Runtime.Substring(Runtime.Field(Self, FieldId::GameSessionScoreText), 0, 13));
-			}
-
-			if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1)
-			{
-				if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) == 0)
-				{
-					Runtime.SetField(Self,
-						FieldId::GameSessionScoreText,
-						Runtime.Intern(GameMessages::GameCanvasFormatTimePartLabel));
-				}
-
-				if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) == 33 ||
-					Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) == 34)
-				{
-					Runtime.SetField(Self, FieldId::GameSessionScoreEditing, 0);
-					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-					Runtime.SetAt(
-						MenuSelections, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMenuSelections), 0));
-					Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 46);
-				}
-
-				Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
-			}
-
 			if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
 			{
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 1);
 				const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
 				Runtime.SetAt(
 					DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
 				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 41);
-				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 0);
 			}
-		}
 
-		break;
-	}
-	case 46:
-	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+			break;
+		}
+		case 41:
 		{
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 2);
-			const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
-			Runtime.SetAt(DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
-			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 43);
-		}
+			if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 ||
+				GameSessionLogic::IsHeld(Runtime, Self, 53) == 1)
+			{
+				Runtime.SetField(
+					Self, FieldId::GameSessionScoreText, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
+				const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
+				Runtime.SetAt(
+					DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 45);
+			}
 
-		break;
-	}
-	default:
-		break;
+			if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+			{
+				Matches = 1;
+			}
+
+			break;
+		}
+		case 43:
+		{
+			if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 ||
+				GameSessionLogic::IsHeld(Runtime, Self, 53) == 1)
+			{
+				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+				GameCanvasLogic::HandleExternalText(
+					Runtime, Canvas, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
+				GameSessionLogic::StopMusic(Runtime, Self);
+			}
+
+			if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+			{
+				Matches = 1;
+			}
+
+			break;
+		}
+		case 44:
+		{
+			if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+			{
+				Matches = 1;
+			}
+
+			break;
+		}
+		case 45:
+		{
+			if (Runtime.Field(Self, FieldId::GameSessionScoreConfirmed) != 0)
+			{
+				switch (int(KeyCode))
+				{
+					case 42:
+					{
+						if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) <= 1)
+						{
+							Runtime.SetField(Self,
+								FieldId::GameSessionScoreText,
+								Runtime.Substring(Runtime.Field(Self, FieldId::GameSessionScoreText), 0, 0));
+						}
+						else
+						{
+							const GameValue ScoreText = Runtime.Field(Self, FieldId::GameSessionScoreText);
+							Runtime.SetField(Self,
+								FieldId::GameSessionScoreText,
+								Runtime.Substring(ScoreText,
+									0,
+									IntMath::Subtract(
+										Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)), 1)));
+						}
+
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 48:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameCanvasFormatTimePartLabel))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 49:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 50:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel2))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 51:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel3))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 52:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel4))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 53:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel5))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 54:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel6))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 55:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel7))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 56:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel8))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					case 57:
+					{
+						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+						const GameValue TextBuilder =
+							Runtime.AppendText(TextBuffer, Runtime.Field(Self, FieldId::GameSessionScoreText));
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.FinishText(Runtime.AppendText(
+								TextBuilder, Runtime.Intern(GameMessages::GameSessionHandleScoreInputLabel9))));
+						Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+						break;
+					}
+					default:
+					{
+						break;
+					}
+				}
+
+				if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) > 13)
+				{
+					Runtime.SetField(Self,
+						FieldId::GameSessionScoreText,
+						Runtime.Substring(Runtime.Field(Self, FieldId::GameSessionScoreText), 0, 13));
+				}
+
+				if (GameSessionLogic::IsHeld(Runtime, Self, -6) == 1)
+				{
+					if (Runtime.TextLength(Runtime.Field(Self, FieldId::GameSessionScoreText)) == 0)
+					{
+						Runtime.SetField(Self,
+							FieldId::GameSessionScoreText,
+							Runtime.Intern(GameMessages::GameCanvasFormatTimePartLabel));
+					}
+
+					if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) == 33 ||
+						Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) == 34)
+					{
+						Runtime.SetField(Self, FieldId::GameSessionScoreEditing, 0);
+						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+						Runtime.SetAt(
+							MenuSelections, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMenuSelections), 0));
+						Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 46);
+					}
+
+					Runtime.SetField(Self, FieldId::GameSessionLastKey, 0);
+				}
+
+				if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+				{
+					const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
+					Runtime.SetAt(
+						DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
+					Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 41);
+					Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 0);
+				}
+			}
+
+			break;
+		}
+		case 46:
+		{
+			if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+			{
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 2, 2);
+				const GameValue DialogSelection = Runtime.Field(Self, FieldId::GameSessionDialogSelection);
+				Runtime.SetAt(
+					DialogSelection, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0, 43);
+			}
+
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	GameSessionLogic::SetKeyState(Runtime, Self, KeyCode, 0);
@@ -1467,33 +1486,45 @@ void GameSessionLogic::SetTransition(
 
 	switch (int(Transition))
 	{
-	case 0:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
-		break;
-	case 1:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
-		break;
-	case 2:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 16777215);
-		break;
-	case 3:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 16777215);
-		break;
-	case 4:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
-		break;
-	default:
-		break;
+		case 0:
+		{
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 0);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
+			break;
+		}
+		case 1:
+		{
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 0);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
+			break;
+		}
+		case 2:
+		{
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 0);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 16777215);
+			break;
+		}
+		case 3:
+		{
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 0);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 16777215);
+			break;
+		}
+		case 4:
+		{
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 1, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 2, 255);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionOverlayTimers), 3, 0);
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue OverlayTimers2 = Runtime.Field(Self, FieldId::GameSessionOverlayTimers);
@@ -2010,6 +2041,7 @@ void GameSessionLogic::UpdateCamera(Engine& Runtime, GameValue Self, GameValue I
 	GameValue Index2 = 0;
 
 	GameValue IntegerOperand = 0;
+
 	while (true)
 	{
 		const GameValue CameraBounds = Runtime.Field(Self, FieldId::ProgressDataCameraBounds);
@@ -2046,74 +2078,76 @@ void GameSessionLogic::UpdateCamera(Engine& Runtime, GameValue Self, GameValue I
 
 						switch (int(Bits))
 						{
-						case 1:
-						{
-							const GameValue ScaledWorldX2 = IntMath::Multiply(
-								ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-							UpdateCameraSelection =
-								IntMath::Add(ScaledWorldX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-							const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
-							const GameValue ViewHeight = IntMath::Multiply(
-								AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
-							UpdateCameraSelection2 =
-								IntMath::Add(ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							const GameValue ViewWidth = Runtime.Field(Self, FieldId::AnimationLibraryViewWidth);
-							UpdateCameraSelection3 = IntMath::Subtract(ViewWidth,
-								IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryTileWidth), 1));
-							UpdateCameraSelection4 = 4;
-							break;
-						}
-						case 2:
-						{
-							const GameValue ScaledWorldX2 = IntMath::Multiply(
-								ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-							UpdateCameraSelection =
-								IntMath::Add(ScaledWorldX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-							const GameValue ScaledWorldY2 = IntMath::Multiply(
-								ScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
-							UpdateCameraSelection2 = IntMath::Subtract(
-								ScaledWorldY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							const GameValue ViewWidth = Runtime.Field(Self, FieldId::AnimationLibraryViewWidth);
-							UpdateCameraSelection3 = IntMath::Subtract(ViewWidth,
-								IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryTileWidth), 1));
-							UpdateCameraSelection4 = 24;
-							break;
-						}
-						case 4:
-						{
-							UpdateCameraSelection = IntMath::Multiply(
-								ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-							const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
-							const GameValue ViewHeight = IntMath::Multiply(
-								AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
-							UpdateCameraSelection2 =
-								IntMath::Subtract(ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							UpdateCameraSelection3 = 4;
-							const GameValue ViewHeight2 = Runtime.Field(Self, FieldId::AnimationLibraryViewHeight);
-							UpdateCameraSelection4 = IntMath::Subtract(
-								ViewHeight2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							break;
-						}
-						case 8:
-						{
-							const GameValue AdjustedScaledWorldX = IntMath::Add(ScaledWorldX, 1);
-							UpdateCameraSelection =
-								IntMath::Subtract(IntMath::Multiply(AdjustedScaledWorldX,
-													  Runtime.Field(Self, FieldId::AnimationLibraryViewWidth)),
-									4);
-							const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
-							const GameValue ViewHeight = IntMath::Multiply(
-								AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
-							UpdateCameraSelection2 =
-								IntMath::Subtract(ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							UpdateCameraSelection3 = 4;
-							const GameValue ViewHeight2 = Runtime.Field(Self, FieldId::AnimationLibraryViewHeight);
-							UpdateCameraSelection4 = IntMath::Subtract(
-								ViewHeight2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-							break;
-						}
-						default:
-							break;
+							case 1:
+							{
+								const GameValue ScaledWorldX2 = IntMath::Multiply(
+									ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
+								UpdateCameraSelection = IntMath::Add(
+									ScaledWorldX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+								const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
+								const GameValue ViewHeight = IntMath::Multiply(
+									AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
+								UpdateCameraSelection2 =
+									IntMath::Add(ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								const GameValue ViewWidth = Runtime.Field(Self, FieldId::AnimationLibraryViewWidth);
+								UpdateCameraSelection3 = IntMath::Subtract(ViewWidth,
+									IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryTileWidth), 1));
+								UpdateCameraSelection4 = 4;
+								break;
+							}
+							case 2:
+							{
+								const GameValue ScaledWorldX2 = IntMath::Multiply(
+									ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
+								UpdateCameraSelection = IntMath::Add(
+									ScaledWorldX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+								const GameValue ScaledWorldY2 = IntMath::Multiply(
+									ScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
+								UpdateCameraSelection2 = IntMath::Subtract(
+									ScaledWorldY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								const GameValue ViewWidth = Runtime.Field(Self, FieldId::AnimationLibraryViewWidth);
+								UpdateCameraSelection3 = IntMath::Subtract(ViewWidth,
+									IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryTileWidth), 1));
+								UpdateCameraSelection4 = 24;
+								break;
+							}
+							case 4:
+							{
+								UpdateCameraSelection = IntMath::Multiply(
+									ScaledWorldX, Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
+								const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
+								const GameValue ViewHeight = IntMath::Multiply(
+									AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
+								UpdateCameraSelection2 = IntMath::Subtract(
+									ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								UpdateCameraSelection3 = 4;
+								const GameValue ViewHeight2 = Runtime.Field(Self, FieldId::AnimationLibraryViewHeight);
+								UpdateCameraSelection4 = IntMath::Subtract(
+									ViewHeight2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								break;
+							}
+							case 8:
+							{
+								const GameValue AdjustedScaledWorldX = IntMath::Add(ScaledWorldX, 1);
+								UpdateCameraSelection =
+									IntMath::Subtract(IntMath::Multiply(AdjustedScaledWorldX,
+														  Runtime.Field(Self, FieldId::AnimationLibraryViewWidth)),
+										4);
+								const GameValue AdjustedScaledWorldY = IntMath::Add(ScaledWorldY, 1);
+								const GameValue ViewHeight = IntMath::Multiply(
+									AdjustedScaledWorldY, Runtime.Field(Self, FieldId::AnimationLibraryViewHeight));
+								UpdateCameraSelection2 = IntMath::Subtract(
+									ViewHeight, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								UpdateCameraSelection3 = 4;
+								const GameValue ViewHeight2 = Runtime.Field(Self, FieldId::AnimationLibraryViewHeight);
+								UpdateCameraSelection4 = IntMath::Subtract(
+									ViewHeight2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 
 						const GameValue ReadPoseBounds = AnimationLibraryLogic::ReadPoseBounds(
@@ -2145,28 +2179,30 @@ void GameSessionLogic::UpdateCamera(Engine& Runtime, GameValue Self, GameValue I
 						{
 							switch (int(Bits))
 							{
-							case 1:
-							{
-								Index5 = IntMath::Add(Index5, 1);
-								break;
-							}
-							case 2:
-							{
-								Index5 = IntMath::Add(Index5, -1);
-								break;
-							}
-							case 4:
-							{
-								Index4 = IntMath::Add(Index4, -1);
-								break;
-							}
-							case 8:
-							{
-								Index4 = IntMath::Add(Index4, 1);
-								break;
-							}
-							default:
-								break;
+								case 1:
+								{
+									Index5 = IntMath::Add(Index5, 1);
+									break;
+								}
+								case 2:
+								{
+									Index5 = IntMath::Add(Index5, -1);
+									break;
+								}
+								case 4:
+								{
+									Index4 = IntMath::Add(Index4, -1);
+									break;
+								}
+								case 8:
+								{
+									Index4 = IntMath::Add(Index4, 1);
+									break;
+								}
+								default:
+								{
+									break;
+								}
 							}
 
 							GameValue Index6 = 0;
@@ -2244,198 +2280,219 @@ void GameSessionLogic::UpdateCamera(Engine& Runtime, GameValue Self, GameValue I
 												{
 													switch (int(Bits))
 													{
-													case 1:
-													{
-														const GameValue CameraPosition = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue WorldX2 =
-															Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														case 1:
+														{
+															const GameValue CameraPosition = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue WorldX2 = Runtime.Field(
+																Runtime.Field(Self, FieldId::GameSessionHero),
 																FieldId::StageDataWorldX);
-														const GameValue ScaledWorldX2 = Runtime.Divide(WorldX2,
-															Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-														const GameValue ScaledWorldX3 = IntMath::Multiply(ScaledWorldX2,
-															Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-														const GameValue AdjustedScaledWorldX = IntMath::Add(
-															ScaledWorldX3,
-															Runtime.Divide(
-																Runtime.Field(Self, FieldId::AnimationLibraryViewWidth),
-																2));
-														const GameValue PlayerLocations12 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry9 = Runtime.At(PlayerLocations12,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraEntry4 =
-															Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 1));
-														const GameValue PlayerLocations13 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry10 = Runtime.At(
-															PlayerLocations13,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraStep =
-															IntMath::Subtract(UpdateCameraEntry4,
-																Runtime.At(StageIndexEntry10,
-																	IntMath::Add(IntMath::ShiftLeft(Index, 2), 1)));
-														Runtime.SetAt(CameraPosition,
-															0,
-															IntMath::Subtract(AdjustedScaledWorldX,
-																IntMath::Multiply(UpdateCameraStep,
+															const GameValue ScaledWorldX2 = Runtime.Divide(WorldX2,
+																Runtime.Field(
+																	Self, FieldId::AnimationLibraryViewWidth));
+															const GameValue ScaledWorldX3 =
+																IntMath::Multiply(ScaledWorldX2,
 																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewWidth))));
-														Runtime.SetAt(Runtime.Static(Kind::GameSession,
-																		  Shared::GameSessionCameraPosition),
-															1,
-															20);
-														break;
-													}
-													case 2:
-													{
-														const GameValue CameraPosition = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue WorldX2 =
-															Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+																		Self, FieldId::AnimationLibraryViewWidth));
+															const GameValue AdjustedScaledWorldX = IntMath::Add(
+																ScaledWorldX3,
+																Runtime.Divide(Runtime.Field(Self,
+																				   FieldId::AnimationLibraryViewWidth),
+																	2));
+															const GameValue PlayerLocations12 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry9 =
+																Runtime.At(PlayerLocations12,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraEntry4 =
+																Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 1));
+															const GameValue PlayerLocations13 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry10 =
+																Runtime.At(PlayerLocations13,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraStep =
+																IntMath::Subtract(UpdateCameraEntry4,
+																	Runtime.At(StageIndexEntry10,
+																		IntMath::Add(IntMath::ShiftLeft(Index, 2), 1)));
+															Runtime.SetAt(CameraPosition,
+																0,
+																IntMath::Subtract(AdjustedScaledWorldX,
+																	IntMath::Multiply(UpdateCameraStep,
+																		Runtime.Field(Self,
+																			FieldId::AnimationLibraryViewWidth))));
+															Runtime.SetAt(Runtime.Static(Kind::GameSession,
+																			  Shared::GameSessionCameraPosition),
+																1,
+																20);
+															break;
+														}
+														case 2:
+														{
+															const GameValue CameraPosition = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue WorldX2 = Runtime.Field(
+																Runtime.Field(Self, FieldId::GameSessionHero),
 																FieldId::StageDataWorldX);
-														const GameValue ScaledWorldX2 = Runtime.Divide(WorldX2,
-															Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-														const GameValue ScaledWorldX3 = IntMath::Multiply(ScaledWorldX2,
-															Runtime.Field(Self, FieldId::AnimationLibraryViewWidth));
-														const GameValue AdjustedScaledWorldX = IntMath::Add(
-															ScaledWorldX3,
-															Runtime.Divide(
-																Runtime.Field(Self, FieldId::AnimationLibraryViewWidth),
-																2));
-														const GameValue PlayerLocations12 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry9 = Runtime.At(PlayerLocations12,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraEntry4 =
-															Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 1));
-														const GameValue PlayerLocations13 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry10 = Runtime.At(
-															PlayerLocations13,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraStep =
-															IntMath::Subtract(UpdateCameraEntry4,
-																Runtime.At(StageIndexEntry10,
-																	IntMath::Add(IntMath::ShiftLeft(Index, 2), 1)));
-														Runtime.SetAt(CameraPosition,
-															0,
-															IntMath::Subtract(AdjustedScaledWorldX,
-																IntMath::Multiply(UpdateCameraStep,
+															const GameValue ScaledWorldX2 = Runtime.Divide(WorldX2,
+																Runtime.Field(
+																	Self, FieldId::AnimationLibraryViewWidth));
+															const GameValue ScaledWorldX3 =
+																IntMath::Multiply(ScaledWorldX2,
 																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewWidth))));
-														const GameValue CameraPosition2 = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue ActorRoles3 =
-															Runtime.Field(Self, FieldId::ProgressDataActorRoles);
-														const GameValue PlayerLocations14 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry11 = Runtime.At(ActorRoles3,
-															IntMath::Add(
+																		Self, FieldId::AnimationLibraryViewWidth));
+															const GameValue AdjustedScaledWorldX = IntMath::Add(
+																ScaledWorldX3,
+																Runtime.Divide(Runtime.Field(Self,
+																				   FieldId::AnimationLibraryViewWidth),
+																	2));
+															const GameValue PlayerLocations12 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry9 =
+																Runtime.At(PlayerLocations12,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraEntry4 =
+																Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 1));
+															const GameValue PlayerLocations13 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry10 =
+																Runtime.At(PlayerLocations13,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraStep =
+																IntMath::Subtract(UpdateCameraEntry4,
+																	Runtime.At(StageIndexEntry10,
+																		IntMath::Add(IntMath::ShiftLeft(Index, 2), 1)));
+															Runtime.SetAt(CameraPosition,
+																0,
+																IntMath::Subtract(AdjustedScaledWorldX,
+																	IntMath::Multiply(UpdateCameraStep,
+																		Runtime.Field(Self,
+																			FieldId::AnimationLibraryViewWidth))));
+															const GameValue CameraPosition2 = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue ActorRoles3 =
+																Runtime.Field(Self, FieldId::ProgressDataActorRoles);
+															const GameValue PlayerLocations14 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry11 = Runtime.At(ActorRoles3,
+																IntMath::Add(
+																	IntMath::ShiftLeft(
+																		Runtime.At(
+																			Runtime.At(PlayerLocations14,
+																				Runtime.Field(Self,
+																					FieldId::
+																						AnimationLibraryStageIndex)),
+																			Index6),
+																		1),
+																	1));
+															Runtime.SetAt(CameraPosition2,
+																1,
+																IntMath::Subtract(
+																	IntMath::Multiply(StageIndexEntry11,
+																		Runtime.Field(
+																			Self, FieldId::AnimationLibraryViewHeight)),
+																	25));
+															break;
+														}
+														case 4:
+														{
+															const GameValue CameraPosition = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue ActorRoles3 =
+																Runtime.Field(Self, FieldId::ProgressDataActorRoles);
+															const GameValue PlayerLocations12 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry11 = Runtime.At(ActorRoles3,
 																IntMath::ShiftLeft(
 																	Runtime.At(
-																		Runtime.At(PlayerLocations14,
+																		Runtime.At(PlayerLocations12,
 																			Runtime.Field(Self,
 																				FieldId::AnimationLibraryStageIndex)),
 																		Index6),
-																	1),
-																1));
-														Runtime.SetAt(CameraPosition2,
-															1,
-															IntMath::Subtract(
-																IntMath::Multiply(StageIndexEntry11,
-																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewHeight)),
-																25));
-														break;
-													}
-													case 4:
-													{
-														const GameValue CameraPosition = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue ActorRoles3 =
-															Runtime.Field(Self, FieldId::ProgressDataActorRoles);
-														const GameValue PlayerLocations12 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry11 = Runtime.At(ActorRoles3,
-															IntMath::ShiftLeft(
-																Runtime.At(
-																	Runtime.At(PlayerLocations12,
+																	1));
+															Runtime.SetAt(CameraPosition,
+																0,
+																IntMath::Subtract(
+																	IntMath::Multiply(StageIndexEntry11,
 																		Runtime.Field(
-																			Self, FieldId::AnimationLibraryStageIndex)),
-																	Index6),
-																1));
-														Runtime.SetAt(CameraPosition,
-															0,
-															IntMath::Subtract(
-																IntMath::Multiply(StageIndexEntry11,
-																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewWidth)),
-																20));
-														const GameValue CameraPosition2 = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue WorldY2 =
-															Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+																			Self, FieldId::AnimationLibraryViewWidth)),
+																	20));
+															const GameValue CameraPosition2 = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue WorldY2 = Runtime.Field(
+																Runtime.Field(Self, FieldId::GameSessionHero),
 																FieldId::StageDataWorldY);
-														const GameValue PlayerLocations13 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry9 = Runtime.At(PlayerLocations13,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraEntry4 =
-															Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 2));
-														const GameValue PlayerLocations14 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry10 = Runtime.At(
-															PlayerLocations14,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraStep =
-															IntMath::Subtract(UpdateCameraEntry4,
-																Runtime.At(StageIndexEntry10,
-																	IntMath::Add(IntMath::ShiftLeft(Index, 2), 2)));
-														Runtime.SetAt(CameraPosition2,
-															1,
-															IntMath::Subtract(WorldY2,
-																IntMath::Multiply(UpdateCameraStep,
+															const GameValue PlayerLocations13 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry9 =
+																Runtime.At(PlayerLocations13,
 																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewHeight))));
-														break;
-													}
-													case 8:
-													{
-														Runtime.SetAt(Runtime.Static(Kind::GameSession,
-																		  Shared::GameSessionCameraPosition),
-															0,
-															14);
-														const GameValue CameraPosition = Runtime.Static(
-															Kind::GameSession, Shared::GameSessionCameraPosition);
-														const GameValue WorldY2 =
-															Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraEntry4 =
+																Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 2));
+															const GameValue PlayerLocations14 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry10 =
+																Runtime.At(PlayerLocations14,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraStep =
+																IntMath::Subtract(UpdateCameraEntry4,
+																	Runtime.At(StageIndexEntry10,
+																		IntMath::Add(IntMath::ShiftLeft(Index, 2), 2)));
+															Runtime.SetAt(CameraPosition2,
+																1,
+																IntMath::Subtract(WorldY2,
+																	IntMath::Multiply(UpdateCameraStep,
+																		Runtime.Field(Self,
+																			FieldId::AnimationLibraryViewHeight))));
+															break;
+														}
+														case 8:
+														{
+															Runtime.SetAt(Runtime.Static(Kind::GameSession,
+																			  Shared::GameSessionCameraPosition),
+																0,
+																14);
+															const GameValue CameraPosition = Runtime.Static(
+																Kind::GameSession, Shared::GameSessionCameraPosition);
+															const GameValue WorldY2 = Runtime.Field(
+																Runtime.Field(Self, FieldId::GameSessionHero),
 																FieldId::StageDataWorldY);
-														const GameValue PlayerLocations12 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry9 = Runtime.At(PlayerLocations12,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraEntry4 =
-															Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 2));
-														const GameValue PlayerLocations13 =
-															Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-														const GameValue StageIndexEntry10 = Runtime.At(
-															PlayerLocations13,
-															Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-														const GameValue UpdateCameraStep =
-															IntMath::Subtract(UpdateCameraEntry4,
-																Runtime.At(StageIndexEntry10,
-																	IntMath::Add(IntMath::ShiftLeft(Index, 2), 2)));
-														Runtime.SetAt(CameraPosition,
-															1,
-															IntMath::Subtract(WorldY2,
-																IntMath::Multiply(UpdateCameraStep,
+															const GameValue PlayerLocations12 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry9 =
+																Runtime.At(PlayerLocations12,
 																	Runtime.Field(
-																		Self, FieldId::AnimationLibraryViewHeight))));
-														break;
-													}
-													default:
-														break;
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraEntry4 =
+																Runtime.At(StageIndexEntry9, IntMath::Add(Index6, 2));
+															const GameValue PlayerLocations13 = Runtime.Field(
+																Self, FieldId::ProgressDataPlayerLocations);
+															const GameValue StageIndexEntry10 =
+																Runtime.At(PlayerLocations13,
+																	Runtime.Field(
+																		Self, FieldId::AnimationLibraryStageIndex));
+															const GameValue UpdateCameraStep =
+																IntMath::Subtract(UpdateCameraEntry4,
+																	Runtime.At(StageIndexEntry10,
+																		IntMath::Add(IntMath::ShiftLeft(Index, 2), 2)));
+															Runtime.SetAt(CameraPosition,
+																1,
+																IntMath::Subtract(WorldY2,
+																	IntMath::Multiply(UpdateCameraStep,
+																		Runtime.Field(Self,
+																			FieldId::AnimationLibraryViewHeight))));
+															break;
+														}
+														default:
+														{
+															break;
+														}
 													}
 
 													IntegerOperand = Runtime.Divide(Index6, 4);
@@ -2630,9 +2687,9 @@ void GameSessionLogic::UpdateCameraMode(Engine& Runtime, GameValue Self)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	switch (int(Runtime.Field(Self, FieldId::AnimationLibraryStageVariant)))
-	{
-	case 0:
+	const int StageVariant = int(Runtime.Field(Self, FieldId::AnimationLibraryStageVariant));
+
+	if (StageVariant == 0)
 	{
 		const GameValue LayerIndiceEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerIndices), 0);
 		Runtime.SetAt(LayerIndiceEntry,
@@ -2652,11 +2709,7 @@ void GameSessionLogic::UpdateCameraMode(Engine& Runtime, GameValue Self)
 			Runtime.Divide(Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 1), 2));
 		return;
 	}
-	case 1:
-	case 2:
-	case 3:
-	case 4:
-	case 5:
+	else if (StageVariant == 1 || StageVariant == 2 || StageVariant == 3 || StageVariant == 4 || StageVariant == 5)
 	{
 		const GameValue LayerIndiceEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerIndices), 0);
 		Runtime.SetAt(LayerIndiceEntry,
@@ -2672,9 +2725,8 @@ void GameSessionLogic::UpdateCameraMode(Engine& Runtime, GameValue Self)
 		Runtime.SetAt(LayerIndiceEntry4, 1, Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 1));
 		return;
 	}
-	default:
-		return;
-	}
+
+	return;
 }
 
 void GameSessionLogic::UpdateDialog(Engine& Runtime, GameValue Self)
@@ -2683,508 +2735,534 @@ void GameSessionLogic::UpdateDialog(Engine& Runtime, GameValue Self)
 
 	switch (int(Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0)))
 	{
-	case 14:
-	{
-		if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
+		case 14:
 		{
-			if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 1)
+			if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
 			{
+				if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 1)
+				{
+					return;
+				}
+
+				const GameValue DefeatState = Runtime.Field(Self, FieldId::GameSessionDefeatState);
+				Runtime.SetAt(DefeatState, 2, IntMath::Add(Runtime.At(DefeatState, 2), 1));
+
+				if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2) < 8)
+				{
+					return;
+				}
+
+				Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 35, int16_t(1));
+
+				if (Runtime.Field(Self, FieldId::GameSessionMapDecorations) != 0)
+				{
+					for (GameValue RowIndex = 0;
+						RowIndex < Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapDecorations));
+						RowIndex = IntMath::Add(RowIndex, 1))
+					{
+						if (Runtime.Field(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapDecorations), RowIndex),
+								FieldId::StageDataModelIndex) == 29)
+						{
+							GameSessionLogic::SetObjectAction(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapDecorations), RowIndex),
+								1,
+								1);
+						}
+					}
+				}
+
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
 				return;
 			}
 
-			const GameValue DefeatState = Runtime.Field(Self, FieldId::GameSessionDefeatState);
-			Runtime.SetAt(DefeatState, 2, IntMath::Add(Runtime.At(DefeatState, 2), 1));
+			const GameValue DefeatState2 = Runtime.Field(Self, FieldId::GameSessionDefeatState);
+			Runtime.SetAt(DefeatState2, 2, IntMath::Add(Runtime.At(DefeatState2, 2), 1));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 3, 2);
 
-			if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2) < 8)
+			switch (int(Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2)))
+			{
+				case 2:
+				{
+					const GameValue Health =
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
+					Runtime.SetAt(Health,
+						0,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth),
+							1));
+					const GameValue Energy =
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
+					Runtime.SetAt(Energy,
+						0,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy),
+							1));
+					const GameValue UpdateDialogCells = Runtime.Array(Kind::ArrayOfInt, 2000);
+
+					const GameValue Bytes = Runtime.Array(
+						Kind::ArrayOfByte, IntMath::Add(IntMath::ShiftLeft(Runtime.Length(UpdateDialogCells), 2), 1));
+					Runtime.SetAt(Bytes, 0, int8_t(1));
+					const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+					Runtime.SetAt(Counters, 34, int16_t(int16_t(Runtime.At(Bytes, 0))));
+					Runtime.SetAt(UpdateDialogCells, 0, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+					Runtime.SetAt(UpdateDialogCells, 1, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex));
+					const GameValue WriteByteGroups = GameSessionLogic::WriteByteGroups(
+						Runtime, UpdateDialogCells, 2, Runtime.Field(Self, FieldId::SessionTablesAttackPatterns), 0);
+					const GameValue WriteByteGroups2 = GameSessionLogic::WriteByteGroups(Runtime,
+						UpdateDialogCells,
+						WriteByteGroups,
+						Runtime.Field(Self, FieldId::SessionTablesAttackPatterns),
+						6);
+					GameValue WriteByteRows = GameSessionLogic::WriteByteRows(Runtime,
+						UpdateDialogCells,
+						WriteByteGroups2,
+						Runtime.Field(Self, FieldId::SessionTablesUpgradeRows));
+
+					for (GameValue Index = 0;
+						Index < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesHudValues));
+						Index = IntMath::Add(Index, 1))
+					{
+						const GameValue WriteByteRows2 = WriteByteRows;
+						WriteByteRows = IntMath::Add(WriteByteRows, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							WriteByteRows2,
+							Runtime.At(Runtime.Field(Self, FieldId::SessionTablesHudValues), Index));
+					}
+
+					for (GameValue Index2 = 0;
+						Index2 < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEnchantmentValues));
+						Index2 = IntMath::Add(Index2, 1))
+					{
+						const GameValue WriteByteRows2 = WriteByteRows;
+						WriteByteRows = IntMath::Add(WriteByteRows, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							WriteByteRows2,
+							Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEnchantmentValues), Index2));
+					}
+
+					for (GameValue Index3 = 0;
+						Index3 < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues));
+						Index3 = IntMath::Add(Index3, 1))
+					{
+						const GameValue WriteByteRows2 = WriteByteRows;
+						WriteByteRows = IntMath::Add(WriteByteRows, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							WriteByteRows2,
+							Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), Index3));
+					}
+
+					const GameValue UpgradeRowCount = Runtime.Field(Self, FieldId::SessionTablesUpgradeRowCount);
+					const GameValue WriteSlotValues = GameSessionLogic::WriteSlotValues(Runtime,
+						UpdateDialogCells,
+						WriteByteRows,
+						UpgradeRowCount,
+						Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder));
+					const GameValue DialogValue = Runtime.Field(Self, FieldId::SessionTablesDialogValue);
+					const GameValue WriteSlotValues2 = GameSessionLogic::WriteSlotValues(Runtime,
+						UpdateDialogCells,
+						WriteSlotValues,
+						DialogValue,
+						Runtime.Field(Self, FieldId::SessionTablesItemOrder));
+					const GameValue DialogChoice = Runtime.Field(Self, FieldId::SessionTablesDialogChoice);
+					const GameValue WriteSlotValues3 = GameSessionLogic::WriteSlotValues(Runtime,
+						UpdateDialogCells,
+						WriteSlotValues2,
+						DialogChoice,
+						Runtime.Field(Self, FieldId::SessionTablesItemChanges));
+					const GameValue DialogOption = Runtime.Field(Self, FieldId::SessionTablesDialogOption);
+					GameValue WriteSlotValues4 = GameSessionLogic::WriteSlotValues(Runtime,
+						UpdateDialogCells,
+						WriteSlotValues3,
+						DialogOption,
+						Runtime.Field(Self, FieldId::SessionTablesStatChanges));
+
+					for (GameValue InventoryIndex = 0;
+						InventoryIndex < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesInventory));
+						InventoryIndex = IntMath::Add(InventoryIndex, 1))
+					{
+						const GameValue WriteSlotValues5 = WriteSlotValues4;
+						WriteSlotValues4 = IntMath::Add(WriteSlotValues4, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							WriteSlotValues5,
+							Runtime.At(Runtime.Field(Self, FieldId::SessionTablesInventory), InventoryIndex));
+					}
+
+					const GameValue WriteSlotValues6 = WriteSlotValues4;
+					const GameValue Index4 = IntMath::Add(WriteSlotValues4, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						WriteSlotValues6,
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX));
+
+					const GameValue Index6 = IntMath::Add(Index4, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index4,
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY));
+
+					const GameValue Index8 = IntMath::Add(Index6, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index6,
+						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+									   FieldId::BattleActorProgressValues),
+							0));
+
+					const GameValue Index10 = IntMath::Add(Index8, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index8,
+						Runtime.At(Runtime.Field(
+									   Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorAttackValues),
+							0));
+
+					const GameValue Index12 = IntMath::Add(Index10, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index10,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHitValues),
+							0));
+
+					const GameValue Index14 = IntMath::Add(Index12, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index12,
+						Runtime.Field(
+							Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
+
+					const GameValue Index16 = IntMath::Add(Index14, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index14,
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeIndex));
+
+					const GameValue Index18 = IntMath::Add(Index16, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index16,
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataVariantIndex));
+
+					const GameValue Index20 = IntMath::Add(Index18, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index18,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth),
+							1));
+
+					const GameValue Index22 = IntMath::Add(Index20, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index20,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy),
+							1));
+
+					const GameValue Index24 = IntMath::Add(Index22, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index22,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHudValues),
+							0));
+
+					const GameValue Index26 = IntMath::Add(Index24, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index24,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::HeroStatsWallet), 0));
+
+					const GameValue Index28 = IntMath::Add(Index26, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index26,
+						Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 0));
+
+					const GameValue Index30 = IntMath::Add(Index28, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index28,
+						Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 1));
+
+					const GameValue Index32 = IntMath::Add(Index30, 1);
+					Runtime.SetAt(UpdateDialogCells,
+						Index30,
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing));
+					const GameValue ActorModels = Runtime.Field(Self, FieldId::ProgressDataActorModels);
+					GameValue Index33 = Index32;
+
+					for (GameValue RowIndex2 = 12; RowIndex2 <= 19; RowIndex2 = IntMath::Add(RowIndex2, 1))
+					{
+						const GameValue Index34 = Index33;
+						Index33 = IntMath::Add(Index33, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.At(Runtime.At(ActorModels, RowIndex2), 1), 0));
+					}
+
+					const GameValue MapData = Runtime.Field(Self, FieldId::SessionResourcesMapData);
+					GameValue Index35 = Index33;
+
+					for (GameValue RowIndex3 = 0; RowIndex3 < Runtime.Length(MapData);
+						RowIndex3 = IntMath::Add(RowIndex3, 1))
+					{
+						if (Runtime.Length(Runtime.At(MapData, RowIndex3)) > 0)
+						{
+							GameValue Index34 = 0;
+
+							while (Index34 < Runtime.Length(Runtime.At(MapData, RowIndex3)))
+							{
+								if (Runtime.Length(Runtime.At(Runtime.At(MapData, RowIndex3), Index34)) > 0)
+								{
+									GameValue Index36 = 0;
+
+									while (
+										Index36 < Runtime.Length(Runtime.At(Runtime.At(MapData, RowIndex3), Index34)))
+									{
+										const GameValue Index37 = Index35;
+										Index35 = IntMath::Add(Index35, 1);
+										Runtime.SetAt(UpdateDialogCells,
+											Index37,
+											Runtime.At(Runtime.At(Runtime.At(MapData, RowIndex3), Index34), Index36));
+										Index36 = IntMath::Add(Index36, 1);
+									}
+								}
+
+								Index34 = IntMath::Add(Index34, 1);
+							}
+						}
+					}
+
+					const GameValue StageEnemies = Runtime.Field(Self, FieldId::SessionResourcesStageEnemies);
+
+					for (GameValue RowIndex4 = 0; RowIndex4 < Runtime.Length(StageEnemies);
+						RowIndex4 = IntMath::Add(RowIndex4, 1))
+					{
+						if (Runtime.Length(Runtime.At(StageEnemies, RowIndex4)) > 0)
+						{
+							GameValue Index34 = 0;
+
+							while (Index34 < Runtime.Length(Runtime.At(StageEnemies, RowIndex4)))
+							{
+								const GameValue Index36 = Index35;
+								Index35 = IntMath::Add(Index35, 1);
+								Runtime.SetAt(UpdateDialogCells,
+									Index36,
+									Runtime.At(Runtime.At(StageEnemies, RowIndex4), Index34));
+								Index34 = IntMath::Add(Index34, 1);
+							}
+						}
+					}
+
+					GameValue Index38 = Index35;
+
+					for (GameValue Index39 = 0;
+						Index39 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataStageRecords));
+						Index39 = IntMath::Add(Index39, 1))
+					{
+						GameValue Index34 = 0;
+
+						while (!(Index34 >= Runtime.Length(Runtime.At(
+												Runtime.Field(Self, FieldId::ProgressDataStageRecords), Index39))))
+						{
+							const GameValue Index36 = Index38;
+							Index38 = IntMath::Add(Index38, 1);
+							Runtime.SetAt(UpdateDialogCells,
+								Index36,
+								Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataStageRecords), Index39),
+									Index34));
+							Index34 = IntMath::Add(Index34, 1);
+						}
+					}
+
+					for (GameValue Index40 = 70; Index40 <= 115; Index40 = IntMath::Add(Index40, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapObjects), Index40), 0));
+					}
+
+					for (GameValue Index41 = 0;
+						Index41 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataDialogEvents));
+						Index41 = IntMath::Add(Index41, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataDialogEvents), Index41), 0));
+					}
+
+					for (GameValue Index42 = 0;
+						Index42 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataPlayTimeValues));
+						Index42 = IntMath::Add(Index42, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataPlayTimeValues), Index42));
+					}
+
+					for (GameValue Index43 = 0;
+						Index43 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardThresholds));
+						Index43 = IntMath::Add(Index43, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardThresholds), Index43));
+					}
+
+					for (GameValue Index44 = 0;
+						Index44 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataProgressFlags));
+						Index44 = IntMath::Add(Index44, 1))
+					{
+						GameValue Index34 = 0;
+
+						while (!(Index34 >= Runtime.Length(Runtime.At(
+												Runtime.Field(Self, FieldId::ProgressDataProgressFlags), Index44))))
+						{
+							const GameValue Index36 = Index38;
+							Index38 = IntMath::Add(Index38, 1);
+							Runtime.SetAt(UpdateDialogCells,
+								Index36,
+								Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags), Index44),
+									Index34));
+							Index34 = IntMath::Add(Index34, 1);
+						}
+					}
+
+					for (GameValue Index45 = 0;
+						Index45 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardClaims));
+						Index45 = IntMath::Add(Index45, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardClaims), Index45));
+					}
+
+					for (GameValue Index46 = 0;
+						Index46 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardStatus));
+						Index46 = IntMath::Add(Index46, 1))
+					{
+						const GameValue Index34 = Index38;
+						Index38 = IntMath::Add(Index38, 1);
+						Runtime.SetAt(UpdateDialogCells,
+							Index34,
+							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardStatus), Index46));
+					}
+
+					static_cast<void>(GameSessionLogic::WriteGroupColumnThree(Runtime,
+						UpdateDialogCells,
+						Index38,
+						Runtime.Field(Self, FieldId::SessionTablesEquipmentGroups)));
+					GameValue Index47 = 1;
+					Runtime.SetAt(Bytes, 0, int8_t(1));
+
+					for (GameValue NumberIndex = 0; NumberIndex < Runtime.Length(UpdateDialogCells);
+						NumberIndex = IntMath::Add(NumberIndex, 1))
+					{
+						const GameValue EncodeNumber =
+							DrawingContextLogic::EncodeNumber(Runtime, Runtime.At(UpdateDialogCells, NumberIndex), 4);
+
+						for (GameValue EncodeNumberIndex = 0; EncodeNumberIndex < Runtime.Length(EncodeNumber);
+							EncodeNumberIndex = IntMath::Add(EncodeNumberIndex, 1))
+						{
+							const GameValue Index34 = Index47;
+							Index47 = IntMath::Add(Index47, 1);
+							Runtime.SetAt(Bytes, Index34, int8_t(Runtime.At(EncodeNumber, EncodeNumberIndex)));
+						}
+					}
+
+					const GameValue RecordStorage = Runtime.New(Kind::RecordStorage);
+					RecordStorageLogic::InitializeRecordStorage(
+						Runtime, RecordStorage, Runtime.Field(Self, FieldId::ProgressDataDialogStoreName));
+
+					if (RecordStorageLogic::Count(Runtime, RecordStorage) == 0)
+					{
+						RecordStorageLogic::Append(Runtime, RecordStorage, Bytes, 0, Runtime.Length(Bytes));
+					}
+					else
+					{
+						RecordStorageLogic::Write(Runtime, RecordStorage, 1, Bytes, 0, Runtime.Length(Bytes));
+					}
+
+					RecordStorageLogic::Close(Runtime, RecordStorage);
+					const GameValue Health2 =
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
+					Runtime.SetAt(Health2,
+						0,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth),
+							1));
+					const GameValue Energy2 =
+						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
+					Runtime.SetAt(Energy2,
+						0,
+						Runtime.At(
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy),
+							1));
+					break;
+				}
+				default:
+				{
+					break;
+				}
+			}
+
+			const GameValue DefeatStateEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2);
+
+			if (DefeatStateEntry < Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 3))
 			{
 				return;
 			}
 
 			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
-			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 35, int16_t(1));
-
-			if (Runtime.Field(Self, FieldId::GameSessionMapDecorations) != 0)
-			{
-				for (GameValue RowIndex = 0;
-					RowIndex < Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapDecorations));
-					RowIndex = IntMath::Add(RowIndex, 1))
-				{
-					if (Runtime.Field(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapDecorations), RowIndex),
-							FieldId::StageDataModelIndex) == 29)
-					{
-						GameSessionLogic::SetObjectAction(Runtime,
-							Self,
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapDecorations), RowIndex),
-							1,
-							1);
-					}
-				}
-			}
-
-			Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+			Runtime.SetField(Self, FieldId::GameSessionDialogState, 1);
 			return;
 		}
-
-		const GameValue DefeatState2 = Runtime.Field(Self, FieldId::GameSessionDefeatState);
-		Runtime.SetAt(DefeatState2, 2, IntMath::Add(Runtime.At(DefeatState2, 2), 1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 3, 2);
-
-		switch (int(Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2)))
+		case 22:
 		{
-		case 2:
-		{
-			const GameValue Health =
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
-			Runtime.SetAt(Health,
-				0,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth), 1));
-			const GameValue Energy =
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-			Runtime.SetAt(Energy,
-				0,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
-			const GameValue UpdateDialogCells = Runtime.Array(Kind::ArrayOfInt, 2000);
-
-			const GameValue Bytes = Runtime.Array(
-				Kind::ArrayOfByte, IntMath::Add(IntMath::ShiftLeft(Runtime.Length(UpdateDialogCells), 2), 1));
-			Runtime.SetAt(Bytes, 0, int8_t(1));
 			const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-			Runtime.SetAt(Counters, 34, int16_t(int16_t(Runtime.At(Bytes, 0))));
-			Runtime.SetAt(UpdateDialogCells, 0, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-			Runtime.SetAt(UpdateDialogCells, 1, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex));
-			const GameValue WriteByteGroups = GameSessionLogic::WriteByteGroups(
-				Runtime, UpdateDialogCells, 2, Runtime.Field(Self, FieldId::SessionTablesAttackPatterns), 0);
-			const GameValue WriteByteGroups2 = GameSessionLogic::WriteByteGroups(Runtime,
-				UpdateDialogCells,
-				WriteByteGroups,
-				Runtime.Field(Self, FieldId::SessionTablesAttackPatterns),
-				6);
-			GameValue WriteByteRows = GameSessionLogic::WriteByteRows(
-				Runtime, UpdateDialogCells, WriteByteGroups2, Runtime.Field(Self, FieldId::SessionTablesUpgradeRows));
+			Runtime.SetAt(Counters, 64, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 64), 1))));
 
-			for (GameValue Index = 0; Index < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesHudValues));
-				Index = IntMath::Add(Index, 1))
+			if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 64) > 0)
 			{
-				const GameValue WriteByteRows2 = WriteByteRows;
-				WriteByteRows = IntMath::Add(WriteByteRows, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					WriteByteRows2,
-					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesHudValues), Index));
+				return;
 			}
 
-			for (GameValue Index2 = 0;
-				Index2 < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEnchantmentValues));
-				Index2 = IntMath::Add(Index2, 1))
+			Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
+
+			if (Runtime.Field(Self, FieldId::AnimationLibraryStageIndex) != 21 ||
+				Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 18) != 0)
 			{
-				const GameValue WriteByteRows2 = WriteByteRows;
-				WriteByteRows = IntMath::Add(WriteByteRows, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					WriteByteRows2,
-					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEnchantmentValues), Index2));
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				return;
 			}
 
-			for (GameValue Index3 = 0;
-				Index3 < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues));
-				Index3 = IntMath::Add(Index3, 1))
-			{
-				const GameValue WriteByteRows2 = WriteByteRows;
-				WriteByteRows = IntMath::Add(WriteByteRows, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					WriteByteRows2,
-					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), Index3));
-			}
-
-			const GameValue UpgradeRowCount = Runtime.Field(Self, FieldId::SessionTablesUpgradeRowCount);
-			const GameValue WriteSlotValues = GameSessionLogic::WriteSlotValues(Runtime,
-				UpdateDialogCells,
-				WriteByteRows,
-				UpgradeRowCount,
-				Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder));
-			const GameValue DialogValue = Runtime.Field(Self, FieldId::SessionTablesDialogValue);
-			const GameValue WriteSlotValues2 = GameSessionLogic::WriteSlotValues(Runtime,
-				UpdateDialogCells,
-				WriteSlotValues,
-				DialogValue,
-				Runtime.Field(Self, FieldId::SessionTablesItemOrder));
-			const GameValue DialogChoice = Runtime.Field(Self, FieldId::SessionTablesDialogChoice);
-			const GameValue WriteSlotValues3 = GameSessionLogic::WriteSlotValues(Runtime,
-				UpdateDialogCells,
-				WriteSlotValues2,
-				DialogChoice,
-				Runtime.Field(Self, FieldId::SessionTablesItemChanges));
-			const GameValue DialogOption = Runtime.Field(Self, FieldId::SessionTablesDialogOption);
-			GameValue WriteSlotValues4 = GameSessionLogic::WriteSlotValues(Runtime,
-				UpdateDialogCells,
-				WriteSlotValues3,
-				DialogOption,
-				Runtime.Field(Self, FieldId::SessionTablesStatChanges));
-
-			for (GameValue InventoryIndex = 0;
-				InventoryIndex < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesInventory));
-				InventoryIndex = IntMath::Add(InventoryIndex, 1))
-			{
-				const GameValue WriteSlotValues5 = WriteSlotValues4;
-				WriteSlotValues4 = IntMath::Add(WriteSlotValues4, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					WriteSlotValues5,
-					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesInventory), InventoryIndex));
-			}
-
-			const GameValue WriteSlotValues6 = WriteSlotValues4;
-			const GameValue Index4 = IntMath::Add(WriteSlotValues4, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				WriteSlotValues6,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX));
-
-			const GameValue Index6 = IntMath::Add(Index4, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index4,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY));
-
-			const GameValue Index8 = IntMath::Add(Index6, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index6,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorProgressValues),
-					0));
-
-			const GameValue Index10 = IntMath::Add(Index8, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index8,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorAttackValues), 0));
-
-			const GameValue Index12 = IntMath::Add(Index10, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index10,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHitValues), 0));
-
-			const GameValue Index14 = IntMath::Add(Index12, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index12,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
-
-			const GameValue Index16 = IntMath::Add(Index14, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index14,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeIndex));
-
-			const GameValue Index18 = IntMath::Add(Index16, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index16,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataVariantIndex));
-
-			const GameValue Index20 = IntMath::Add(Index18, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index18,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth), 1));
-
-			const GameValue Index22 = IntMath::Add(Index20, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index20,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
-
-			const GameValue Index24 = IntMath::Add(Index22, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index22,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHudValues), 0));
-
-			const GameValue Index26 = IntMath::Add(Index24, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index24,
-				Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::HeroStatsWallet), 0));
-
-			const GameValue Index28 = IntMath::Add(Index26, 1);
-			Runtime.SetAt(
-				UpdateDialogCells, Index26, Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 0));
-
-			const GameValue Index30 = IntMath::Add(Index28, 1);
-			Runtime.SetAt(
-				UpdateDialogCells, Index28, Runtime.At(Runtime.Field(Self, FieldId::GameSessionPlayerPosition), 1));
-
-			const GameValue Index32 = IntMath::Add(Index30, 1);
-			Runtime.SetAt(UpdateDialogCells,
-				Index30,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing));
-			const GameValue ActorModels = Runtime.Field(Self, FieldId::ProgressDataActorModels);
-			GameValue Index33 = Index32;
-
-			for (GameValue RowIndex2 = 12; RowIndex2 <= 19; RowIndex2 = IntMath::Add(RowIndex2, 1))
-			{
-				const GameValue Index34 = Index33;
-				Index33 = IntMath::Add(Index33, 1);
-				Runtime.SetAt(
-					UpdateDialogCells, Index34, Runtime.At(Runtime.At(Runtime.At(ActorModels, RowIndex2), 1), 0));
-			}
-
-			const GameValue MapData = Runtime.Field(Self, FieldId::SessionResourcesMapData);
-			GameValue Index35 = Index33;
-
-			for (GameValue RowIndex3 = 0; RowIndex3 < Runtime.Length(MapData); RowIndex3 = IntMath::Add(RowIndex3, 1))
-			{
-				if (Runtime.Length(Runtime.At(MapData, RowIndex3)) > 0)
-				{
-					GameValue Index34 = 0;
-
-					while (Index34 < Runtime.Length(Runtime.At(MapData, RowIndex3)))
-					{
-						if (Runtime.Length(Runtime.At(Runtime.At(MapData, RowIndex3), Index34)) > 0)
-						{
-							GameValue Index36 = 0;
-
-							while (Index36 < Runtime.Length(Runtime.At(Runtime.At(MapData, RowIndex3), Index34)))
-							{
-								const GameValue Index37 = Index35;
-								Index35 = IntMath::Add(Index35, 1);
-								Runtime.SetAt(UpdateDialogCells,
-									Index37,
-									Runtime.At(Runtime.At(Runtime.At(MapData, RowIndex3), Index34), Index36));
-								Index36 = IntMath::Add(Index36, 1);
-							}
-						}
-
-						Index34 = IntMath::Add(Index34, 1);
-					}
-				}
-			}
-
-			const GameValue StageEnemies = Runtime.Field(Self, FieldId::SessionResourcesStageEnemies);
-
-			for (GameValue RowIndex4 = 0; RowIndex4 < Runtime.Length(StageEnemies);
-				RowIndex4 = IntMath::Add(RowIndex4, 1))
-			{
-				if (Runtime.Length(Runtime.At(StageEnemies, RowIndex4)) > 0)
-				{
-					GameValue Index34 = 0;
-
-					while (Index34 < Runtime.Length(Runtime.At(StageEnemies, RowIndex4)))
-					{
-						const GameValue Index36 = Index35;
-						Index35 = IntMath::Add(Index35, 1);
-						Runtime.SetAt(
-							UpdateDialogCells, Index36, Runtime.At(Runtime.At(StageEnemies, RowIndex4), Index34));
-						Index34 = IntMath::Add(Index34, 1);
-					}
-				}
-			}
-
-			GameValue Index38 = Index35;
-
-			for (GameValue Index39 = 0;
-				Index39 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataStageRecords));
-				Index39 = IntMath::Add(Index39, 1))
-			{
-				GameValue Index34 = 0;
-
-				while (!(Index34 >=
-					Runtime.Length(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataStageRecords), Index39))))
-				{
-					const GameValue Index36 = Index38;
-					Index38 = IntMath::Add(Index38, 1);
-					Runtime.SetAt(UpdateDialogCells,
-						Index36,
-						Runtime.At(
-							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataStageRecords), Index39), Index34));
-					Index34 = IntMath::Add(Index34, 1);
-				}
-			}
-
-			for (GameValue Index40 = 70; Index40 <= 115; Index40 = IntMath::Add(Index40, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapObjects), Index40), 0));
-			}
-
-			for (GameValue Index41 = 0;
-				Index41 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataDialogEvents));
-				Index41 = IntMath::Add(Index41, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataDialogEvents), Index41), 0));
-			}
-
-			for (GameValue Index42 = 0;
-				Index42 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataPlayTimeValues));
-				Index42 = IntMath::Add(Index42, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.Field(Self, FieldId::ProgressDataPlayTimeValues), Index42));
-			}
-
-			for (GameValue Index43 = 0;
-				Index43 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardThresholds));
-				Index43 = IntMath::Add(Index43, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardThresholds), Index43));
-			}
-
-			for (GameValue Index44 = 0;
-				Index44 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataProgressFlags));
-				Index44 = IntMath::Add(Index44, 1))
-			{
-				GameValue Index34 = 0;
-
-				while (!(Index34 >=
-					Runtime.Length(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags), Index44))))
-				{
-					const GameValue Index36 = Index38;
-					Index38 = IntMath::Add(Index38, 1);
-					Runtime.SetAt(UpdateDialogCells,
-						Index36,
-						Runtime.At(
-							Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags), Index44), Index34));
-					Index34 = IntMath::Add(Index34, 1);
-				}
-			}
-
-			for (GameValue Index45 = 0;
-				Index45 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardClaims));
-				Index45 = IntMath::Add(Index45, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardClaims), Index45));
-			}
-
-			for (GameValue Index46 = 0;
-				Index46 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataRewardStatus));
-				Index46 = IntMath::Add(Index46, 1))
-			{
-				const GameValue Index34 = Index38;
-				Index38 = IntMath::Add(Index38, 1);
-				Runtime.SetAt(UpdateDialogCells,
-					Index34,
-					Runtime.At(Runtime.Field(Self, FieldId::ProgressDataRewardStatus), Index46));
-			}
-
-			static_cast<void>(GameSessionLogic::WriteGroupColumnThree(
-				Runtime, UpdateDialogCells, Index38, Runtime.Field(Self, FieldId::SessionTablesEquipmentGroups)));
-			GameValue Index47 = 1;
-			Runtime.SetAt(Bytes, 0, int8_t(1));
-
-			for (GameValue NumberIndex = 0; NumberIndex < Runtime.Length(UpdateDialogCells);
-				NumberIndex = IntMath::Add(NumberIndex, 1))
-			{
-				const GameValue EncodeNumber =
-					DrawingContextLogic::EncodeNumber(Runtime, Runtime.At(UpdateDialogCells, NumberIndex), 4);
-
-				for (GameValue EncodeNumberIndex = 0; EncodeNumberIndex < Runtime.Length(EncodeNumber);
-					EncodeNumberIndex = IntMath::Add(EncodeNumberIndex, 1))
-				{
-					const GameValue Index34 = Index47;
-					Index47 = IntMath::Add(Index47, 1);
-					Runtime.SetAt(Bytes, Index34, int8_t(Runtime.At(EncodeNumber, EncodeNumberIndex)));
-				}
-			}
-
-			const GameValue RecordStorage = Runtime.New(Kind::RecordStorage);
-			RecordStorageLogic::InitializeRecordStorage(
-				Runtime, RecordStorage, Runtime.Field(Self, FieldId::ProgressDataDialogStoreName));
-
-			if (RecordStorageLogic::Count(Runtime, RecordStorage) == 0)
-			{
-				RecordStorageLogic::Append(Runtime, RecordStorage, Bytes, 0, Runtime.Length(Bytes));
-			}
-			else
-			{
-				RecordStorageLogic::Write(Runtime, RecordStorage, 1, Bytes, 0, Runtime.Length(Bytes));
-			}
-
-			RecordStorageLogic::Close(Runtime, RecordStorage);
-			const GameValue Health2 =
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
-			Runtime.SetAt(Health2,
-				0,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth), 1));
-			const GameValue Energy2 =
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-			Runtime.SetAt(Energy2,
-				0,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
-			break;
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 18, 1);
+			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
+			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 21);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 65, int16_t(220));
+			const GameValue Counters2 = Runtime.Field(Self, FieldId::SessionTablesCounters);
+			const GameValue DialogText =
+				IntMath::Add(Runtime.TextLength(Runtime.Field(Self, FieldId::SessionResourcesDialogText)), 1);
+			const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 65);
+			Runtime.SetAt(Counters2,
+				41,
+				int16_t(int16_t(Runtime.Divide(DialogText,
+					Runtime.Divide(Counter,
+						DrawingContextLogic::CharacterWidth(Runtime,
+							Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 42, int16_t(295));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(25));
+			GameSessionLogic::PlayMusic(Runtime, Self, 6, -1);
+			return;
 		}
 		default:
-			break;
-		}
-
-		const GameValue DefeatStateEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2);
-
-		if (DefeatStateEntry < Runtime.At(Runtime.Field(Self, FieldId::GameSessionDefeatState), 3))
 		{
 			return;
 		}
-
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionDefeatState), 2, 0);
-		Runtime.SetField(Self, FieldId::GameSessionDialogState, 1);
-		return;
-	}
-	case 22:
-	{
-		const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-		Runtime.SetAt(Counters, 64, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 64), 1))));
-
-		if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 64) > 0)
-		{
-			return;
-		}
-
-		Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
-
-		if (Runtime.Field(Self, FieldId::AnimationLibraryStageIndex) != 21 ||
-			Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 18) != 0)
-		{
-			Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-			return;
-		}
-
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 18, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 4);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 21);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 65, int16_t(220));
-		const GameValue Counters2 = Runtime.Field(Self, FieldId::SessionTablesCounters);
-		const GameValue DialogText =
-			IntMath::Add(Runtime.TextLength(Runtime.Field(Self, FieldId::SessionResourcesDialogText)), 1);
-		const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 65);
-		Runtime.SetAt(Counters2,
-			41,
-			int16_t(int16_t(Runtime.Divide(DialogText,
-				Runtime.Divide(Counter,
-					DrawingContextLogic::CharacterWidth(
-						Runtime, Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 42, int16_t(295));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(25));
-		GameSessionLogic::PlayMusic(Runtime, Self, 6, -1);
-		return;
-	}
-	default:
-		return;
 	}
 }
 
@@ -3199,58 +3277,63 @@ void GameSessionLogic::UpdateStageEvents(Engine& Runtime, GameValue Self)
 		switch (int(Runtime.At(
 			Runtime.At(MapObjects4, Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0)), 1)))
 		{
-		case 0:
-		{
-			if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0) == 7 &&
-				Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) > 0)
+			case 0:
 			{
-				const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-				Runtime.SetAt(Counters, 38, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 38), 1))));
-
-				if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) <= 0)
+				if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0) == 7 &&
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) > 0)
 				{
-					Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
-					const GameValue ArrowModel = Runtime.Field(Self, FieldId::GameSessionArrowModel);
-					const GameValue WorldX =
-						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-					GameSessionLogic::ConfigureStageObject(Runtime,
-						Self,
-						ArrowModel,
-						5,
-						0,
-						WorldX,
-						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY),
-						1,
-						32,
-						1,
-						0,
-						-1,
-						1,
-						0);
-				}
-			}
+					const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+					Runtime.SetAt(Counters, 38, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 38), 1))));
 
-			break;
-		}
-		case 1:
-		default:
-			break;
-		case 7:
-		{
-			if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0) == 7 &&
-				Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) > 0)
+					if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) <= 0)
+					{
+						Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
+						const GameValue ArrowModel = Runtime.Field(Self, FieldId::GameSessionArrowModel);
+						const GameValue WorldX =
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
+						GameSessionLogic::ConfigureStageObject(Runtime,
+							Self,
+							ArrowModel,
+							5,
+							0,
+							WorldX,
+							Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY),
+							1,
+							32,
+							1,
+							0,
+							-1,
+							1,
+							0);
+					}
+				}
+
+				break;
+			}
+			case 1:
 			{
-				const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-				Runtime.SetAt(Counters, 38, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 38), 1))));
-
-				if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) <= 0)
-				{
-					Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
-				}
+				break;
 			}
+			default:
+			{
+				break;
+			}
+			case 7:
+			{
+				if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0) == 7 &&
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) > 0)
+				{
+					const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+					Runtime.SetAt(Counters, 38, int16_t(int16_t(IntMath::Subtract(Runtime.At(Counters, 38), 1))));
 
-			break;
-		}
+					if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 38) <= 0)
+					{
+						Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
+					}
+				}
+
+				break;
+			}
 		}
 	}
 
@@ -3432,81 +3515,10 @@ void GameSessionLogic::UpdateStageEvents(Engine& Runtime, GameValue Self)
 
 	const GameValue MapObjects2 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
 
-	switch (int(
-		Runtime.At(Runtime.At(MapObjects2, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)), 1)))
-	{
-	case 0:
-	{
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 38, int16_t(100));
-		const GameValue ArrowModel = Runtime.Field(Self, FieldId::GameSessionArrowModel);
-		const GameValue EventValueEntry2 =
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0), 12);
-		const GameValue WorldX = Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			ArrowModel,
-			5,
-			EventValueEntry2,
-			WorldX,
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY),
-			1,
-			32,
-			1,
-			1,
-			-1,
-			1,
-			0);
-		break;
-	}
-	case 1:
-	{
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
-		const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-		const GameValue MenuTextEntry = Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 2);
-		const GameValue MapObjects4 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
-		const GameValue EventValueEntry3 = Runtime.At(MenuTextEntry,
-			Runtime.At(
-				Runtime.At(MapObjects4, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)), 2));
-		const GameValue CounterEntry = IntMath::Add(
-			Runtime.TextLength(Runtime.At(
-				Runtime.At(EventValueEntry3, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43)), 0)),
-			1);
-		Runtime.SetAt(Counters,
-			40,
-			int16_t(int16_t(Runtime.Divide(CounterEntry,
-				Runtime.Divide(220,
-					DrawingContextLogic::CharacterWidth(
-						Runtime, Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-		const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			InventoryObject,
-			9,
-			9,
-			Counter,
-			Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
-			1,
-			27,
-			1,
-			1,
-			-1,
-			2,
-			1);
-		break;
-	}
-	case 2:
-	case 3:
-	case 4:
-	case 5:
-	case 6:
+	const int EventCode = int(
+		Runtime.At(Runtime.At(MapObjects2, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)), 1));
+
+	if (EventCode == 2 || EventCode == 3 || EventCode == 4 || EventCode == 5 || EventCode == 6)
 	{
 		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
 		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
@@ -3552,137 +3564,227 @@ void GameSessionLogic::UpdateStageEvents(Engine& Runtime, GameValue Self)
 			-1,
 			2,
 			1);
-		break;
 	}
-	case 7:
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 38, int16_t(20));
-		break;
-	case 8:
+	else
 	{
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-		const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			InventoryObject,
-			9,
-			9,
-			Counter,
-			Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
-			1,
-			27,
-			1,
-			1,
-			-1,
-			2,
-			1);
-		break;
-	}
-	case 9:
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
-		break;
-	case 11:
-		GameSessionLogic::ResetMenus(Runtime, Self);
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 22);
-		break;
-	case 12:
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		GameSessionLogic::ResetMenus(Runtime, Self);
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 23);
-		break;
-	case 13:
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		GameSessionLogic::ResetMenus(Runtime, Self);
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 24);
-		break;
-	case 15:
-	{
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
-		const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-		const GameValue MenuTextEntry = Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 3);
-		const GameValue MapObjects4 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
-		const GameValue EventValueEntry3 = Runtime.At(MenuTextEntry,
-			Runtime.At(
-				Runtime.At(MapObjects4, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)), 2));
-		const GameValue CounterEntry = IntMath::Add(
-			Runtime.TextLength(Runtime.At(
-				Runtime.At(EventValueEntry3, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43)), 0)),
-			1);
-		Runtime.SetAt(Counters,
-			40,
-			int16_t(int16_t(Runtime.Divide(CounterEntry,
-				Runtime.Divide(220,
-					DrawingContextLogic::CharacterWidth(
-						Runtime, Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-		const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			InventoryObject,
-			9,
-			9,
-			Counter,
-			Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
-			1,
-			27,
-			1,
-			1,
-			-1,
-			2,
-			1);
-		break;
-	}
-	case 16:
-	{
-		Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
-		DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-		DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
-		GameSessionLogic::ConfigureStageMarker(Runtime, Self);
-		const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-		const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			InventoryObject,
-			9,
-			9,
-			Counter,
-			Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
-			1,
-			27,
-			1,
-			1,
-			-1,
-			2,
-			1);
-		break;
-	}
-	default:
-		break;
+		switch (EventCode)
+		{
+			case 0:
+			{
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 38, int16_t(100));
+				const GameValue ArrowModel = Runtime.Field(Self, FieldId::GameSessionArrowModel);
+				const GameValue EventValueEntry2 =
+					IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0), 12);
+				const GameValue WorldX =
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					ArrowModel,
+					5,
+					EventValueEntry2,
+					WorldX,
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY),
+					1,
+					32,
+					1,
+					1,
+					-1,
+					1,
+					0);
+				break;
+			}
+			case 1:
+			{
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
+				const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+				const GameValue MenuTextEntry = Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 2);
+				const GameValue MapObjects4 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
+				const GameValue EventValueEntry3 = Runtime.At(MenuTextEntry,
+					Runtime.At(
+						Runtime.At(MapObjects4, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)),
+						2));
+				const GameValue CounterEntry = IntMath::Add(
+					Runtime.TextLength(
+						Runtime.At(Runtime.At(EventValueEntry3,
+									   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43)),
+							0)),
+					1);
+				Runtime.SetAt(Counters,
+					40,
+					int16_t(int16_t(Runtime.Divide(CounterEntry,
+						Runtime.Divide(220,
+							DrawingContextLogic::CharacterWidth(Runtime,
+								Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					InventoryObject,
+					9,
+					9,
+					Counter,
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
+					1,
+					27,
+					1,
+					1,
+					-1,
+					2,
+					1);
+				break;
+			}
+			case 7:
+			{
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 38, int16_t(20));
+				break;
+			}
+			case 8:
+			{
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 40, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					InventoryObject,
+					9,
+					9,
+					Counter,
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
+					1,
+					27,
+					1,
+					1,
+					-1,
+					2,
+					1);
+				break;
+			}
+			case 9:
+			{
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
+				break;
+			}
+			case 11:
+			{
+				GameSessionLogic::ResetMenus(Runtime, Self);
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 22);
+				break;
+			}
+			case 12:
+			{
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				GameSessionLogic::ResetMenus(Runtime, Self);
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 23);
+				break;
+			}
+			case 13:
+			{
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				GameSessionLogic::ResetMenus(Runtime, Self);
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 24);
+				break;
+			}
+			case 15:
+			{
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
+				const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+				const GameValue MenuTextEntry = Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 3);
+				const GameValue MapObjects4 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
+				const GameValue EventValueEntry3 = Runtime.At(MenuTextEntry,
+					Runtime.At(
+						Runtime.At(MapObjects4, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEventValues), 0)),
+						2));
+				const GameValue CounterEntry = IntMath::Add(
+					Runtime.TextLength(
+						Runtime.At(Runtime.At(EventValueEntry3,
+									   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43)),
+							0)),
+					1);
+				Runtime.SetAt(Counters,
+					40,
+					int16_t(int16_t(Runtime.Divide(CounterEntry,
+						Runtime.Divide(220,
+							DrawingContextLogic::CharacterWidth(Runtime,
+								Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0)))))));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					InventoryObject,
+					9,
+					9,
+					Counter,
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
+					1,
+					27,
+					1,
+					1,
+					-1,
+					2,
+					1);
+				break;
+			}
+			case 16:
+			{
+				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 1);
+				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(1));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
+				Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 47, int16_t(0));
+				GameSessionLogic::ConfigureStageMarker(Runtime, Self);
+				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 13);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					InventoryObject,
+					9,
+					9,
+					Counter,
+					Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 14),
+					1,
+					27,
+					1,
+					1,
+					-1,
+					2,
+					1);
+				break;
+			}
+			default:
+			{
+				break;
+			}
+		}
 	}
 
 	GameSessionLogic::ClearKeys(Runtime, Self);
@@ -3707,62 +3809,65 @@ void GameSessionLogic::UseItem(Engine& Runtime, GameValue Self, GameValue Index)
 
 	switch (int(Index))
 	{
-	case 12:
-	{
-		const GameValue Health =
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
-		Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 100));
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	case 13:
-	{
-		const GameValue Health =
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
-		Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 300));
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	case 14:
-	{
-		const GameValue Health =
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
-		Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 600));
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	case 15:
-	{
-		const GameValue Energy =
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-		Runtime.SetAt(Energy, 0, IntMath::Add(Runtime.At(Energy, 0), 200));
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	case 16:
-	{
-		const GameValue Energy =
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-		Runtime.SetAt(Energy,
-			0,
-			Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 6, int16_t(375));
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	case 17:
-	{
-		const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-		Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
-		break;
-	}
-	default:
-		break;
+		case 12:
+		{
+			const GameValue Health =
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
+			Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 100));
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		case 13:
+		{
+			const GameValue Health =
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
+			Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 300));
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		case 14:
+		{
+			const GameValue Health =
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorHealth);
+			Runtime.SetAt(Health, 0, IntMath::Add(Runtime.At(Health, 0), 600));
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		case 15:
+		{
+			const GameValue Energy =
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
+			Runtime.SetAt(Energy, 0, IntMath::Add(Runtime.At(Energy, 0), 200));
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		case 16:
+		{
+			const GameValue Energy =
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
+			Runtime.SetAt(Energy,
+				0,
+				Runtime.At(
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 6, int16_t(375));
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		case 17:
+		{
+			const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+			Runtime.SetAt(Inventory, Index, IntMath::Subtract(Runtime.At(Inventory, Index), 1));
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue HeroEntry =

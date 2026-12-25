@@ -424,19 +424,25 @@ void GameSessionLogic::PrepareStageObjects(Engine& Runtime, GameValue Self)
 
 		switch (int(Runtime.Field(Self, FieldId::AnimationLibraryStageVariant)))
 		{
-		case 0:
-		{
-			Index = 6;
-			break;
-		}
-		case 3:
-		case 4:
-		{
-			Index = 15;
-			break;
-		}
-		default:
-			break;
+			case 0:
+			{
+				Index = 6;
+				break;
+			}
+			case 3:
+			{
+				Index = 15;
+				break;
+			}
+			case 4:
+			{
+				Index = 15;
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		Runtime.SetField(Self, FieldId::GameSessionBackgroundObjects, Runtime.Array(Kind::ArrayOfObject, Index));
@@ -650,65 +656,67 @@ void GameSessionLogic::SetObjectAction(
 		switch (
 			int(Runtime.At(Runtime.At(HeroAttributes, Runtime.Field(StageData, FieldId::StageDataVariantIndex)), 12)))
 		{
-		case 6:
-		{
-			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-			GameSessionLogic::ConfigureStageObject(Runtime,
-				Self,
-				Hero,
-				20,
-				43,
-				0,
-				0,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-				0,
-				1,
-				1,
-				-1,
-				1,
-				1);
-			return;
-		}
-		case 7:
-		{
-			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-			GameSessionLogic::ConfigureStageObject(Runtime,
-				Self,
-				Hero,
-				20,
-				46,
-				0,
-				0,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-				0,
-				1,
-				1,
-				-1,
-				1,
-				1);
-			return;
-		}
-		case 8:
-		{
-			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-			GameSessionLogic::ConfigureStageObject(Runtime,
-				Self,
-				Hero,
-				20,
-				49,
-				0,
-				0,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-				0,
-				1,
-				1,
-				-1,
-				1,
-				1);
-			return;
-		}
-		default:
-			return;
+			case 6:
+			{
+				const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					Hero,
+					20,
+					43,
+					0,
+					0,
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+					0,
+					1,
+					1,
+					-1,
+					1,
+					1);
+				return;
+			}
+			case 7:
+			{
+				const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					Hero,
+					20,
+					46,
+					0,
+					0,
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+					0,
+					1,
+					1,
+					-1,
+					1,
+					1);
+				return;
+			}
+			case 8:
+			{
+				const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+				GameSessionLogic::ConfigureStageObject(Runtime,
+					Self,
+					Hero,
+					20,
+					49,
+					0,
+					0,
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+					0,
+					1,
+					1,
+					-1,
+					1,
+					1);
+				return;
+			}
+			default:
+			{
+				return;
+			}
 		}
 	}
 
@@ -727,65 +735,67 @@ void GameSessionLogic::SetObjectAction(
 
 	switch (int(Runtime.At(Runtime.At(HeroAttributes2, Runtime.Field(StageData, FieldId::StageDataVariantIndex)), 12)))
 	{
-	case 6:
-	{
-		const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			Hero,
-			20,
-			45,
-			0,
-			0,
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-			0,
-			1,
-			1,
-			-1,
-			1,
-			1);
-		return;
-	}
-	case 7:
-	{
-		const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			Hero,
-			20,
-			48,
-			0,
-			0,
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-			0,
-			1,
-			1,
-			-1,
-			1,
-			1);
-		return;
-	}
-	case 8:
-	{
-		const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-		GameSessionLogic::ConfigureStageObject(Runtime,
-			Self,
-			Hero,
-			20,
-			51,
-			0,
-			0,
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-			0,
-			1,
-			1,
-			-1,
-			1,
-			1);
-		return;
-	}
-	default:
-		return;
+		case 6:
+		{
+			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+			GameSessionLogic::ConfigureStageObject(Runtime,
+				Self,
+				Hero,
+				20,
+				45,
+				0,
+				0,
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+				0,
+				1,
+				1,
+				-1,
+				1,
+				1);
+			return;
+		}
+		case 7:
+		{
+			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+			GameSessionLogic::ConfigureStageObject(Runtime,
+				Self,
+				Hero,
+				20,
+				48,
+				0,
+				0,
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+				0,
+				1,
+				1,
+				-1,
+				1,
+				1);
+			return;
+		}
+		case 8:
+		{
+			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+			GameSessionLogic::ConfigureStageObject(Runtime,
+				Self,
+				Hero,
+				20,
+				51,
+				0,
+				0,
+				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
+				0,
+				1,
+				1,
+				-1,
+				1,
+				1);
+			return;
+		}
+		default:
+		{
+			return;
+		}
 	}
 }
 
@@ -914,6 +924,7 @@ void GameSessionLogic::UpdateMovingObjects(Engine& Runtime, GameValue Self)
 		GameValue UpdateMovingObjectsStep3 = 0;
 
 		GameValue UpdateMovingObjectsSelection = 0;
+
 		while (UpdateMovingObjectsStep3 < Runtime.Length(Runtime.Field(Self, FieldId::GameSessionBackgroundObjects)))
 		{
 			const GameValue BackgroundObjectEntry =

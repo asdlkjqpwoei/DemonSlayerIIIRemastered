@@ -224,24 +224,30 @@ void GameCanvasLogic::DrawBattleHud(Engine& Runtime,
 
 	switch (int(FindHealingItem))
 	{
-	case -1:
-	case 12:
-	{
-		Index = 18;
-		break;
-	}
-	case 13:
-	{
-		Index = 19;
-		break;
-	}
-	case 14:
-	{
-		Index = 20;
-		break;
-	}
-	default:
-		break;
+		case -1:
+		{
+			Index = 18;
+			break;
+		}
+		case 12:
+		{
+			Index = 18;
+			break;
+		}
+		case 13:
+		{
+			Index = 19;
+			break;
+		}
+		case 14:
+		{
+			Index = 20;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue ImageRow3 = Runtime.At(ImageRows, 26);
@@ -295,19 +301,25 @@ void GameCanvasLogic::DrawBattleHud(Engine& Runtime,
 
 	switch (int(FindManaItem))
 	{
-	case -1:
-	case 15:
-	{
-		Index = 21;
-		break;
-	}
-	case 16:
-	{
-		Index = 22;
-		break;
-	}
-	default:
-		break;
+		case -1:
+		{
+			Index = 21;
+			break;
+		}
+		case 15:
+		{
+			Index = 21;
+			break;
+		}
+		case 16:
+		{
+			Index = 22;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue ImageRow4 = Runtime.At(ImageRows, 26);
@@ -658,24 +670,26 @@ void GameCanvasLogic::DrawDigits(Engine& Runtime,
 
 	switch (int(Anchor))
 	{
-	case 0:
-	{
-		DrawDigitsPart = Number;
-		break;
-	}
-	case 1:
-	{
-		DrawDigitsPart = IntMath::Subtract(Number, IntMath::Multiply(IntMath::Subtract(DigitCount, 1), Spacing));
-		break;
-	}
-	case 2:
-	{
-		DrawDigitsPart =
-			IntMath::Subtract(Number, Runtime.Divide(IntMath::Multiply(IntMath::Subtract(DigitCount, 1), Spacing), 2));
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			DrawDigitsPart = Number;
+			break;
+		}
+		case 1:
+		{
+			DrawDigitsPart = IntMath::Subtract(Number, IntMath::Multiply(IntMath::Subtract(DigitCount, 1), Spacing));
+			break;
+		}
+		case 2:
+		{
+			DrawDigitsPart = IntMath::Subtract(
+				Number, Runtime.Divide(IntMath::Multiply(IntMath::Subtract(DigitCount, 1), Spacing), 2));
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	for (GameValue Index = 0; Index < DigitCount; Index = IntMath::Add(Index, 1))
@@ -934,6 +948,7 @@ void GameCanvasLogic::DrawTileLayer(Engine& Runtime,
 
 	GameValue CollectionItem = 0;
 	GameValue CollectionItem2 = 0;
+
 	while (ShortIndex < Runtime.Length(LayerCells))
 	{
 		if (Runtime.At(LayerCells, IntMath::Add(ShortIndex, 2)) >= 0)
@@ -1232,36 +1247,23 @@ GameValue GameCanvasLogic::LookupColor(Engine& Runtime, GameValue PaletteIndex)
 
 	GameValue LookupColorResult = RenderColors::RgbFDFFCA;
 
-	switch (int(PaletteIndex))
-	{
-	case 0:
+	const int PaletteId = int(PaletteIndex);
+
+	if (PaletteId == 0)
 	{
 		LookupColorResult = RenderColors::White;
-		break;
 	}
-	case 1:
-	case 2:
-	case 3:
+	else if (PaletteId == 1 || PaletteId == 2 || PaletteId == 3)
 	{
 		LookupColorResult = RenderColors::Rgb65D86D;
-		break;
 	}
-	case 4:
-	case 5:
-	case 6:
+	else if (PaletteId == 4 || PaletteId == 5 || PaletteId == 6)
 	{
 		LookupColorResult = RenderColors::Rgb3DB4EB;
-		break;
 	}
-	case 7:
-	case 8:
-	case 9:
+	else if (PaletteId == 7 || PaletteId == 8 || PaletteId == 9)
 	{
 		LookupColorResult = RenderColors::RgbB25FF9;
-		break;
-	}
-	default:
-		break;
 	}
 
 	return LookupColorResult;

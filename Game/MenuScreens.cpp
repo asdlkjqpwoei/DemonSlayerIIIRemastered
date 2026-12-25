@@ -153,6 +153,7 @@ void GameCanvasLogic::DrawBossList(Engine& Runtime,
 	GameValue Amount = IntMath::Multiply(SelectedIndex, CursorX);
 
 	GameValue Amount2 = 0;
+
 	while (true)
 	{
 		const GameValue Count =
@@ -433,70 +434,74 @@ void GameCanvasLogic::DrawControlHelp(Engine& Runtime,
 
 	switch (int(PageIndex))
 	{
-	case 0:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
-			0,
-			0,
-			LayoutRules::GameCanvasDrawControlHelpSetClipBoxWidth,
-			LayoutRules::GameCanvasDrawControlHelpSetClipBoxHeight);
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbFDFFCA);
-		constexpr const wchar_t* Rows[] = {GameMessages::GameCanvasDrawControlHelpLabel,
-			GameMessages::GameCanvasDrawControlHelpLabel2,
-			GameMessages::GameCanvasDrawControlHelpLabel3,
-			GameMessages::GameCanvasDrawControlHelpLabel4,
-			GameMessages::GameCanvasDrawControlHelpLabel5,
-			GameMessages::GameCanvasDrawControlHelpLabel6,
-			GameMessages::GameCanvasDrawControlHelpLabel7,
-			GameMessages::GameCanvasDrawControlHelpLabel8,
-			GameMessages::GameCanvasDrawControlHelpLabel9,
-			GameMessages::GameCanvasDrawControlHelpLabel10,
-			GameMessages::HintHelpMenu,
-			GameMessages::HintHelpConfirm,
-			GameMessages::HintHelpStory};
-		int Y = LayoutRules::GameCanvasDrawControlHelpWidth;
-
-		for (const wchar_t* Row : Rows)
+		case 0:
 		{
-			Runtime.DrawTextRun(Graphics,
-				Runtime.ToString(Runtime.Intern(Row)),
-				LayoutRules::GameCanvasDrawControlHelpTextLineAnchorX,
-				Y,
-				20,
-				180);
-			Y += HintLayout::HelpRowStep;
-		}
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
+				0,
+				0,
+				LayoutRules::GameCanvasDrawControlHelpSetClipBoxWidth,
+				LayoutRules::GameCanvasDrawControlHelpSetClipBoxHeight);
+			Runtime.SetBrushColor(
+				Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbFDFFCA);
+			constexpr const wchar_t* Rows[] = {GameMessages::GameCanvasDrawControlHelpLabel,
+				GameMessages::GameCanvasDrawControlHelpLabel2,
+				GameMessages::GameCanvasDrawControlHelpLabel3,
+				GameMessages::GameCanvasDrawControlHelpLabel4,
+				GameMessages::GameCanvasDrawControlHelpLabel5,
+				GameMessages::GameCanvasDrawControlHelpLabel6,
+				GameMessages::GameCanvasDrawControlHelpLabel7,
+				GameMessages::GameCanvasDrawControlHelpLabel8,
+				GameMessages::GameCanvasDrawControlHelpLabel9,
+				GameMessages::GameCanvasDrawControlHelpLabel10,
+				GameMessages::HintHelpMenu,
+				GameMessages::HintHelpConfirm,
+				GameMessages::HintHelpStory};
+			int Y = LayoutRules::GameCanvasDrawControlHelpWidth;
 
-		break;
-	}
-	case 1:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
-			0,
-			0,
-			LayoutRules::GameCanvasDrawControlHelpSetClipBoxWidth,
-			LayoutRules::GameCanvasDrawControlHelpSetClipBoxHeight);
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbFDFFCA);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawControlHelpLabel11);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue LineHeight = Runtime.Field(Self, FieldId::GameCanvasLineHeight);
-		GameCanvasLogic::Render(Runtime,
-			Graphics2,
-			Text,
-			RenderColors::RgbD0A460,
-			LayoutRules::GameCanvasDrawControlHelpTop,
-			LayoutRules::GameCanvasDrawControlHelpWidth,
-			LineHeight,
-			185,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		break;
-	}
-	default:
-		break;
+			for (const wchar_t* Row : Rows)
+			{
+				Runtime.DrawTextRun(Graphics,
+					Runtime.ToString(Runtime.Intern(Row)),
+					LayoutRules::GameCanvasDrawControlHelpTextLineAnchorX,
+					Y,
+					20,
+					180);
+				Y += HintLayout::HelpRowStep;
+			}
+
+			break;
+		}
+		case 1:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
+				0,
+				0,
+				LayoutRules::GameCanvasDrawControlHelpSetClipBoxWidth,
+				LayoutRules::GameCanvasDrawControlHelpSetClipBoxHeight);
+			Runtime.SetBrushColor(
+				Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbFDFFCA);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawControlHelpLabel11);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue LineHeight = Runtime.Field(Self, FieldId::GameCanvasLineHeight);
+			GameCanvasLogic::Render(Runtime,
+				Graphics2,
+				Text,
+				RenderColors::RgbD0A460,
+				LayoutRules::GameCanvasDrawControlHelpTop,
+				LayoutRules::GameCanvasDrawControlHelpWidth,
+				LineHeight,
+				185,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
@@ -1710,317 +1715,328 @@ void GameCanvasLogic::DrawScoreDialog(Engine& Runtime,
 
 	switch (int(Score))
 	{
-	case 40:
-	case 42:
-	default:
-		break;
-	case 41:
-	{
-		const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 4);
-		Runtime.Fill(DrawScoreDialogRows,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel2),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel3),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel4)});
-		const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel5),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			0,
-			17);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel6));
-		const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder, Runtime.At(Configuration, 1));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2))),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorY,
-			17);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel7));
-		const GameValue TextBuilder4 = Runtime.AppendNumber(TextBuilder3, Runtime.At(Configuration, 1));
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder4, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2))),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep2,
-			17);
-		GameValue Index2 = 0;
-
-		while (Index2 < Runtime.Length(DrawScoreDialogRows2))
+		case 40:
 		{
-			if (Index2 == 0)
-			{
-				Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::Red);
-			}
-			else
-			{
-				Runtime.SetBrushColor(
-					Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-			}
-
-			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-			const GameValue Row = Runtime.At(DrawScoreDialogRows2, Index2);
-			Runtime.DrawTextLine(Graphics4,
-				Row,
-				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
-				IntMath::Add(80, IntMath::Multiply(Index2, 20)),
-				20);
-			Index2 = IntMath::Add(Index2, 1);
+			break;
 		}
-
-		const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows3,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel8),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel9)});
-		const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics5,
-			Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 0)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			36);
-		const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics6,
-			Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 1)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			40);
-		break;
-	}
-	case 43:
-	{
-		const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel10),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel11)});
-		const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
-		const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows3,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel12),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel13)});
-		const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
-		GameValue Index2 = 0;
-
-		while (Index2 < Runtime.Length(DrawScoreDialogRows32))
+		case 42:
 		{
+			break;
+		}
+		default:
+		{
+			break;
+		}
+		case 41:
+		{
+			const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 4);
+			Runtime.Fill(DrawScoreDialogRows,
+				0,
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel2),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel3),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel4)});
+			const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
 			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-			const GameValue Row = Runtime.At(DrawScoreDialogRows32, Index2);
 			Runtime.DrawTextLine(Graphics,
-				Row,
-				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep5,
-				IntMath::Add(40, IntMath::Multiply(Index2, 20)),
-				20);
-			Index2 = IntMath::Add(Index2, 1);
-		}
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel5),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+				0,
+				17);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel14),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			0,
-			17);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 0)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			36);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			40);
-		break;
-	}
-	case 44:
-	{
-		const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 12);
-		Runtime.Fill(DrawScoreDialogRows,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel15),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel16),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel17),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel18),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel19),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel20),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel21),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel22),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel23),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel24),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel25),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel26)});
-		const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
-		const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows3,
-			0,
-			{Runtime.Intern(GameMessages::SlayerAppInitializeLabel),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel27)});
-		const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
-		GameValue Index2 = 0;
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel6));
+			const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder, Runtime.At(Configuration, 1));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(
+					Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2))),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorY,
+				17);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-		while (Index2 < Runtime.Length(DrawScoreDialogRows2))
-		{
-			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-			const GameValue Row = Runtime.At(DrawScoreDialogRows2, Index2);
-			Runtime.DrawTextLine(Graphics,
-				Row,
-				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep6,
-				IntMath::Add(IntMath::Add(30, IntMath::Multiply(Index2, 20)), 5),
-				20);
-			Index2 = IntMath::Add(Index2, 1);
-		}
+			const GameValue TextBuilder3 =
+				Runtime.AppendText(TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel7));
+			const GameValue TextBuilder4 = Runtime.AppendNumber(TextBuilder3, Runtime.At(Configuration, 1));
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.FinishText(
+					Runtime.AppendText(TextBuilder4, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2))),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep2,
+				17);
+			GameValue Index2 = 0;
 
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel28),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			0,
-			17);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 1)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			40);
-		break;
-	}
-	case 45:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel29),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			0,
-			17);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel30),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep4,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel31),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep5,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel32),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep6,
-			20);
-		const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics5,
-			Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel33),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep7,
-			17);
-		const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows,
-			0,
-			{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel34),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel11)});
-		const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics6,
-			Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 0)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			36);
-		const GameValue Graphics7 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics7,
-			Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			40);
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		Runtime.FillRectangle(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
-			LayoutRules::GameCanvasDrawScoreDialogFillRectangleOriginX,
-			LayoutRules::GameCanvasDrawScoreDialogFillRectangleOriginY,
-			LayoutRules::GameCanvasDrawScoreDialogFillRectangleBoxWidth,
-			LayoutRules::GameCanvasDrawScoreDialogFillRectangleBoxHeight);
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbA85B2B);
-		Runtime.DrawTextLine(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
-			Text,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep7,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep8,
-			20);
-		break;
-	}
-	case 46:
-	{
-		const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
-		Runtime.Fill(DrawScoreDialogRows,
-			0,
-			{Runtime.Intern(GameMessages::SlayerAppInitializeLabel),
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel27)});
-		const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
+			while (Index2 < Runtime.Length(DrawScoreDialogRows2))
+			{
+				if (Index2 == 0)
+				{
+					Runtime.SetBrushColor(
+						Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::Red);
+				}
+				else
+				{
+					Runtime.SetBrushColor(
+						Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+				}
 
-		if (Enabled != 0)
-		{
+				const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+				const GameValue Row = Runtime.At(DrawScoreDialogRows2, Index2);
+				Runtime.DrawTextLine(Graphics4,
+					Row,
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
+					IntMath::Add(80, IntMath::Multiply(Index2, 20)),
+					20);
+				Index2 = IntMath::Add(Index2, 1);
+			}
+
 			const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
 			Runtime.Fill(DrawScoreDialogRows3,
 				0,
-				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel35),
-					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel36)});
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel8),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel9)});
 			const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics5,
+				Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 0)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				36);
+			const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics6,
+				Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 1)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				40);
+			break;
+		}
+		case 43:
+		{
+			const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
+			Runtime.Fill(DrawScoreDialogRows,
+				0,
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel10),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel11)});
+			const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
+			const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
+			Runtime.Fill(DrawScoreDialogRows3,
+				0,
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel12),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel13)});
+			const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
+			GameValue Index2 = 0;
 
-			for (GameValue Index2 = 0; Index2 < Runtime.Length(DrawScoreDialogRows32); Index2 = IntMath::Add(Index2, 1))
+			while (Index2 < Runtime.Length(DrawScoreDialogRows32))
 			{
 				const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
 				const GameValue Row = Runtime.At(DrawScoreDialogRows32, Index2);
 				Runtime.DrawTextLine(Graphics,
 					Row,
-					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-					IntMath::Add(50, IntMath::Multiply(Index2, 25)),
-					17);
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep5,
+					IntMath::Add(40, IntMath::Multiply(Index2, 20)),
+					20);
+				Index2 = IntMath::Add(Index2, 1);
 			}
+
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel14),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+				0,
+				17);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 0)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				36);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				40);
+			break;
 		}
-		else
+		case 44:
+		{
+			const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 12);
+			Runtime.Fill(DrawScoreDialogRows,
+				0,
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel15),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel16),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel17),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel18),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel19),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel20),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel21),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel22),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel23),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel24),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel25),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel26)});
+			const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
+			const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
+			Runtime.Fill(DrawScoreDialogRows3,
+				0,
+				{Runtime.Intern(GameMessages::SlayerAppInitializeLabel),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel27)});
+			const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
+			GameValue Index2 = 0;
+
+			while (Index2 < Runtime.Length(DrawScoreDialogRows2))
+			{
+				const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+				const GameValue Row = Runtime.At(DrawScoreDialogRows2, Index2);
+				Runtime.DrawTextLine(Graphics,
+					Row,
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep6,
+					IntMath::Add(IntMath::Add(30, IntMath::Multiply(Index2, 20)), 5),
+					20);
+				Index2 = IntMath::Add(Index2, 1);
+			}
+
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel28),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+				0,
+				17);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.At(DrawScoreDialogRows32, Runtime.At(Bytes, 1)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				40);
+			break;
+		}
+		case 45:
 		{
 			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
 			Runtime.DrawTextLine(Graphics,
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel37),
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel29),
 				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep9,
+				0,
 				17);
 			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
 			Runtime.DrawTextLine(Graphics2,
-				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel38),
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel30),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep4,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel31),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep5,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel32),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep2,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep6,
+				20);
+			const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics5,
+				Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel33),
 				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
-				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep10,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep7,
 				17);
+			const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
+			Runtime.Fill(DrawScoreDialogRows,
+				0,
+				{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel34),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel11)});
+			const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics6,
+				Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 0)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				36);
+			const GameValue Graphics7 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics7,
+				Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				40);
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			Runtime.FillRectangle(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
+				LayoutRules::GameCanvasDrawScoreDialogFillRectangleOriginX,
+				LayoutRules::GameCanvasDrawScoreDialogFillRectangleOriginY,
+				LayoutRules::GameCanvasDrawScoreDialogFillRectangleBoxWidth,
+				LayoutRules::GameCanvasDrawScoreDialogFillRectangleBoxHeight);
+			Runtime.SetBrushColor(
+				Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbA85B2B);
+			Runtime.DrawTextLine(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
+				Text,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep7,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep8,
+				20);
+			break;
 		}
+		case 46:
+		{
+			const GameValue DrawScoreDialogRows = Runtime.Array(Kind::ArrayOfObject, 2);
+			Runtime.Fill(DrawScoreDialogRows,
+				0,
+				{Runtime.Intern(GameMessages::SlayerAppInitializeLabel),
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel27)});
+			const GameValue DrawScoreDialogRows2 = DrawScoreDialogRows;
 
-		Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
-			LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
-			40);
-		break;
-	}
+			if (Enabled != 0)
+			{
+				const GameValue DrawScoreDialogRows3 = Runtime.Array(Kind::ArrayOfObject, 2);
+				Runtime.Fill(DrawScoreDialogRows3,
+					0,
+					{Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel35),
+						Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel36)});
+				const GameValue DrawScoreDialogRows32 = DrawScoreDialogRows3;
+
+				for (GameValue Index2 = 0; Index2 < Runtime.Length(DrawScoreDialogRows32);
+					Index2 = IntMath::Add(Index2, 1))
+				{
+					const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue Row = Runtime.At(DrawScoreDialogRows32, Index2);
+					Runtime.DrawTextLine(Graphics,
+						Row,
+						LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+						IntMath::Add(50, IntMath::Multiply(Index2, 25)),
+						17);
+				}
+			}
+			else
+			{
+				const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+				Runtime.DrawTextLine(Graphics,
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel37),
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep9,
+					17);
+				const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+				Runtime.DrawTextLine(Graphics2,
+					Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel38),
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorX,
+					LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep10,
+					17);
+			}
+
+			Runtime.SetBrushColor(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::White);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.At(DrawScoreDialogRows2, Runtime.At(Bytes, 1)),
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorXStep4,
+				LayoutRules::GameCanvasDrawScoreDialogTextLineAnchorYStep3,
+				40);
+			break;
+		}
 	}
 
 	if (Score == 46)
@@ -2159,43 +2175,45 @@ void GameCanvasLogic::DrawTrainingAreas(Engine& Runtime,
 
 		switch (int(Runtime.At(Runtime.At(MapObjects, Index), 1)))
 		{
-		case 1:
-		{
-			Index2 = 2;
-			break;
-		}
-		case 2:
-		{
-			Index2 = 4;
-			break;
-		}
-		case 3:
-		{
-			Index2 = 5;
-			break;
-		}
-		case 4:
-		{
-			Index2 = 6;
-			break;
-		}
-		case 5:
-		{
-			Index2 = 7;
-			break;
-		}
-		case 6:
-		{
-			Index2 = 8;
-			break;
-		}
-		case 15:
-		{
-			Index2 = 3;
-			break;
-		}
-		default:
-			break;
+			case 1:
+			{
+				Index2 = 2;
+				break;
+			}
+			case 2:
+			{
+				Index2 = 4;
+				break;
+			}
+			case 3:
+			{
+				Index2 = 5;
+				break;
+			}
+			case 4:
+			{
+				Index2 = 6;
+				break;
+			}
+			case 5:
+			{
+				Index2 = 7;
+				break;
+			}
+			case 6:
+			{
+				Index2 = 8;
+				break;
+			}
+			case 15:
+			{
+				Index2 = 3;
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		if (DrawTrainingAreasCode == 0)

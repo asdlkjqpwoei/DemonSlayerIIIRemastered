@@ -194,11 +194,6 @@ GameValue Engine::DeleteStore(GameValue StoreName)
 	return 0;
 }
 
-GameValue Engine::DisplayDevice(GameValue Application)
-{
-	return Device;
-}
-
 GameValue Engine::EncodeString(GameValue Line)
 {
 	const Wide& Content = Resolve(Line).String;

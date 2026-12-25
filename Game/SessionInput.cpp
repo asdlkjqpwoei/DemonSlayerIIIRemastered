@@ -218,34 +218,42 @@ void SessionInput::Dispatch()
 
 	switch (Mode)
 	{
-	case 4:
-		HandleMenu();
-		break;
-	case 7:
-		HandleAdventure();
-		break;
-	case 27:
-		if (Runtime.Field(Field(FieldId::GameSessionStageModel), FieldId::StageDataModelIndex) == 49 && !Counter(74) &&
-			Held('0'))
+		case 4:
 		{
-			Release('0');
-			GameSessionLogic::BeginScreenTransition(Runtime, Session);
-			Runtime.SetAt(Field(FieldId::ProgressDataMessageValues), 0, 0);
+			HandleMenu();
+			break;
 		}
-
-		break;
-	case 42:
-		if (Confirm())
+		case 7:
 		{
-			FinishSoundPrompt(true);
+			HandleAdventure();
+			break;
 		}
-
-		if (Held(-7))
+		case 27:
 		{
-			FinishSoundPrompt(false);
-		}
+			if (Runtime.Field(Field(FieldId::GameSessionStageModel), FieldId::StageDataModelIndex) == 49 &&
+				!Counter(74) && Held('0'))
+			{
+				Release('0');
+				GameSessionLogic::BeginScreenTransition(Runtime, Session);
+				Runtime.SetAt(Field(FieldId::ProgressDataMessageValues), 0, 0);
+			}
 
-		break;
+			break;
+		}
+		case 42:
+		{
+			if (Confirm())
+			{
+				FinishSoundPrompt(true);
+			}
+
+			if (Held(-7))
+			{
+				FinishSoundPrompt(false);
+			}
+
+			break;
+		}
 	}
 }
 

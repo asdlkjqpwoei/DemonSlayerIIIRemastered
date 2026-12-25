@@ -39,26 +39,38 @@ GameValue RecordStorageLogic::AccessRecord(Engine& Runtime,
 
 		switch (int(AccessMode))
 		{
-		case 0:
-			Runtime.SetField(Self,
-				FieldId::RecordStorageCount,
-				Runtime.RecordCount(Runtime.Field(Self, FieldId::RecordStorageHandle)));
-			break;
-		case 1:
-			static_cast<void>(Runtime.AppendRecord(
-				Runtime.Field(Self, FieldId::RecordStorageHandle), AccessRecordData, Offset, Length));
-			break;
-		case 2:
-			Runtime.DeleteRecord(Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex);
-			break;
-		case 3:
-			return Runtime.ReadRecord(Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex);
-		case 4:
-			Runtime.ReplaceRecord(
-				Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex, AccessRecordData, Offset, Length);
-			break;
-		default:
-			break;
+			case 0:
+			{
+				Runtime.SetField(Self,
+					FieldId::RecordStorageCount,
+					Runtime.RecordCount(Runtime.Field(Self, FieldId::RecordStorageHandle)));
+				break;
+			}
+			case 1:
+			{
+				static_cast<void>(Runtime.AppendRecord(
+					Runtime.Field(Self, FieldId::RecordStorageHandle), AccessRecordData, Offset, Length));
+				break;
+			}
+			case 2:
+			{
+				Runtime.DeleteRecord(Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex);
+				break;
+			}
+			case 3:
+			{
+				return Runtime.ReadRecord(Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex);
+			}
+			case 4:
+			{
+				Runtime.ReplaceRecord(
+					Runtime.Field(Self, FieldId::RecordStorageHandle), RecordIndex, AccessRecordData, Offset, Length);
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		return 0;

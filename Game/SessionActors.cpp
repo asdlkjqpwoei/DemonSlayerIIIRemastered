@@ -114,18 +114,22 @@ bool GameSessionLogic::CheckActorMovement(
 
 			switch (int(Runtime.Field(BattleActor, FieldId::StageDataFacing)))
 			{
-			case 1:
-			{
-				CheckActorMovementStep = IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 96);
-				break;
-			}
-			case 2:
-			{
-				CheckActorMovementStep = IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 144);
-				break;
-			}
-			default:
-				break;
+				case 1:
+				{
+					CheckActorMovementStep =
+						IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 96);
+					break;
+				}
+				case 2:
+				{
+					CheckActorMovementStep =
+						IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 144);
+					break;
+				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		else
@@ -397,16 +401,24 @@ GameValue GameSessionLogic::ClampActorPosition(Engine& Runtime, GameValue Battle
 
 	switch (int(Runtime.Field(BattleActor, FieldId::StageDataFacing)))
 	{
-	case 1:
-		Runtime.SetAt(
-			ClampActorPositionCells, 0, IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 96));
-		break;
-	case 2:
-		Runtime.SetAt(
-			ClampActorPositionCells, 0, IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 144));
-		break;
-	default:
-		break;
+		case 1:
+		{
+			Runtime.SetAt(ClampActorPositionCells,
+				0,
+				IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 96));
+			break;
+		}
+		case 2:
+		{
+			Runtime.SetAt(ClampActorPositionCells,
+				0,
+				IntMath::Subtract(Runtime.Field(BattleActor, FieldId::StageDataWorldX), 144));
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue ClampActorPositionCellEntry = Runtime.At(ClampActorPositionCells, 0);
@@ -719,9 +731,9 @@ GameValue GameSessionLogic::CreateStageActor(Engine& Runtime,
 
 	GameValue CreateStageActorResult = 0;
 
-	switch (int(ActorIndex))
-	{
-	case 0:
+	const int ActorId = int(ActorIndex);
+
+	if (ActorId == 0)
 	{
 		const GameValue HeroStats = Runtime.New(Kind::HeroStats);
 		HeroStatsLogic::InitializeHeroStats(Runtime, HeroStats);
@@ -772,19 +784,9 @@ GameValue GameSessionLogic::CreateStageActor(Engine& Runtime,
 		Runtime.SetAt(Runtime.Field(HeroStats, FieldId::BattleActorFlags), 11, int8_t(1));
 		CreateStageActorResult = HeroStats;
 		BattleActorLogic::SetWorldPosition(Runtime, HeroStats, SpawnX, SpawnY);
-		break;
 	}
-	case 1:
-	case 2:
-	case 3:
-	case 4:
-	case 5:
-	case 6:
-	case 7:
-	case 8:
-	case 9:
-	case 10:
-	case 11:
+	else if (ActorId == 1 || ActorId == 2 || ActorId == 3 || ActorId == 4 || ActorId == 5 || ActorId == 6 ||
+		ActorId == 7 || ActorId == 8 || ActorId == 9 || ActorId == 10 || ActorId == 11)
 	{
 		const GameValue EnemyActor = Runtime.New(Kind::EnemyActor);
 		EnemyActorLogic::InitializeEnemyActor(Runtime, EnemyActor);
@@ -800,18 +802,9 @@ GameValue GameSessionLogic::CreateStageActor(Engine& Runtime,
 		}
 
 		CreateStageActorResult = EnemyActor;
-		break;
 	}
-	case 12:
-	case 13:
-	case 14:
-	case 15:
-	case 16:
-	case 17:
-	case 18:
-	case 19:
-	case 20:
-	case 21:
+	else if (ActorId == 12 || ActorId == 13 || ActorId == 14 || ActorId == 15 || ActorId == 16 || ActorId == 17 ||
+		ActorId == 18 || ActorId == 19 || ActorId == 20 || ActorId == 21)
 	{
 		const GameValue EnemyActor = Runtime.New(Kind::EnemyActor);
 		EnemyActorLogic::InitializeEnemyActor(Runtime, EnemyActor);
@@ -839,10 +832,6 @@ GameValue GameSessionLogic::CreateStageActor(Engine& Runtime,
 			ModelPlacementEntry3,
 			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 140));
 		BattleActorLogic::SetWorldPosition(Runtime, EnemyActor, IntMath::Add(SpawnX, 20), SpawnY);
-		break;
-	}
-	default:
-		break;
 	}
 
 	if (ActorIndex >= 1 && ActorIndex <= 21)
@@ -1346,63 +1335,6 @@ GameValue GameSessionLogic::ResolveAttackContact(Engine& Runtime,
 	}
 
 	return Contact;
-}
-
-void GameSessionLogic::ResolveHeroAttacks(Engine& Runtime, GameValue Self, GameValue Hero, bool IncludeMagic)
-{
-	const GameValue Enemies = Runtime.Field(Self, FieldId::GameSessionEnemies);
-
-	if (!Enemies)
-	{
-		return;
-	}
-
-	for (GameValue Index = 0; Index < Runtime.Length(Enemies); ++Index)
-	{
-		const GameValue Enemy = Runtime.At(Enemies, Index);
-
-		if (!Enemy)
-		{
-			continue;
-		}
-
-		ResolveHeroTarget(Runtime, Self, Hero, Enemy, IncludeMagic);
-		const GameValue Parts = Runtime.Field(Enemy, FieldId::EnemyActorEnemyActors);
-
-		if (!Parts)
-		{
-			continue;
-		}
-
-		for (GameValue Slot = 0; Slot < Runtime.Length(Parts); ++Slot)
-		{
-			const GameValue Part = Runtime.At(Parts, Slot);
-
-			if (Part && Runtime.Field(Part, FieldId::BattleActorPoseVisible))
-			{
-				ResolveHeroTarget(Runtime, Self, Hero, Part, IncludeMagic);
-			}
-		}
-	}
-}
-
-void GameSessionLogic::ResolveHeroTarget(
-	Engine& Runtime, GameValue Self, GameValue Hero, GameValue Enemy, bool IncludeMagic)
-{
-	const GameValue Model = Runtime.Field(Enemy, FieldId::StageDataModelIndex);
-
-	if (Model < 1 || Model > 21 ||
-		Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == (Model < 12 ? 9 : 10))
-	{
-		return;
-	}
-
-	if (IncludeMagic)
-	{
-		ResolveActorAttack(Runtime, Self, 2, Hero, Enemy);
-	}
-
-	ResolveActorAttack(Runtime, Self, 1, Hero, Enemy);
 }
 
 GameValue GameSessionLogic::ResolveHorizontalMotion(Engine& Runtime, GameValue Self, GameValue BattleActor)
@@ -2408,12 +2340,10 @@ void GameSessionLogic::UpdateActorAnimation(Engine& Runtime, GameValue Self, Gam
 						Runtime.SetAt(ActionValueEntry2, 15, int16_t(0));
 						const GameValue HeroAttributes5 = Runtime.Field(Self, FieldId::ProgressDataHeroAttributes);
 
-						switch (int(Runtime.At(
-							Runtime.At(HeroAttributes5, Runtime.Field(Actor, FieldId::StageDataVariantIndex)), 1)))
-						{
-						case 0:
-						case 1:
-						case 2:
+						const int AttributeType = int(Runtime.At(
+							Runtime.At(HeroAttributes5, Runtime.Field(Actor, FieldId::StageDataVariantIndex)), 1));
+
+						if (AttributeType == 0 || AttributeType == 1 || AttributeType == 2)
 						{
 							if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 90) != 1)
 							{
@@ -2495,11 +2425,8 @@ void GameSessionLogic::UpdateActorAnimation(Engine& Runtime, GameValue Self, Gam
 												  1)),
 								0,
 								int16_t(1));
-							break;
 						}
-						case 3:
-						case 4:
-						case 5:
+						else if (AttributeType == 3 || AttributeType == 4 || AttributeType == 5)
 						{
 							Runtime.SetAt(
 								ActionValueEntry2, 1, int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataWorldX))));
@@ -2521,11 +2448,8 @@ void GameSessionLogic::UpdateActorAnimation(Engine& Runtime, GameValue Self, Gam
 												  1)),
 								0,
 								int16_t(0));
-							break;
 						}
-						case 6:
-						case 7:
-						case 8:
+						else if (AttributeType == 6 || AttributeType == 7 || AttributeType == 8)
 						{
 							Runtime.SetAt(
 								ActionValueEntry2, 1, int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataWorldX))));
@@ -2547,10 +2471,6 @@ void GameSessionLogic::UpdateActorAnimation(Engine& Runtime, GameValue Self, Gam
 												  1)),
 								0,
 								int16_t(0));
-							break;
-						}
-						default:
-							break;
 						}
 
 						Runtime.SetAt(ActionValueEntry2, 3, int16_t(Runtime.At(ActionValueEntry2, 1)));
@@ -2609,699 +2529,766 @@ void GameSessionLogic::UpdateActorAnimation(Engine& Runtime, GameValue Self, Gam
 
 								switch (int(Runtime.Field(Actor, FieldId::StageDataActorType)))
 								{
-								case 7:
-								{
-									Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
-									Runtime.SetAt(ActionValueEntry2,
-										5,
-										int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
-									Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
-									Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-
-									switch (int(VariantIndex))
+									case 7:
 									{
-									case 0:
-									{
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
-														Runtime.At(
-															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
-
-										if (Runtime.At(ActionValueEntry2, 5) == 1)
-										{
-											Runtime.SetAt(ActionValueEntry2, 9, int16_t(21));
-										}
-										else
-										{
-											if (Runtime.At(ActionValueEntry2, 5) == 2)
-											{
-												Runtime.SetAt(ActionValueEntry2, 9, int16_t(15));
-											}
-										}
-
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(1));
-										break;
-									}
-									default:
-										break;
-									}
-
-									break;
-								}
-								case 12:
-								{
-									Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
-									Runtime.SetAt(ActionValueEntry2,
-										5,
-										int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
-									Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
-									Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-
-									switch (int(VariantIndex))
-									{
-									case 0:
-									{
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										const GameValue AdjustedWorldX = IntMath::Add(WorldX,
-											IntMath::Multiply(PoseValueEntry,
-												Runtime.At(
-													DirectionSigns, Runtime.Field(Actor, FieldId::StageDataFacing))));
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Subtract(AdjustedWorldX,
-												DrawingContextLogic::RandomBelow(
-													Runtime, RandomRules::GameSessionUpdateActorAnimationChoices)))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue AdjustedWorldY = IntMath::Subtract(WorldY,
-											Runtime.At(
-												Runtime.At(ModelIndexEntry2,
-													Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-												1));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Add(AdjustedWorldY,
-												DrawingContextLogic::RandomRemainder(
-													Runtime, RandomRules::GameSessionUpdateActorAnimationVariation)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue Row = Runtime.At(UpdateActorAnimationRows, 0);
-										const GameValue RowEntry = Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(
-												Runtime.At(RowEntry, DrawingContextLogic::RandomBelow(Runtime, 3))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										break;
-									}
-									case 1:
-									{
+										Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
 										Runtime.SetAt(ActionValueEntry2,
 											5,
 											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										const GameValue AdjustedWorldX = IntMath::Add(WorldX,
-											IntMath::Multiply(PoseValueEntry,
-												Runtime.At(
-													DirectionSigns, Runtime.Field(Actor, FieldId::StageDataFacing))));
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(AdjustedWorldX,
-												DrawingContextLogic::RandomRemainder(Runtime,
-													RandomRules::GameSessionUpdateActorAnimationVariationStep2)))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
+										Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
+										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+
+										switch (int(VariantIndex))
+										{
+											case 0:
+											{
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
 														Runtime.At(
 															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
+
+												if (Runtime.At(ActionValueEntry2, 5) == 1)
+												{
+													Runtime.SetAt(ActionValueEntry2, 9, int16_t(21));
+												}
+												else
+												{
+													if (Runtime.At(ActionValueEntry2, 5) == 2)
+													{
+														Runtime.SetAt(ActionValueEntry2, 9, int16_t(15));
+													}
+												}
+
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(1));
+												break;
+											}
+											default:
+											{
+												break;
+											}
+										}
+
+										break;
+									}
+									case 12:
+									{
+										Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
 										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(8));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(1));
+											5,
+											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
+										Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
+										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+
+										switch (int(VariantIndex))
+										{
+											case 0:
+											{
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
+														Runtime.At(
+															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												const GameValue AdjustedWorldX = IntMath::Add(WorldX,
+													IntMath::Multiply(PoseValueEntry,
+														Runtime.At(DirectionSigns,
+															Runtime.Field(Actor, FieldId::StageDataFacing))));
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Subtract(AdjustedWorldX,
+														DrawingContextLogic::RandomBelow(Runtime,
+															RandomRules::GameSessionUpdateActorAnimationChoices)))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue AdjustedWorldY = IntMath::Subtract(WorldY,
+													Runtime.At(
+														Runtime.At(ModelIndexEntry2,
+															Runtime.At(
+																Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+														1));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Add(AdjustedWorldY,
+														DrawingContextLogic::RandomRemainder(Runtime,
+															RandomRules::GameSessionUpdateActorAnimationVariation)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue Row = Runtime.At(UpdateActorAnimationRows, 0);
+												const GameValue RowEntry =
+													Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(Runtime.At(
+														RowEntry, DrawingContextLogic::RandomBelow(Runtime, 3))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												break;
+											}
+											case 1:
+											{
+												Runtime.SetAt(ActionValueEntry2,
+													5,
+													int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
+														Runtime.At(
+															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												const GameValue AdjustedWorldX = IntMath::Add(WorldX,
+													IntMath::Multiply(PoseValueEntry,
+														Runtime.At(DirectionSigns,
+															Runtime.Field(Actor, FieldId::StageDataFacing))));
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(AdjustedWorldX,
+														DrawingContextLogic::RandomRemainder(Runtime,
+															RandomRules::
+																GameSessionUpdateActorAnimationVariationStep2)))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(8));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(1));
+												break;
+											}
+											default:
+											{
+												break;
+											}
+										}
+
+										break;
+									}
+									case 13:
+									{
 										break;
 									}
 									default:
+									{
 										break;
 									}
-
-									break;
-								}
-								case 13:
-								default:
-									break;
-								case 14:
-								{
-									Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
-									Runtime.SetAt(ActionValueEntry2,
-										5,
-										int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
-									Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
-									Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-
-									switch (int(VariantIndex))
+									case 14:
 									{
-									case 0:
-									{
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+										Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
 										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
-														Runtime.At(
-															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 1);
-										const GameValue ActionValueEntry2Entry2 = Runtime.At(ActionValueEntry2, 2);
-										const GameValue WorldX2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-										const GameValue WorldY2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY);
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(GameSessionLogic::FindIntersection(Runtime,
-												ActionValueEntry2Entry,
-												ActionValueEntry2Entry2,
-												WorldX2,
-												IntMath::Add(
-													WorldY2, DrawingContextLogic::PassThrough(Runtime, 30))))));
+											5,
+											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
+										Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
 										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-										break;
-									}
-									case 1:
-									{
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
+
+										switch (int(VariantIndex))
+										{
+											case 0:
+											{
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
 														Runtime.At(
 															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
+												const GameValue ActionValueEntry2Entry =
+													Runtime.At(ActionValueEntry2, 1);
+												const GameValue ActionValueEntry2Entry2 =
+													Runtime.At(ActionValueEntry2, 2);
+												const GameValue WorldX2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldX);
+												const GameValue WorldY2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldY);
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(int16_t(GameSessionLogic::FindIntersection(Runtime,
+														ActionValueEntry2Entry,
+														ActionValueEntry2Entry2,
+														WorldX2,
+														IntMath::Add(
+															WorldY2, DrawingContextLogic::PassThrough(Runtime, 30))))));
+												Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+												break;
+											}
+											case 1:
+											{
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
+														Runtime.At(
+															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
+												const GameValue ActionValueEntry2Entry =
+													Runtime.At(ActionValueEntry2, 1);
+												const GameValue ActionValueEntry2Entry2 =
+													Runtime.At(ActionValueEntry2, 2);
+												const GameValue WorldX2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldX);
+												const GameValue WorldY2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldY);
+												const GameValue Intersection =
+													GameSessionLogic::FindIntersection(Runtime,
+														ActionValueEntry2Entry,
+														ActionValueEntry2Entry2,
+														WorldX2,
+														IntMath::Add(
+															WorldY2, DrawingContextLogic::PassThrough(Runtime, 30)));
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(int16_t(IntMath::Add(Intersection,
+														IntMath::ShiftLeft(IntMath::Subtract(Index, 2), 1)))));
+												Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+												break;
+											}
+											case 2:
+											{
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
+														Runtime.At(
+															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
+												const GameValue ActionValueEntry2Entry =
+													Runtime.At(ActionValueEntry2, 1);
+												const GameValue ActionValueEntry2Entry2 =
+													Runtime.At(ActionValueEntry2, 2);
+												const GameValue WorldX2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldX);
+												const GameValue WorldY2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldY);
+												const GameValue Intersection =
+													GameSessionLogic::FindIntersection(Runtime,
+														ActionValueEntry2Entry,
+														ActionValueEntry2Entry2,
+														WorldX2,
+														IntMath::Add(
+															WorldY2, DrawingContextLogic::PassThrough(Runtime, 30)));
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(int16_t(IntMath::Add(Intersection,
+														IntMath::ShiftLeft(IntMath::Subtract(Index, 3), 1)))));
+												Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+												break;
+											}
+											case 3:
+											{
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(10));
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
+														Runtime.At(
+															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
+												const GameValue ActionValueEntry2Entry =
+													Runtime.At(ActionValueEntry2, 1);
+												const GameValue ActionValueEntry2Entry2 =
+													Runtime.At(ActionValueEntry2, 2);
+												const GameValue WorldX2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldX);
+												const GameValue WorldY2 =
+													Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														FieldId::StageDataWorldY);
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(int16_t(GameSessionLogic::FindIntersection(Runtime,
+														ActionValueEntry2Entry,
+														ActionValueEntry2Entry2,
+														WorldX2,
+														IntMath::Add(
+															WorldY2, DrawingContextLogic::PassThrough(Runtime, 30))))));
+												Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+												break;
+											}
+											default:
+											{
+												break;
+											}
+										}
+
+										if (Runtime.At(ActionValueEntry2, 9) < 0)
+										{
+											const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 9);
+											Runtime.SetAt(ActionValueEntry2,
+												9,
+												int16_t(int16_t(IntMath::Add(ActionValueEntry2Entry,
+													Runtime.Length(Runtime.Static(
+														Kind::DrawingContext, Shared::DrawingContextMotionTable))))));
+										}
+
+										const GameValue ActionValueEntry2Entry3 = Runtime.At(ActionValueEntry2, 9);
+
+										if (ActionValueEntry2Entry3 >=
+											Runtime.Length(Runtime.Static(
+												Kind::DrawingContext, Shared::DrawingContextMotionTable)))
+										{
+											const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 9);
+											Runtime.SetAt(ActionValueEntry2,
+												9,
+												int16_t(int16_t(IntMath::Subtract(ActionValueEntry2Entry,
+													Runtime.Length(Runtime.Static(
+														Kind::DrawingContext, Shared::DrawingContextMotionTable))))));
+										}
+
+										break;
+									}
+									case 15:
+									{
+										Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
 										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 1);
-										const GameValue ActionValueEntry2Entry2 = Runtime.At(ActionValueEntry2, 2);
-										const GameValue WorldX2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-										const GameValue WorldY2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY);
-										const GameValue Intersection = GameSessionLogic::FindIntersection(Runtime,
-											ActionValueEntry2Entry,
-											ActionValueEntry2Entry2,
-											WorldX2,
-											IntMath::Add(WorldY2, DrawingContextLogic::PassThrough(Runtime, 30)));
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(IntMath::Add(
-												Intersection, IntMath::ShiftLeft(IntMath::Subtract(Index, 2), 1)))));
+											5,
+											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
+										Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
 										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-										break;
-									}
-									case 2:
-									{
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
+
+										switch (int(VariantIndex))
+										{
+											case 0:
+											{
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
 														Runtime.At(
 															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 1);
-										const GameValue ActionValueEntry2Entry2 = Runtime.At(ActionValueEntry2, 2);
-										const GameValue WorldX2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-										const GameValue WorldY2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY);
-										const GameValue Intersection = GameSessionLogic::FindIntersection(Runtime,
-											ActionValueEntry2Entry,
-											ActionValueEntry2Entry2,
-											WorldX2,
-											IntMath::Add(WorldY2, DrawingContextLogic::PassThrough(Runtime, 30)));
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(IntMath::Add(
-												Intersection, IntMath::ShiftLeft(IntMath::Subtract(Index, 3), 1)))));
-										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-										break;
-									}
-									case 3:
-									{
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(10));
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(WorldX,
+														IntMath::Multiply(PoseValueEntry,
+															Runtime.At(DirectionSigns,
+																Runtime.Field(Actor, FieldId::StageDataFacing)))))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Subtract(WorldY,
+														Runtime.At(Runtime.At(ModelIndexEntry2,
+																	   Runtime.At(Runtime.Field(Actor,
+																					  FieldId::StageDataPoseValues),
+																		   0)),
+															1)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue Row = Runtime.At(UpdateActorAnimationRows, 1);
+												const GameValue RowEntry =
+													Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(Runtime.At(RowEntry, IntMath::Subtract(Index, 1))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												break;
+											}
+											case 1:
+											{
+												const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
+												const GameValue AttackBounds =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry = Runtime.At(
+													AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue PoseValueEntry = Runtime.At(
+													Runtime.At(ModelIndexEntry,
 														Runtime.At(
 															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										Runtime.SetAt(ActionValueEntry2, 10, int16_t(0));
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 1);
-										const GameValue ActionValueEntry2Entry2 = Runtime.At(ActionValueEntry2, 2);
-										const GameValue WorldX2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldX);
-										const GameValue WorldY2 = Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataWorldY);
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(GameSessionLogic::FindIntersection(Runtime,
-												ActionValueEntry2Entry,
-												ActionValueEntry2Entry2,
-												WorldX2,
-												IntMath::Add(
-													WorldY2, DrawingContextLogic::PassThrough(Runtime, 30))))));
-										Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
+													0);
+												const GameValue DirectionSigns = Runtime.Static(
+													Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
+												const GameValue AdjustedWorldX = IntMath::Add(WorldX,
+													IntMath::Multiply(PoseValueEntry,
+														Runtime.At(DirectionSigns,
+															Runtime.Field(Actor, FieldId::StageDataFacing))));
+												Runtime.SetAt(ActionValueEntry2,
+													1,
+													int16_t(int16_t(IntMath::Add(AdjustedWorldX,
+														DrawingContextLogic::RandomRemainder(Runtime,
+															RandomRules::GameSessionUpdateActorAnimationVariation)))));
+												const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
+												const GameValue AttackBounds2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+												const GameValue ModelIndexEntry2 = Runtime.At(
+													AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
+												const GameValue AdjustedWorldY = IntMath::Subtract(WorldY,
+													Runtime.At(
+														Runtime.At(ModelIndexEntry2,
+															Runtime.At(
+																Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
+														1));
+												Runtime.SetAt(ActionValueEntry2,
+													2,
+													int16_t(int16_t(IntMath::Add(AdjustedWorldY,
+														DrawingContextLogic::RandomRemainder(Runtime,
+															RandomRules::GameSessionUpdateActorAnimationVariation)))));
+												Runtime.SetAt(ActionValueEntry2,
+													11,
+													int16_t(
+														int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
+												Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
+												const GameValue Row = Runtime.At(UpdateActorAnimationRows, 2);
+												const GameValue RowEntry =
+													Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
+												Runtime.SetAt(ActionValueEntry2,
+													9,
+													int16_t(Runtime.At(
+														RowEntry, DrawingContextLogic::RandomBelow(Runtime, 3))));
+												const GameValue AnimationGroups =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables =
+													Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
+												const GameValue AnimationTable =
+													Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
+												const GameValue AnimationGroups2 =
+													Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+												const GameValue AnimationTables2 =
+													Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
+												Runtime.SetAt(
+													Runtime.At(AnimationTable,
+														IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
+																			  Runtime.At(ActionValueEntry2, 7))),
+															1)),
+													0,
+													int16_t(0));
+												break;
+											}
+											default:
+											{
+												break;
+											}
+										}
+
 										break;
 									}
-									default:
-										break;
-									}
-
-									if (Runtime.At(ActionValueEntry2, 9) < 0)
-									{
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 9);
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(IntMath::Add(ActionValueEntry2Entry,
-												Runtime.Length(Runtime.Static(
-													Kind::DrawingContext, Shared::DrawingContextMotionTable))))));
-									}
-
-									const GameValue ActionValueEntry2Entry3 = Runtime.At(ActionValueEntry2, 9);
-
-									if (ActionValueEntry2Entry3 >= Runtime.Length(Runtime.Static(Kind::DrawingContext,
-																	   Shared::DrawingContextMotionTable)))
-									{
-										const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry2, 9);
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(int16_t(IntMath::Subtract(ActionValueEntry2Entry,
-												Runtime.Length(Runtime.Static(
-													Kind::DrawingContext, Shared::DrawingContextMotionTable))))));
-									}
-
-									break;
-								}
-								case 15:
-								{
-									Runtime.SetAt(ActionValueEntry2, 0, int16_t(1));
-									Runtime.SetAt(ActionValueEntry2,
-										5,
-										int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataFacing))));
-									Runtime.SetAt(ActionValueEntry2, 6, int16_t(0));
-									Runtime.SetAt(ActionValueEntry2, 12, int16_t(-1));
-
-									switch (int(VariantIndex))
-									{
-									case 0:
-									{
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(WorldX,
-												IntMath::Multiply(PoseValueEntry,
-													Runtime.At(DirectionSigns,
-														Runtime.Field(Actor, FieldId::StageDataFacing)))))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Subtract(WorldY,
-												Runtime.At(
-													Runtime.At(ModelIndexEntry2,
-														Runtime.At(
-															Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-													1)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue Row = Runtime.At(UpdateActorAnimationRows, 1);
-										const GameValue RowEntry = Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(Runtime.At(RowEntry, IntMath::Subtract(Index, 1))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										break;
-									}
-									case 1:
-									{
-										const GameValue WorldX = Runtime.Field(Actor, FieldId::StageDataWorldX);
-										const GameValue AttackBounds =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry = Runtime.At(
-											AttackBounds, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue PoseValueEntry = Runtime.At(
-											Runtime.At(ModelIndexEntry,
-												Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-											0);
-										const GameValue DirectionSigns =
-											Runtime.Static(Kind::DrawingContext, Shared::DrawingContextDirectionSigns);
-										const GameValue AdjustedWorldX = IntMath::Add(WorldX,
-											IntMath::Multiply(PoseValueEntry,
-												Runtime.At(
-													DirectionSigns, Runtime.Field(Actor, FieldId::StageDataFacing))));
-										Runtime.SetAt(ActionValueEntry2,
-											1,
-											int16_t(int16_t(IntMath::Add(AdjustedWorldX,
-												DrawingContextLogic::RandomRemainder(
-													Runtime, RandomRules::GameSessionUpdateActorAnimationVariation)))));
-										const GameValue WorldY = Runtime.Field(Actor, FieldId::StageDataWorldY);
-										const GameValue AttackBounds2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-										const GameValue ModelIndexEntry2 = Runtime.At(
-											AttackBounds2, Runtime.Field(Actor, FieldId::StageDataModelIndex));
-										const GameValue AdjustedWorldY = IntMath::Subtract(WorldY,
-											Runtime.At(
-												Runtime.At(ModelIndexEntry2,
-													Runtime.At(Runtime.Field(Actor, FieldId::StageDataPoseValues), 0)),
-												1));
-										Runtime.SetAt(ActionValueEntry2,
-											2,
-											int16_t(int16_t(IntMath::Add(AdjustedWorldY,
-												DrawingContextLogic::RandomRemainder(
-													Runtime, RandomRules::GameSessionUpdateActorAnimationVariation)))));
-										Runtime.SetAt(ActionValueEntry2,
-											11,
-											int16_t(int16_t(Runtime.Field(Actor, FieldId::StageDataModelIndex))));
-										Runtime.SetAt(ActionValueEntry2, 7, int16_t(9));
-										const GameValue Row = Runtime.At(UpdateActorAnimationRows, 2);
-										const GameValue RowEntry = Runtime.At(Row, Runtime.At(ActionValueEntry2, 5));
-										Runtime.SetAt(ActionValueEntry2,
-											9,
-											int16_t(
-												Runtime.At(RowEntry, DrawingContextLogic::RandomBelow(Runtime, 3))));
-										const GameValue AnimationGroups =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables =
-											Runtime.At(AnimationGroups, Runtime.At(ActionValueEntry2, 11));
-										const GameValue AnimationTable =
-											Runtime.At(AnimationTables, Runtime.At(ActionValueEntry2, 7));
-										const GameValue AnimationGroups2 =
-											Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-										const GameValue AnimationTables2 =
-											Runtime.At(AnimationGroups2, Runtime.At(ActionValueEntry2, 11));
-										Runtime.SetAt(Runtime.At(AnimationTable,
-														  IntMath::Subtract(Runtime.Length(Runtime.At(AnimationTables2,
-																				Runtime.At(ActionValueEntry2, 7))),
-															  1)),
-											0,
-											int16_t(0));
-										break;
-									}
-									default:
-										break;
-									}
-
-									break;
-								}
 								}
 
 								Runtime.SetAt(ActionValueEntry2, 3, int16_t(Runtime.At(ActionValueEntry2, 1)));
@@ -4104,383 +4091,223 @@ void GameSessionLogic::UpdateBattleMotion(Engine& Runtime, GameValue Self, GameV
 				{
 					switch (int(Runtime.Field(BattleActor, FieldId::StageDataActorType)))
 					{
-					case 0:
-					{
-						Matches = 1;
-
-						switch (int(
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Index), 1)))
-						{
 						case 0:
-						case 1:
-						case 2:
 						{
-							if (Runtime.At(ActionValueEntry, 7) == 34)
+							Matches = 1;
+
+							const int AttributeType = int(Runtime.At(
+								Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Index), 1));
+
+							if (AttributeType == 0 || AttributeType == 1 || AttributeType == 2)
 							{
-								const GameValue ActionValueCell = Runtime.At(
-									Runtime.At(
-										Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-										Index2),
-									9);
-								const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-								const GameValue AttackTables2 =
-									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-								const GameValue ActorTypeEntry5 =
-									Runtime.At(Runtime.At(Runtime.At(AttackTables2,
-															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-												   Index),
+								if (Runtime.At(ActionValueEntry, 7) == 34)
+								{
+									const GameValue ActionValueCell = Runtime.At(
+										Runtime.At(
+											Runtime.At(
+												Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
+											Index2),
+										9);
+									const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+									const GameValue AttackTables2 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry5 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables2,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
 										1);
-								const GameValue AdjustedActorTypeEntry5 =
-									IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
+									const GameValue AdjustedActorTypeEntry5 =
+										IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
+									Runtime.SetAt(ActionValueEntry,
+										3,
+										int16_t(int16_t(IntMath::Add(ActionValueCell2,
+											IntMath::ShiftRight(
+												IntMath::Multiply(AdjustedActorTypeEntry5,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														0)),
+												16)))));
+									const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+									const GameValue AttackTables3 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry6 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables3,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										2);
+									const GameValue AdjustedActorTypeEntry6 =
+										IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
+									Runtime.SetAt(ActionValueEntry,
+										4,
+										int16_t(int16_t(IntMath::Add(HeroEntry,
+											IntMath::ShiftRight(
+												IntMath::Multiply(AdjustedActorTypeEntry6,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														1)),
+												16)))));
+									Runtime.SetAt(ActionValueEntry,
+										10,
+										int16_t(int16_t(IntMath::Add(Runtime.At(ActionValueEntry, 10), 6))));
+								}
+							}
+							else if (AttributeType == 3 || AttributeType == 4 || AttributeType == 5)
+							{
 								Runtime.SetAt(ActionValueEntry,
 									3,
-									int16_t(int16_t(IntMath::Add(ActionValueCell2,
-										IntMath::ShiftRight(
-											IntMath::Multiply(AdjustedActorTypeEntry5,
-												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																		  Shared::DrawingContextMotionTable),
-															   ActionValueCell),
-													0)),
-											16)))));
-								const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-								const GameValue AttackTables3 =
-									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-								const GameValue ActorTypeEntry6 =
-									Runtime.At(Runtime.At(Runtime.At(AttackTables3,
-															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-												   Index),
-										2);
-								const GameValue AdjustedActorTypeEntry6 =
-									IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
+									int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldX))));
 								Runtime.SetAt(ActionValueEntry,
 									4,
-									int16_t(int16_t(IntMath::Add(HeroEntry,
-										IntMath::ShiftRight(
-											IntMath::Multiply(AdjustedActorTypeEntry6,
-												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																		  Shared::DrawingContextMotionTable),
-															   ActionValueCell),
-													1)),
-											16)))));
+									int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldY))));
+							}
+							else if (AttributeType == 6 || AttributeType == 7 || AttributeType == 8)
+							{
 								Runtime.SetAt(ActionValueEntry,
-									10,
-									int16_t(int16_t(IntMath::Add(Runtime.At(ActionValueEntry, 10), 6))));
+									3,
+									int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldX))));
+								Runtime.SetAt(ActionValueEntry,
+									4,
+									int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldY))));
 							}
 
 							break;
 						}
-						case 3:
-						case 4:
-						case 5:
-							Runtime.SetAt(ActionValueEntry,
-								3,
-								int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldX))));
-							Runtime.SetAt(ActionValueEntry,
-								4,
-								int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldY))));
-							break;
-						case 6:
 						case 7:
-						case 8:
-							Runtime.SetAt(ActionValueEntry,
-								3,
-								int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldX))));
-							Runtime.SetAt(ActionValueEntry,
-								4,
-								int16_t(int16_t(Runtime.Field(BattleActor, FieldId::StageDataWorldY))));
-							break;
-						default:
-							break;
-						}
-
-						break;
-					}
-					case 7:
-					{
-						Matches = 1;
-
-						switch (int(Index))
 						{
-						case 0:
-						{
-							if (Runtime.At(ActionValueEntry, 7) == 9)
+							Matches = 1;
+
+							switch (int(Index))
 							{
-								const GameValue ActionValueCell = Runtime.At(
-									Runtime.At(
-										Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-										Index2),
-									9);
-								const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-								const GameValue AttackTables2 =
-									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-								const GameValue ActorTypeEntry5 =
-									Runtime.At(Runtime.At(Runtime.At(AttackTables2,
-															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-												   Index),
-										1);
-								const GameValue AdjustedActorTypeEntry5 =
-									IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
-								Runtime.SetAt(ActionValueEntry,
-									3,
-									int16_t(int16_t(IntMath::Add(ActionValueCell2,
-										IntMath::ShiftRight(
-											IntMath::Multiply(AdjustedActorTypeEntry5,
-												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																		  Shared::DrawingContextMotionTable),
-															   ActionValueCell),
-													0)),
-											16)))));
-								const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-								const GameValue AttackTables3 =
-									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-								const GameValue ActorTypeEntry6 =
-									Runtime.At(Runtime.At(Runtime.At(AttackTables3,
-															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-												   Index),
-										2);
-								const GameValue AdjustedActorTypeEntry6 =
-									IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
-								Runtime.SetAt(ActionValueEntry,
-									4,
-									int16_t(int16_t(IntMath::Add(HeroEntry,
-										IntMath::ShiftRight(
-											IntMath::Multiply(AdjustedActorTypeEntry6,
-												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																		  Shared::DrawingContextMotionTable),
-															   ActionValueCell),
-													1)),
-											16)))));
-								Runtime.SetAt(ActionValueEntry,
-									10,
-									int16_t(int16_t(IntMath::Add(Runtime.At(ActionValueEntry, 10), 6))));
-							}
-
-							break;
-						}
-						default:
-							break;
-						}
-
-						break;
-					}
-					case 12:
-					{
-						Matches = 1;
-
-						switch (int(Index))
-						{
-						case 0:
-						{
-							const GameValue ActionValueCell = Runtime.At(
-								Runtime.At(
-									Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-									Index2),
-								9);
-							const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-							const GameValue AttackTables2 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry5 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables2, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								1);
-							Runtime.SetAt(ActionValueEntry,
-								3,
-								int16_t(int16_t(IntMath::Add(ActionValueCell2,
-									IntMath::ShiftRight(
-										IntMath::Multiply(ActorTypeEntry5,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												0)),
-										16)))));
-							const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-							const GameValue AttackTables3 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry6 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables3, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								2);
-							Runtime.SetAt(ActionValueEntry,
-								4,
-								int16_t(int16_t(IntMath::Add(HeroEntry,
-									IntMath::ShiftRight(
-										IntMath::Multiply(ActorTypeEntry6,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												1)),
-										16)))));
-							break;
-						}
-						default:
-							break;
-						}
-
-						break;
-					}
-					case 13:
-					{
-						Matches = 1;
-						const GameValue ActionValueCell = Runtime.At(
-							Runtime.At(Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-								Index2),
-							9);
-						const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-						const GameValue AttackTables2 =
-							Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-						const GameValue ActorTypeEntry5 = Runtime.At(
-							Runtime.At(
-								Runtime.At(AttackTables2, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-								Index),
-							1);
-						Runtime.SetAt(ActionValueEntry,
-							3,
-							int16_t(int16_t(IntMath::Add(ActionValueCell2,
-								IntMath::ShiftRight(IntMath::Multiply(ActorTypeEntry5,
+								case 0:
+								{
+									if (Runtime.At(ActionValueEntry, 7) == 9)
+									{
+										const GameValue ActionValueCell = Runtime.At(
+											Runtime.At(
+												Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues),
+													Index),
+												Index2),
+											9);
+										const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+										const GameValue AttackTables2 =
+											Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+										const GameValue ActorTypeEntry5 = Runtime.At(
+											Runtime.At(Runtime.At(AttackTables2,
+														   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+												Index),
+											1);
+										const GameValue AdjustedActorTypeEntry5 =
+											IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
+										Runtime.SetAt(ActionValueEntry,
+											3,
+											int16_t(int16_t(IntMath::Add(ActionValueCell2,
+												IntMath::ShiftRight(
+													IntMath::Multiply(AdjustedActorTypeEntry5,
 														Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
 																				  Shared::DrawingContextMotionTable),
 																	   ActionValueCell),
 															0)),
-									16)))));
-						const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-						const GameValue AttackTables3 =
-							Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-						const GameValue ActorTypeEntry6 = Runtime.At(
-							Runtime.At(
-								Runtime.At(AttackTables3, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-								Index),
-							2);
-						Runtime.SetAt(ActionValueEntry,
-							4,
-							int16_t(int16_t(IntMath::Add(HeroEntry,
-								IntMath::ShiftRight(IntMath::Multiply(ActorTypeEntry6,
+													16)))));
+										const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+										const GameValue AttackTables3 =
+											Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+										const GameValue ActorTypeEntry6 = Runtime.At(
+											Runtime.At(Runtime.At(AttackTables3,
+														   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+												Index),
+											2);
+										const GameValue AdjustedActorTypeEntry6 =
+											IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
+										Runtime.SetAt(ActionValueEntry,
+											4,
+											int16_t(int16_t(IntMath::Add(HeroEntry,
+												IntMath::ShiftRight(
+													IntMath::Multiply(AdjustedActorTypeEntry6,
 														Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
 																				  Shared::DrawingContextMotionTable),
 																	   ActionValueCell),
 															1)),
-									16)))));
-						break;
-					}
-					case 14:
-					{
-						Matches = 1;
+													16)))));
+										Runtime.SetAt(ActionValueEntry,
+											10,
+											int16_t(int16_t(IntMath::Add(Runtime.At(ActionValueEntry, 10), 6))));
+									}
 
-						switch (int(Index))
-						{
-						case 0:
-						case 1:
-						case 2:
-						case 3:
-						{
-							const GameValue ActionValueCell = Runtime.At(
-								Runtime.At(
-									Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-									Index2),
-								9);
-							const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-							const GameValue AttackTables2 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry5 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables2, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								1);
-							const GameValue AdjustedActorTypeEntry5 =
-								IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
-							Runtime.SetAt(ActionValueEntry,
-								3,
-								int16_t(int16_t(IntMath::Add(ActionValueCell2,
-									IntMath::ShiftRight(
-										IntMath::Multiply(AdjustedActorTypeEntry5,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												0)),
-										16)))));
-							const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-							const GameValue AttackTables3 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry6 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables3, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								2);
-							const GameValue AdjustedActorTypeEntry6 =
-								IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
-							Runtime.SetAt(ActionValueEntry,
-								4,
-								int16_t(int16_t(IntMath::Add(HeroEntry,
-									IntMath::ShiftRight(
-										IntMath::Multiply(AdjustedActorTypeEntry6,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												1)),
-										16)))));
-							Runtime.SetAt(ActionValueEntry, 10, int16_t(int16_t(Runtime.At(ActionValueEntry, 10))));
+									break;
+								}
+								default:
+								{
+									break;
+								}
+							}
+
 							break;
 						}
-						default:
+						case 12:
+						{
+							Matches = 1;
+
+							switch (int(Index))
+							{
+								case 0:
+								{
+									const GameValue ActionValueCell = Runtime.At(
+										Runtime.At(
+											Runtime.At(
+												Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
+											Index2),
+										9);
+									const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+									const GameValue AttackTables2 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry5 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables2,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										1);
+									Runtime.SetAt(ActionValueEntry,
+										3,
+										int16_t(int16_t(IntMath::Add(ActionValueCell2,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry5,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														0)),
+												16)))));
+									const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+									const GameValue AttackTables3 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry6 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables3,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										2);
+									Runtime.SetAt(ActionValueEntry,
+										4,
+										int16_t(int16_t(IntMath::Add(HeroEntry,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry6,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														1)),
+												16)))));
+									break;
+								}
+								default:
+								{
+									break;
+								}
+							}
+
 							break;
 						}
-
-						break;
-					}
-					case 15:
-					{
-						Matches = 1;
-
-						switch (int(Index))
+						case 13:
 						{
-						case 0:
-						{
-							const GameValue ActionValueCell = Runtime.At(
-								Runtime.At(
-									Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
-									Index2),
-								9);
-							const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
-							const GameValue AttackTables2 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry5 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables2, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								1);
-							Runtime.SetAt(ActionValueEntry,
-								3,
-								int16_t(int16_t(IntMath::Add(ActionValueCell2,
-									IntMath::ShiftRight(
-										IntMath::Multiply(ActorTypeEntry5,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												0)),
-										16)))));
-							const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
-							const GameValue AttackTables3 =
-								Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
-							const GameValue ActorTypeEntry6 = Runtime.At(
-								Runtime.At(
-									Runtime.At(AttackTables3, Runtime.Field(BattleActor, FieldId::StageDataActorType)),
-									Index),
-								2);
-							Runtime.SetAt(ActionValueEntry,
-								4,
-								int16_t(int16_t(IntMath::Add(HeroEntry,
-									IntMath::ShiftRight(
-										IntMath::Multiply(ActorTypeEntry6,
-											Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
-																	  Shared::DrawingContextMotionTable),
-														   ActionValueCell),
-												1)),
-										16)))));
-							break;
-						}
-						case 1:
-						{
+							Matches = 1;
 							const GameValue ActionValueCell = Runtime.At(
 								Runtime.At(
 									Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
@@ -4524,14 +4351,174 @@ void GameSessionLogic::UpdateBattleMotion(Engine& Runtime, GameValue Self, GameV
 										16)))));
 							break;
 						}
-						default:
+						case 14:
+						{
+							Matches = 1;
+
+							const int SelectedIndex = int(Index);
+
+							if (SelectedIndex == 0 || SelectedIndex == 1 || SelectedIndex == 2 || SelectedIndex == 3)
+							{
+								const GameValue ActionValueCell = Runtime.At(
+									Runtime.At(
+										Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
+										Index2),
+									9);
+								const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+								const GameValue AttackTables2 =
+									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+								const GameValue ActorTypeEntry5 =
+									Runtime.At(Runtime.At(Runtime.At(AttackTables2,
+															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+												   Index),
+										1);
+								const GameValue AdjustedActorTypeEntry5 =
+									IntMath::Add(ActorTypeEntry5, Runtime.At(ActionValueEntry, 10));
+								Runtime.SetAt(ActionValueEntry,
+									3,
+									int16_t(int16_t(IntMath::Add(ActionValueCell2,
+										IntMath::ShiftRight(
+											IntMath::Multiply(AdjustedActorTypeEntry5,
+												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																		  Shared::DrawingContextMotionTable),
+															   ActionValueCell),
+													0)),
+											16)))));
+								const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+								const GameValue AttackTables3 =
+									Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+								const GameValue ActorTypeEntry6 =
+									Runtime.At(Runtime.At(Runtime.At(AttackTables3,
+															  Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+												   Index),
+										2);
+								const GameValue AdjustedActorTypeEntry6 =
+									IntMath::Add(ActorTypeEntry6, Runtime.At(ActionValueEntry, 10));
+								Runtime.SetAt(ActionValueEntry,
+									4,
+									int16_t(int16_t(IntMath::Add(HeroEntry,
+										IntMath::ShiftRight(
+											IntMath::Multiply(AdjustedActorTypeEntry6,
+												Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																		  Shared::DrawingContextMotionTable),
+															   ActionValueCell),
+													1)),
+											16)))));
+								Runtime.SetAt(ActionValueEntry, 10, int16_t(int16_t(Runtime.At(ActionValueEntry, 10))));
+							}
+
 							break;
 						}
+						case 15:
+						{
+							Matches = 1;
 
-						break;
-					}
-					default:
-						break;
+							switch (int(Index))
+							{
+								case 0:
+								{
+									const GameValue ActionValueCell = Runtime.At(
+										Runtime.At(
+											Runtime.At(
+												Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
+											Index2),
+										9);
+									const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+									const GameValue AttackTables2 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry5 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables2,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										1);
+									Runtime.SetAt(ActionValueEntry,
+										3,
+										int16_t(int16_t(IntMath::Add(ActionValueCell2,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry5,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														0)),
+												16)))));
+									const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+									const GameValue AttackTables3 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry6 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables3,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										2);
+									Runtime.SetAt(ActionValueEntry,
+										4,
+										int16_t(int16_t(IntMath::Add(HeroEntry,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry6,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														1)),
+												16)))));
+									break;
+								}
+								case 1:
+								{
+									const GameValue ActionValueCell = Runtime.At(
+										Runtime.At(
+											Runtime.At(
+												Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index),
+											Index2),
+										9);
+									const GameValue ActionValueCell2 = Runtime.At(ActionValueEntry, 3);
+									const GameValue AttackTables2 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry5 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables2,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										1);
+									Runtime.SetAt(ActionValueEntry,
+										3,
+										int16_t(int16_t(IntMath::Add(ActionValueCell2,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry5,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														0)),
+												16)))));
+									const GameValue HeroEntry = Runtime.At(ActionValueEntry, 4);
+									const GameValue AttackTables3 =
+										Runtime.Static(Kind::BattleActor, Shared::BattleActorAttackTables);
+									const GameValue ActorTypeEntry6 = Runtime.At(
+										Runtime.At(Runtime.At(AttackTables3,
+													   Runtime.Field(BattleActor, FieldId::StageDataActorType)),
+											Index),
+										2);
+									Runtime.SetAt(ActionValueEntry,
+										4,
+										int16_t(int16_t(IntMath::Add(HeroEntry,
+											IntMath::ShiftRight(
+												IntMath::Multiply(ActorTypeEntry6,
+													Runtime.At(Runtime.At(Runtime.Static(Kind::DrawingContext,
+																			  Shared::DrawingContextMotionTable),
+																   ActionValueCell),
+														1)),
+												16)))));
+									break;
+								}
+								default:
+								{
+									break;
+								}
+							}
+
+							break;
+						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 
@@ -5455,4 +5442,61 @@ void GameSessionLogic::ApplyContactDamage(Engine& Runtime,
 		Runtime.SetAt(
 			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorFlags), 10, int8_t(1));
 	}
+}
+
+void GameSessionLogic::ResolveHeroAttacks(Engine& Runtime, GameValue Self, GameValue Hero, bool IncludeMagic)
+{
+	const GameValue Enemies = Runtime.Field(Self, FieldId::GameSessionEnemies);
+
+	if (!Enemies)
+	{
+		return;
+	}
+
+	for (GameValue Index = 0; Index < Runtime.Length(Enemies); ++Index)
+	{
+		const GameValue Enemy = Runtime.At(Enemies, Index);
+
+		if (!Enemy)
+		{
+			continue;
+		}
+
+		ResolveHeroTarget(Runtime, Self, Hero, Enemy, IncludeMagic);
+		const GameValue Parts = Runtime.Field(Enemy, FieldId::EnemyActorEnemyActors);
+
+		if (!Parts)
+		{
+			continue;
+		}
+
+		for (GameValue Slot = 0; Slot < Runtime.Length(Parts); ++Slot)
+		{
+			const GameValue Part = Runtime.At(Parts, Slot);
+
+			if (Part && Runtime.Field(Part, FieldId::BattleActorPoseVisible))
+			{
+				ResolveHeroTarget(Runtime, Self, Hero, Part, IncludeMagic);
+			}
+		}
+	}
+}
+
+void GameSessionLogic::ResolveHeroTarget(
+	Engine& Runtime, GameValue Self, GameValue Hero, GameValue Enemy, bool IncludeMagic)
+{
+	const GameValue Model = Runtime.Field(Enemy, FieldId::StageDataModelIndex);
+
+	if (Model < 1 || Model > 21 ||
+		Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == (Model < 12 ? 9 : 10))
+	{
+		return;
+	}
+
+	if (IncludeMagic)
+	{
+		ResolveActorAttack(Runtime, Self, 2, Hero, Enemy);
+	}
+
+	ResolveActorAttack(Runtime, Self, 1, Hero, Enemy);
 }

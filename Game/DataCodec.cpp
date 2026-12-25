@@ -255,6 +255,7 @@ GameValue DataCodecLogic::ProcessBlocks(
 	GameValue Index = 0;
 
 	GameValue DataCodecValue4 = 0;
+
 	while (Index < ScaledCount)
 	{
 		const GameValue Bytes2 = Runtime.Array(Kind::ArrayOfByte, 16);

@@ -157,54 +157,58 @@ GameValue GameSessionLogic::EnchantmentValue(
 
 	switch (int(PropertyIndex))
 	{
-	case 1:
-	{
-		Index2 = 1;
-		break;
-	}
-	case 2:
-	{
-		Index2 = 1;
-		break;
-	}
-	case 3:
-	{
-		Index2 = 3;
-		break;
-	}
-	case 4:
-	{
-		Index2 = 5;
-		break;
-	}
-	default:
-		break;
+		case 1:
+		{
+			Index2 = 1;
+			break;
+		}
+		case 2:
+		{
+			Index2 = 1;
+			break;
+		}
+		case 3:
+		{
+			Index2 = 3;
+			break;
+		}
+		case 4:
+		{
+			Index2 = 5;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	switch (int(Level))
 	{
-	case 0:
-	{
-		Index3 = 1;
-		break;
-	}
-	case 4044011:
-	{
-		Index3 = 5;
-		break;
-	}
-	case 6674541:
-	{
-		Index3 = 3;
-		break;
-	}
-	case 11689977:
-	{
-		Index3 = 7;
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			Index3 = 1;
+			break;
+		}
+		case 4044011:
+		{
+			Index3 = 5;
+			break;
+		}
+		case 6674541:
+		{
+			Index3 = 3;
+			break;
+		}
+		case 11689977:
+		{
+			Index3 = 7;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	return IntMath::Multiply(
@@ -365,28 +369,30 @@ GameValue GameSessionLogic::InsertionSlot(Engine& Runtime, GameValue Self, GameV
 
 	switch (int(ItemIndex))
 	{
-	case 0:
-	{
-		const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells);
-		InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime, Index, InsertionSlotCells);
-		break;
-	}
-	case 1:
-	{
-		const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells2);
-		InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime,
-			Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapObjects), Index), 3),
-			InsertionSlotCells);
-		break;
-	}
-	case 3:
-	{
-		const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells3);
-		InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime, Index, InsertionSlotCells);
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells);
+			InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime, Index, InsertionSlotCells);
+			break;
+		}
+		case 1:
+		{
+			const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells2);
+			InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime,
+				Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapObjects), Index), 3),
+				InsertionSlotCells);
+			break;
+		}
+		case 3:
+		{
+			const GameValue InsertionSlotCells = Runtime.LoadTable(GameTables::GameSessionInsertionSlotCells3);
+			InsertionSlotResult = DrawingContextLogic::FindNumber(Runtime, Index, InsertionSlotCells);
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	return InsertionSlotResult;
@@ -696,49 +702,53 @@ GameValue GameSessionLogic::ScaleByColor(Engine& Runtime, GameValue Self, GameVa
 
 	switch (int(GameCanvasLogic::LookupColor(Runtime, Index)))
 	{
-	case 0:
-	{
-		ScaleByColorSelection = 0;
-		break;
-	}
-	case 4044011:
-	{
-		ScaleByColorSelection = 2;
-		break;
-	}
-	case 6674541:
-	{
-		ScaleByColorSelection = 1;
-		break;
-	}
-	case 11689977:
-	{
-		ScaleByColorSelection = 3;
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			ScaleByColorSelection = 0;
+			break;
+		}
+		case 4044011:
+		{
+			ScaleByColorSelection = 2;
+			break;
+		}
+		case 6674541:
+		{
+			ScaleByColorSelection = 1;
+			break;
+		}
+		case 11689977:
+		{
+			ScaleByColorSelection = 3;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	switch (int(Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Index), 0)))
 	{
-	case 0:
-	{
-		ScaleByColorSelection2 = 60;
-		break;
-	}
-	case 1:
-	{
-		ScaleByColorSelection2 = 50;
-		break;
-	}
-	case 2:
-	{
-		ScaleByColorSelection2 = 40;
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			ScaleByColorSelection2 = 60;
+			break;
+		}
+		case 1:
+		{
+			ScaleByColorSelection2 = 50;
+			break;
+		}
+		case 2:
+		{
+			ScaleByColorSelection2 = 40;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	return Runtime.Divide(IntMath::Multiply(IntMath::Add(Color, ScaleByColorSelection), ScaleByColorSelection2), 2);
@@ -791,42 +801,60 @@ GameValue GameSessionLogic::StageVariant(Engine& Runtime, GameValue StageIndex)
 
 	switch (int(StageIndex))
 	{
-	case 0:
-	case 4:
-	{
-		StageVariantResult = 0;
-		break;
-	}
-	case 1:
-	{
-		StageVariantResult = 1;
-		break;
-	}
-	case 2:
-	case 6:
-	{
-		StageVariantResult = 2;
-		break;
-	}
-	case 3:
-	case 7:
-	{
-		StageVariantResult = 3;
-		break;
-	}
-	case 5:
-	case 8:
-	{
-		StageVariantResult = 4;
-		break;
-	}
-	case 9:
-	{
-		StageVariantResult = 5;
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			StageVariantResult = 0;
+			break;
+		}
+		case 4:
+		{
+			StageVariantResult = 0;
+			break;
+		}
+		case 1:
+		{
+			StageVariantResult = 1;
+			break;
+		}
+		case 2:
+		{
+			StageVariantResult = 2;
+			break;
+		}
+		case 6:
+		{
+			StageVariantResult = 2;
+			break;
+		}
+		case 3:
+		{
+			StageVariantResult = 3;
+			break;
+		}
+		case 7:
+		{
+			StageVariantResult = 3;
+			break;
+		}
+		case 5:
+		{
+			StageVariantResult = 4;
+			break;
+		}
+		case 8:
+		{
+			StageVariantResult = 4;
+			break;
+		}
+		case 9:
+		{
+			StageVariantResult = 5;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	return StageVariantResult;

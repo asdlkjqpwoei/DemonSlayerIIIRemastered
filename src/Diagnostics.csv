@@ -4,7 +4,8 @@ UnknownAction,Unknown action
 ExpectedOneListPerAction,Expected one list per action
 UnknownOrConflictingBinding,Unknown or conflicting binding
 IncompleteControls,Incomplete controls
-LocalappdataUnavailable,LOCALAPPDATA unavailable
+ExecutablePathUnavailable,无法确定游戏程序所在目录。
+UnexpectedStorageDirectory,Unexpected save directory
 GdiStartupFailed,GDI+ startup failed
 UnableToWritePresentationTiming,Unable to write presentation timing
 UnableToWriteFrameSamples,Unable to write frame samples
@@ -63,7 +64,7 @@ InvalidSaveFileHeader,Invalid save file header
 InvalidRecordSize,Invalid record size
 TruncatedSave,Truncated save
 UnexpectedFormDuringStartup,Unexpected form during startup
-CouldNotCommitSave,Could not commit save
+CouldNotCommitSave,无法写入存档，请检查游戏程序所在目录是否可写。
 InvalidMidiDeltaTime,Invalid MIDI delta time
 ZeroMidiTempo,Zero MIDI tempo
 InvalidMidiStatus,Invalid MIDI status

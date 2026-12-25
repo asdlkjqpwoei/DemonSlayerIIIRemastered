@@ -78,117 +78,120 @@ bool AnimationLibraryLogic::CheckTerrain(Engine& Runtime,
 	{
 		switch (int(HitState))
 		{
-		case 2:
-		{
-			const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 4);
-
-			if (BuildBoundEntry < IntMath::Add(Index, Width) && Runtime.At(BuildBounds, 4) >= Index)
+			case 2:
 			{
-				const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 5);
-				const GameValue AdjustedIndex = IntMath::Add(Index2, 2);
+				const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 4);
 
-				if (BuildBoundEntry2 <=
-					IntMath::Add(AdjustedIndex,
-						Runtime.Divide(
-							IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3)))
+				if (BuildBoundEntry < IntMath::Add(Index, Width) && Runtime.At(BuildBounds, 4) >= Index)
 				{
-					if (0 == StageData)
+					const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 5);
+					const GameValue AdjustedIndex = IntMath::Add(Index2, 2);
+
+					if (BuildBoundEntry2 <=
+						IntMath::Add(AdjustedIndex,
+							Runtime.Divide(
+								IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3)))
 					{
+						if (0 == StageData)
+						{
+							return true;
+						}
+
+						const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
+						const GameValue ScaledDrawingContextValue = Runtime.Divide(
+							IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3);
+						Runtime.SetField(StageData,
+							FieldId::StageDataWorldY,
+							IntMath::Add(WorldY,
+								IntMath::Add(IntMath::Subtract(ScaledDrawingContextValue,
+												 IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2)),
+									2)));
 						return true;
 					}
-
-					const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
-					const GameValue ScaledDrawingContextValue = Runtime.Divide(
-						IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3);
-					Runtime.SetField(StageData,
-						FieldId::StageDataWorldY,
-						IntMath::Add(WorldY,
-							IntMath::Add(IntMath::Subtract(ScaledDrawingContextValue,
-											 IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2)),
-								2)));
-					return true;
 				}
-			}
-			else
-			{
-				const GameValue AdjustedIndex = IntMath::Subtract(IntMath::Add(Index, Width), 1);
-
-				if (AnimationLibraryLogic::ContainsCoordinates(Runtime,
-						AdjustedIndex,
-						IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3)),
-						BuildBounds) != 0)
+				else
 				{
-					if (0 == StageData)
+					const GameValue AdjustedIndex = IntMath::Subtract(IntMath::Add(Index, Width), 1);
+
+					if (AnimationLibraryLogic::ContainsCoordinates(Runtime,
+							AdjustedIndex,
+							IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3)),
+							BuildBounds) != 0)
 					{
+						if (0 == StageData)
+						{
+							return true;
+						}
+
+						const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
+						const GameValue AdjustedIndex2 =
+							IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3));
+						Runtime.SetField(StageData,
+							FieldId::StageDataWorldY,
+							IntMath::Add(WorldY,
+								IntMath::Add(IntMath::Subtract(AdjustedIndex2, Runtime.At(BuildBounds, 5)), 1)));
 						return true;
 					}
-
-					const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
-					const GameValue AdjustedIndex2 =
-						IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3));
-					Runtime.SetField(StageData,
-						FieldId::StageDataWorldY,
-						IntMath::Add(
-							WorldY, IntMath::Add(IntMath::Subtract(AdjustedIndex2, Runtime.At(BuildBounds, 5)), 1)));
-					return true;
 				}
+
+				break;
 			}
-
-			break;
-		}
-		case 8:
-		{
-			const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 5);
-
-			if (BuildBoundEntry < IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3)) &&
-				Runtime.At(BuildBounds, 5) >= Index2)
+			case 8:
 			{
-				const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 4);
-				const GameValue AdjustedIndex = IntMath::Add(Index, 1);
+				const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 5);
 
-				if (BuildBoundEntry2 >=
-					IntMath::Add(AdjustedIndex,
-						Runtime.Divide(
-							IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2), Index3), 1000)))
+				if (BuildBoundEntry < IntMath::Add(Index2, Runtime.Divide(IntMath::Multiply(Width, 1000), Index3)) &&
+					Runtime.At(BuildBounds, 5) >= Index2)
 				{
-					if (0 == StageData)
+					const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 4);
+					const GameValue AdjustedIndex = IntMath::Add(Index, 1);
+
+					if (BuildBoundEntry2 >=
+						IntMath::Add(AdjustedIndex,
+							Runtime.Divide(
+								IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2), Index3),
+								1000)))
 					{
+						if (0 == StageData)
+						{
+							return true;
+						}
+
+						const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
+						const GameValue ScaledDrawingContextValue = Runtime.Divide(
+							IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3);
+						Runtime.SetField(StageData,
+							FieldId::StageDataWorldY,
+							IntMath::Add(WorldY,
+								IntMath::Subtract(
+									ScaledDrawingContextValue, IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2))));
 						return true;
 					}
+				}
+				else
+				{
+					if (AnimationLibraryLogic::ContainsCoordinates(Runtime, Index, Index2, BuildBounds) != 0)
+					{
+						if (0 == StageData)
+						{
+							return true;
+						}
 
-					const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
-					const GameValue ScaledDrawingContextValue = Runtime.Divide(
-						IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1000), Index3);
-					Runtime.SetField(StageData,
-						FieldId::StageDataWorldY,
-						IntMath::Add(WorldY,
+						const GameValue WorldX = Runtime.Field(StageData, FieldId::StageDataWorldX);
+						Runtime.SetField(StageData,
+							FieldId::StageDataWorldX,
 							IntMath::Subtract(
-								ScaledDrawingContextValue, IntMath::Subtract(Runtime.At(BuildBounds, 5), Index2))));
-					return true;
-				}
-			}
-			else
-			{
-				if (AnimationLibraryLogic::ContainsCoordinates(Runtime, Index, Index2, BuildBounds) != 0)
-				{
-					if (0 == StageData)
-					{
+								WorldX, IntMath::Add(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1)));
 						return true;
 					}
-
-					const GameValue WorldX = Runtime.Field(StageData, FieldId::StageDataWorldX);
-					Runtime.SetField(StageData,
-						FieldId::StageDataWorldX,
-						IntMath::Subtract(
-							WorldX, IntMath::Add(IntMath::Subtract(Runtime.At(BuildBounds, 4), Index), 1)));
-					return true;
 				}
-			}
 
-			break;
-		}
-		default:
-			break;
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		return false;
@@ -201,72 +204,13 @@ bool AnimationLibraryLogic::CheckTerrain(Engine& Runtime,
 
 	switch (int(HitState))
 	{
-	case 2:
-	{
-		const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 6);
-
-		if (BuildBoundEntry >= IntMath::Add(Index, Width) || Runtime.At(BuildBounds, 6) <= Index)
+		case 2:
 		{
-			if (AnimationLibraryLogic::ContainsCoordinates(Runtime, Index, Index2, BuildBounds) == 0)
+			const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 6);
+
+			if (BuildBoundEntry >= IntMath::Add(Index, Width) || Runtime.At(BuildBounds, 6) <= Index)
 			{
-				return false;
-			}
-
-			if (0 == StageData)
-			{
-				return true;
-			}
-
-			const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
-			Runtime.SetField(StageData,
-				FieldId::StageDataWorldY,
-				IntMath::Add(WorldY, IntMath::Add(IntMath::Subtract(Index2, Runtime.At(BuildBounds, 5)), 2)));
-			return true;
-		}
-
-		const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 7);
-		const GameValue AdjustedIndex = IntMath::Add(Index2, 2);
-		const GameValue ScaledDrawingContextValue =
-			IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), 1000);
-
-		if (BuildBoundEntry2 >
-			IntMath::Subtract(AdjustedIndex, Runtime.Divide(ScaledDrawingContextValue, IntMath::Subtract(0, Index3))))
-		{
-			return false;
-		}
-
-		if (0 == StageData)
-		{
-			return true;
-		}
-
-		const GameValue WorldY2 = Runtime.Field(StageData, FieldId::StageDataWorldY);
-		const GameValue AdjustedIndex2 = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
-		const GameValue ScaledDrawingContextValue2 =
-			IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), 1000);
-		Runtime.SetField(StageData,
-			FieldId::StageDataWorldY,
-			IntMath::Add(WorldY2,
-				IntMath::Add(IntMath::Subtract(AdjustedIndex2,
-								 Runtime.Divide(ScaledDrawingContextValue2, IntMath::Subtract(0, Index3))),
-					2)));
-		return true;
-	}
-	case 4:
-	{
-		if (Runtime.At(BuildBounds, 7) < Index2)
-		{
-			const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 7);
-			const GameValue ScaledWidth = IntMath::Multiply(Width, 1000);
-
-			if (BuildBoundEntry >= IntMath::Subtract(Index2, Runtime.Divide(ScaledWidth, IntMath::Subtract(0, Index3))))
-			{
-				const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 6);
-				const GameValue AdjustedIndex = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
-
-				if (BuildBoundEntry2 >
-					IntMath::Add(
-						Index, Runtime.Divide(IntMath::Multiply(AdjustedIndex, IntMath::Subtract(0, Index3)), 1000)))
+				if (AnimationLibraryLogic::ContainsCoordinates(Runtime, Index, Index2, BuildBounds) == 0)
 				{
 					return false;
 				}
@@ -277,43 +221,105 @@ bool AnimationLibraryLogic::CheckTerrain(Engine& Runtime,
 				}
 
 				const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
-				const GameValue AdjustedIndex2 = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
 				Runtime.SetField(StageData,
 					FieldId::StageDataWorldY,
-					IntMath::Add(WorldY,
-						IntMath::Subtract(AdjustedIndex2,
-							Runtime.Divide(
-								IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), -1000),
-								Index3))));
+					IntMath::Add(WorldY, IntMath::Add(IntMath::Subtract(Index2, Runtime.At(BuildBounds, 5)), 2)));
 				return true;
 			}
+
+			const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 7);
+			const GameValue AdjustedIndex = IntMath::Add(Index2, 2);
+			const GameValue ScaledDrawingContextValue =
+				IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), 1000);
+
+			if (BuildBoundEntry2 > IntMath::Subtract(AdjustedIndex,
+									   Runtime.Divide(ScaledDrawingContextValue, IntMath::Subtract(0, Index3))))
+			{
+				return false;
+			}
+
+			if (0 == StageData)
+			{
+				return true;
+			}
+
+			const GameValue WorldY2 = Runtime.Field(StageData, FieldId::StageDataWorldY);
+			const GameValue AdjustedIndex2 = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
+			const GameValue ScaledDrawingContextValue2 =
+				IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), 1000);
+			Runtime.SetField(StageData,
+				FieldId::StageDataWorldY,
+				IntMath::Add(WorldY2,
+					IntMath::Add(IntMath::Subtract(AdjustedIndex2,
+									 Runtime.Divide(ScaledDrawingContextValue2, IntMath::Subtract(0, Index3))),
+						2)));
+			return true;
 		}
+		case 4:
+		{
+			if (Runtime.At(BuildBounds, 7) < Index2)
+			{
+				const GameValue BuildBoundEntry = Runtime.At(BuildBounds, 7);
+				const GameValue ScaledWidth = IntMath::Multiply(Width, 1000);
 
-		const GameValue AdjustedIndex3 = IntMath::Subtract(IntMath::Add(Index, Width), 1);
-		const GameValue ScaledWidth2 = IntMath::Multiply(Width, 1000);
+				if (BuildBoundEntry >=
+					IntMath::Subtract(Index2, Runtime.Divide(ScaledWidth, IntMath::Subtract(0, Index3))))
+				{
+					const GameValue BuildBoundEntry2 = Runtime.At(BuildBounds, 6);
+					const GameValue AdjustedIndex = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
 
-		if (AnimationLibraryLogic::ContainsCoordinates(Runtime,
-				AdjustedIndex3,
-				IntMath::Subtract(Index2, Runtime.Divide(ScaledWidth2, IntMath::Subtract(0, Index3))),
-				BuildBounds) == 0)
+					if (BuildBoundEntry2 >
+						IntMath::Add(Index,
+							Runtime.Divide(IntMath::Multiply(AdjustedIndex, IntMath::Subtract(0, Index3)), 1000)))
+					{
+						return false;
+					}
+
+					if (0 == StageData)
+					{
+						return true;
+					}
+
+					const GameValue WorldY = Runtime.Field(StageData, FieldId::StageDataWorldY);
+					const GameValue AdjustedIndex2 = IntMath::Subtract(Index2, Runtime.At(BuildBounds, 7));
+					Runtime.SetField(StageData,
+						FieldId::StageDataWorldY,
+						IntMath::Add(WorldY,
+							IntMath::Subtract(AdjustedIndex2,
+								Runtime.Divide(
+									IntMath::Multiply(IntMath::Subtract(Runtime.At(BuildBounds, 6), Index), -1000),
+									Index3))));
+					return true;
+				}
+			}
+
+			const GameValue AdjustedIndex3 = IntMath::Subtract(IntMath::Add(Index, Width), 1);
+			const GameValue ScaledWidth2 = IntMath::Multiply(Width, 1000);
+
+			if (AnimationLibraryLogic::ContainsCoordinates(Runtime,
+					AdjustedIndex3,
+					IntMath::Subtract(Index2, Runtime.Divide(ScaledWidth2, IntMath::Subtract(0, Index3))),
+					BuildBounds) == 0)
+			{
+				return false;
+			}
+
+			if (0 == StageData)
+			{
+				return true;
+			}
+
+			const GameValue WorldX = Runtime.Field(StageData, FieldId::StageDataWorldX);
+			const GameValue AdjustedIndex4 = IntMath::Subtract(IntMath::Add(Index, Width), 1);
+			Runtime.SetField(StageData,
+				FieldId::StageDataWorldX,
+				IntMath::Add(WorldX, IntMath::Add(IntMath::Subtract(AdjustedIndex4, Runtime.At(BuildBounds, 6)), 1)));
+			return true;
+		}
+		default:
 		{
 			return false;
 		}
-
-		if (0 == StageData)
-		{
-			return true;
-		}
-
-		const GameValue WorldX = Runtime.Field(StageData, FieldId::StageDataWorldX);
-		const GameValue AdjustedIndex4 = IntMath::Subtract(IntMath::Add(Index, Width), 1);
-		Runtime.SetField(StageData,
-			FieldId::StageDataWorldX,
-			IntMath::Add(WorldX, IntMath::Add(IntMath::Subtract(AdjustedIndex4, Runtime.At(BuildBounds, 6)), 1)));
-		return true;
-	}
-	default:
-		return false;
 	}
 }
 
@@ -440,222 +446,140 @@ GameValue AnimationLibraryLogic::ClassifyCollision(Engine& Runtime,
 
 	switch (int(Direction))
 	{
-	case 1:
-	{
-		const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 1);
-
-		if (ClassifyCollisionEntry != IntMath::Subtract(Runtime.At(Bounds, 5), 1))
+		case 1:
 		{
-			return 3000;
-		}
+			const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 1);
 
-		const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 0);
-
-		if (ClassifyCollisionEntry2 >= Runtime.At(Bounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 0);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
+			if (ClassifyCollisionEntry != IntMath::Subtract(Runtime.At(Bounds, 5), 1))
 			{
-				return 2000;
+				return 3000;
 			}
-		}
 
-		const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 2);
+			const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 0);
 
-		if (ClassifyCollisionEntry4 >= Runtime.At(Bounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 2);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
+			if (ClassifyCollisionEntry2 >= Runtime.At(Bounds, 0))
 			{
-				return 2000;
-			}
-		}
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 0);
 
-		const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 0);
-
-		if (ClassifyCollisionEntry5 >= Runtime.At(BuildBounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 0);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(BuildBounds, 2))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue BoundEntry2 = Runtime.At(Bounds, 2);
-
-		if (BoundEntry2 < Runtime.At(BuildBounds, 0))
-		{
-			return 3000;
-		}
-
-		const GameValue BoundEntry3 = Runtime.At(Bounds, 2);
-
-		if (BoundEntry3 > Runtime.At(BuildBounds, 2))
-		{
-			return 3000;
-		}
-
-		return 2000;
-	}
-	case 2:
-	{
-		const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 5);
-
-		if (ClassifyCollisionEntry != IntMath::Add(Runtime.At(Bounds, 1), 1))
-		{
-			return 3000;
-		}
-
-		const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 0);
-
-		if (ClassifyCollisionEntry2 >= Runtime.At(Bounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 0);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 2);
-
-		if (ClassifyCollisionEntry4 >= Runtime.At(Bounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 2);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 0);
-
-		if (ClassifyCollisionEntry5 >= Runtime.At(BuildBounds, 0))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 0);
-
-			if (ClassifyCollisionEntry3 <= Runtime.At(BuildBounds, 2))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue BoundEntry2 = Runtime.At(Bounds, 2);
-
-		if (BoundEntry2 < Runtime.At(BuildBounds, 0))
-		{
-			return 3000;
-		}
-
-		const GameValue BoundEntry3 = Runtime.At(Bounds, 2);
-
-		if (BoundEntry3 > Runtime.At(BuildBounds, 2))
-		{
-			return 3000;
-		}
-
-		return 2000;
-	}
-	case 4:
-	{
-		const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 0);
-
-		if (ClassifyCollisionEntry != IntMath::Add(Runtime.At(Bounds, 2), 1))
-		{
-			return 3000;
-		}
-
-		const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 1);
-
-		if (ClassifyCollisionEntry2 <= Runtime.At(Bounds, 1))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 1);
-
-			if (ClassifyCollisionEntry3 >= Runtime.At(Bounds, 7))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 7);
-
-		if (ClassifyCollisionEntry4 <= Runtime.At(Bounds, 1))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 7);
-
-			if (ClassifyCollisionEntry3 >= Runtime.At(Bounds, 7))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 1);
-
-		if (ClassifyCollisionEntry5 <= Runtime.At(BuildBounds, 1))
-		{
-			const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 1);
-
-			if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
-			{
-				return 2000;
-			}
-		}
-
-		const GameValue BoundEntry2 = Runtime.At(Bounds, 7);
-
-		if (BoundEntry2 > Runtime.At(BuildBounds, 1))
-		{
-			return 3000;
-		}
-
-		const GameValue BoundEntry3 = Runtime.At(Bounds, 7);
-
-		if (BoundEntry3 < Runtime.At(BuildBounds, 7))
-		{
-			return 3000;
-		}
-
-		return 2000;
-	}
-	case 8:
-	{
-		const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 2);
-
-		if (ClassifyCollisionEntry == IntMath::Subtract(Runtime.At(Bounds, 0), 1))
-		{
-			const GameValue ClassifyCollisionEntry2 = Runtime.At(Bounds, 1);
-
-			if (ClassifyCollisionEntry2 <= Runtime.At(BuildBounds, 1))
-			{
-				const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 1);
-
-				if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
+				if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
 				{
 					return 2000;
 				}
 			}
 
-			const GameValue ClassifyCollisionEntry4 = Runtime.At(Bounds, 7);
+			const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 2);
 
-			if (ClassifyCollisionEntry4 <= Runtime.At(BuildBounds, 1))
+			if (ClassifyCollisionEntry4 >= Runtime.At(Bounds, 0))
 			{
-				const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 7);
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 2);
 
-				if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
+				if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
 				{
 					return 2000;
 				}
 			}
 
-			const GameValue ClassifyCollisionEntry5 = Runtime.At(BuildBounds, 1);
+			const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 0);
 
-			if (ClassifyCollisionEntry5 <= Runtime.At(Bounds, 1))
+			if (ClassifyCollisionEntry5 >= Runtime.At(BuildBounds, 0))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 0);
+
+				if (ClassifyCollisionEntry3 <= Runtime.At(BuildBounds, 2))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue BoundEntry2 = Runtime.At(Bounds, 2);
+
+			if (BoundEntry2 < Runtime.At(BuildBounds, 0))
+			{
+				return 3000;
+			}
+
+			const GameValue BoundEntry3 = Runtime.At(Bounds, 2);
+
+			if (BoundEntry3 > Runtime.At(BuildBounds, 2))
+			{
+				return 3000;
+			}
+
+			return 2000;
+		}
+		case 2:
+		{
+			const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 5);
+
+			if (ClassifyCollisionEntry != IntMath::Add(Runtime.At(Bounds, 1), 1))
+			{
+				return 3000;
+			}
+
+			const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 0);
+
+			if (ClassifyCollisionEntry2 >= Runtime.At(Bounds, 0))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 0);
+
+				if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 2);
+
+			if (ClassifyCollisionEntry4 >= Runtime.At(Bounds, 0))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 2);
+
+				if (ClassifyCollisionEntry3 <= Runtime.At(Bounds, 2))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 0);
+
+			if (ClassifyCollisionEntry5 >= Runtime.At(BuildBounds, 0))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 0);
+
+				if (ClassifyCollisionEntry3 <= Runtime.At(BuildBounds, 2))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue BoundEntry2 = Runtime.At(Bounds, 2);
+
+			if (BoundEntry2 < Runtime.At(BuildBounds, 0))
+			{
+				return 3000;
+			}
+
+			const GameValue BoundEntry3 = Runtime.At(Bounds, 2);
+
+			if (BoundEntry3 > Runtime.At(BuildBounds, 2))
+			{
+				return 3000;
+			}
+
+			return 2000;
+		}
+		case 4:
+		{
+			const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 0);
+
+			if (ClassifyCollisionEntry != IntMath::Add(Runtime.At(Bounds, 2), 1))
+			{
+				return 3000;
+			}
+
+			const GameValue ClassifyCollisionEntry2 = Runtime.At(BuildBounds, 1);
+
+			if (ClassifyCollisionEntry2 <= Runtime.At(Bounds, 1))
 			{
 				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 1);
 
@@ -665,27 +589,111 @@ GameValue AnimationLibraryLogic::ClassifyCollision(Engine& Runtime,
 				}
 			}
 
-			const GameValue BoundEntry2 = Runtime.At(BuildBounds, 7);
+			const GameValue ClassifyCollisionEntry4 = Runtime.At(BuildBounds, 7);
 
-			if (BoundEntry2 > Runtime.At(Bounds, 1))
+			if (ClassifyCollisionEntry4 <= Runtime.At(Bounds, 1))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 7);
+
+				if (ClassifyCollisionEntry3 >= Runtime.At(Bounds, 7))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue ClassifyCollisionEntry5 = Runtime.At(Bounds, 1);
+
+			if (ClassifyCollisionEntry5 <= Runtime.At(BuildBounds, 1))
+			{
+				const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 1);
+
+				if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
+				{
+					return 2000;
+				}
+			}
+
+			const GameValue BoundEntry2 = Runtime.At(Bounds, 7);
+
+			if (BoundEntry2 > Runtime.At(BuildBounds, 1))
 			{
 				return 3000;
 			}
 
-			const GameValue BoundEntry3 = Runtime.At(BuildBounds, 7);
+			const GameValue BoundEntry3 = Runtime.At(Bounds, 7);
 
-			if (BoundEntry3 < Runtime.At(Bounds, 7))
+			if (BoundEntry3 < Runtime.At(BuildBounds, 7))
 			{
 				return 3000;
 			}
 
 			return 2000;
 		}
+		case 8:
+		{
+			const GameValue ClassifyCollisionEntry = Runtime.At(BuildBounds, 2);
 
-		return 3000;
-	}
-	default:
-		return 3000;
+			if (ClassifyCollisionEntry == IntMath::Subtract(Runtime.At(Bounds, 0), 1))
+			{
+				const GameValue ClassifyCollisionEntry2 = Runtime.At(Bounds, 1);
+
+				if (ClassifyCollisionEntry2 <= Runtime.At(BuildBounds, 1))
+				{
+					const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 1);
+
+					if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
+					{
+						return 2000;
+					}
+				}
+
+				const GameValue ClassifyCollisionEntry4 = Runtime.At(Bounds, 7);
+
+				if (ClassifyCollisionEntry4 <= Runtime.At(BuildBounds, 1))
+				{
+					const GameValue ClassifyCollisionEntry3 = Runtime.At(Bounds, 7);
+
+					if (ClassifyCollisionEntry3 >= Runtime.At(BuildBounds, 7))
+					{
+						return 2000;
+					}
+				}
+
+				const GameValue ClassifyCollisionEntry5 = Runtime.At(BuildBounds, 1);
+
+				if (ClassifyCollisionEntry5 <= Runtime.At(Bounds, 1))
+				{
+					const GameValue ClassifyCollisionEntry3 = Runtime.At(BuildBounds, 1);
+
+					if (ClassifyCollisionEntry3 >= Runtime.At(Bounds, 7))
+					{
+						return 2000;
+					}
+				}
+
+				const GameValue BoundEntry2 = Runtime.At(BuildBounds, 7);
+
+				if (BoundEntry2 > Runtime.At(Bounds, 1))
+				{
+					return 3000;
+				}
+
+				const GameValue BoundEntry3 = Runtime.At(BuildBounds, 7);
+
+				if (BoundEntry3 < Runtime.At(Bounds, 7))
+				{
+					return 3000;
+				}
+
+				return 2000;
+			}
+
+			return 3000;
+		}
+		default:
+		{
+			return 3000;
+		}
 	}
 }
 
@@ -797,17 +805,19 @@ GameValue AnimationLibraryLogic::ProbeActorCollision(
 
 	switch (int(ProbeActorCollisionStep2))
 	{
-	case 2:
-	{
-		const GameValue ProbeActorCollisionCellEntry = Runtime.At(ProbeActorCollisionCells, 1);
-		Runtime.SetAt(ProbeActorCollisionCells,
-			1,
-			IntMath::Subtract(ProbeActorCollisionCellEntry, Runtime.At(ProbeActorCollisionCells, 3)));
-		Runtime.SetAt(ProbeActorCollisionCells, 3, 0);
-		break;
-	}
-	default:
-		break;
+		case 2:
+		{
+			const GameValue ProbeActorCollisionCellEntry = Runtime.At(ProbeActorCollisionCells, 1);
+			Runtime.SetAt(ProbeActorCollisionCells,
+				1,
+				IntMath::Subtract(ProbeActorCollisionCellEntry, Runtime.At(ProbeActorCollisionCells, 3)));
+			Runtime.SetAt(ProbeActorCollisionCells, 3, 0);
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue ProbeActorCollisionCellEntry2 = Runtime.At(ProbeActorCollisionCells, 0);
@@ -881,56 +891,58 @@ GameValue AnimationLibraryLogic::ProbeStageCollision(Engine& Runtime,
 
 	switch (int(Direction))
 	{
-	case 1:
-	{
-		const GameValue ScaledWidth = Runtime.Divide(Width, 20);
-		const GameValue Remainder = Runtime.Remainder(Width, 20) != 0;
-		ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
-		PositionX2 = PositionX;
-		PositionY2 = PositionY;
-		const GameValue ScaledHeight = Runtime.Divide(Height, 20);
-		const GameValue Remainder2 = Runtime.Remainder(Height, 20) != 0;
-		ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
-		break;
-	}
-	case 2:
-	{
-		const GameValue ScaledWidth = Runtime.Divide(Width, 20);
-		const GameValue Remainder = Runtime.Remainder(Width, 20) != 0;
-		ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
-		PositionX2 = PositionX;
-		PositionY2 = IntMath::Add(IntMath::Subtract(PositionY, Height), 1);
-		const GameValue ScaledHeight = Runtime.Divide(Height, 20);
-		const GameValue Remainder2 = Runtime.Remainder(Height, 20) != 0;
-		ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
-		break;
-	}
-	case 4:
-	{
-		const GameValue ScaledWidth = Runtime.Divide(Height, 20);
-		const GameValue Remainder = Runtime.Remainder(Height, 20) != 0;
-		ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
-		PositionX2 = PositionX;
-		PositionY2 = PositionY;
-		const GameValue ScaledHeight = Runtime.Divide(Width, 20);
-		const GameValue Remainder2 = Runtime.Remainder(Width, 20) != 0;
-		ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
-		break;
-	}
-	case 8:
-	{
-		const GameValue ScaledWidth = Runtime.Divide(Height, 20);
-		const GameValue Remainder = Runtime.Remainder(Height, 20) != 0;
-		ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
-		PositionX2 = IntMath::Subtract(IntMath::Add(PositionX, Width), 1);
-		PositionY2 = PositionY;
-		const GameValue ScaledHeight = Runtime.Divide(Width, 20);
-		const GameValue Remainder2 = Runtime.Remainder(Width, 20) != 0;
-		ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
-		break;
-	}
-	default:
-		break;
+		case 1:
+		{
+			const GameValue ScaledWidth = Runtime.Divide(Width, 20);
+			const GameValue Remainder = Runtime.Remainder(Width, 20) != 0;
+			ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
+			PositionX2 = PositionX;
+			PositionY2 = PositionY;
+			const GameValue ScaledHeight = Runtime.Divide(Height, 20);
+			const GameValue Remainder2 = Runtime.Remainder(Height, 20) != 0;
+			ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
+			break;
+		}
+		case 2:
+		{
+			const GameValue ScaledWidth = Runtime.Divide(Width, 20);
+			const GameValue Remainder = Runtime.Remainder(Width, 20) != 0;
+			ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
+			PositionX2 = PositionX;
+			PositionY2 = IntMath::Add(IntMath::Subtract(PositionY, Height), 1);
+			const GameValue ScaledHeight = Runtime.Divide(Height, 20);
+			const GameValue Remainder2 = Runtime.Remainder(Height, 20) != 0;
+			ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
+			break;
+		}
+		case 4:
+		{
+			const GameValue ScaledWidth = Runtime.Divide(Height, 20);
+			const GameValue Remainder = Runtime.Remainder(Height, 20) != 0;
+			ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
+			PositionX2 = PositionX;
+			PositionY2 = PositionY;
+			const GameValue ScaledHeight = Runtime.Divide(Width, 20);
+			const GameValue Remainder2 = Runtime.Remainder(Width, 20) != 0;
+			ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
+			break;
+		}
+		case 8:
+		{
+			const GameValue ScaledWidth = Runtime.Divide(Height, 20);
+			const GameValue Remainder = Runtime.Remainder(Height, 20) != 0;
+			ProbeStageCollisionSelection3 = IntMath::Add(ScaledWidth, Remainder);
+			PositionX2 = IntMath::Subtract(IntMath::Add(PositionX, Width), 1);
+			PositionY2 = PositionY;
+			const GameValue ScaledHeight = Runtime.Divide(Width, 20);
+			const GameValue Remainder2 = Runtime.Remainder(Width, 20) != 0;
+			ProbeStageCollisionSelection4 = IntMath::Add(ScaledHeight, Remainder2);
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	GameValue Index = 0;
@@ -963,110 +975,150 @@ GameValue AnimationLibraryLogic::ProbeStageCollision(Engine& Runtime,
 
 					switch (int(ProbeStageCollisionEntry))
 					{
-					case 0:
-					{
-						if (AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								20,
-								Direction) == 1000)
+						case 0:
 						{
-							if (Enabled != 0 && 0 != StageData)
-							{
-								const GameValue Bounds =
-									DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
-								AnimationLibraryLogic::AdjustWorldPosition(Runtime,
-									StageData,
-									Bounds,
-									DrawingContextLogic::BuildBounds(
-										Runtime, ProbeStageCollisionSelection, ProbeStageCollisionSelection2, 20, 20),
-									Direction);
-							}
-
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
-						}
-
-						break;
-					}
-					case 1:
-					{
-						const GameValue TileHeight2 =
-							IntMath::Add(IntMath::Subtract(ProbeStageCollisionSelection2,
-											 Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
-								1);
-
-						if (AnimationLibraryLogic::CheckTerrain(Runtime,
-								Self,
-								StageData,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								TileHeight2,
-								1000,
-								1000,
-								Runtime.Field(Self, FieldId::AnimationLibraryTileWidth),
-								0,
-								Direction) != 0)
-						{
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
-						}
-
-						break;
-					}
-					case 2:
-						if (AnimationLibraryLogic::CheckTerrain(Runtime,
-								Self,
-								StageData,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								-1000,
-								1000,
-								Runtime.Field(Self, FieldId::AnimationLibraryTileWidth),
-								0,
-								Direction) != 0)
-						{
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
-						}
-
-						break;
-					case 3:
-					{
-						if (Direction == 2)
-						{
-							const GameValue AdjustedPositionY = IntMath::Subtract(PositionY, Height);
-
 							if (AnimationLibraryLogic::ClassifyCollision(Runtime,
 									PositionX,
-									AdjustedPositionY,
+									PositionY,
 									Width,
-									1,
+									Height,
 									ProbeStageCollisionSelection,
-									IntMath::Subtract(ProbeStageCollisionSelection2, 20),
+									ProbeStageCollisionSelection2,
+									20,
+									20,
+									Direction) == 1000)
+							{
+								if (Enabled != 0 && 0 != StageData)
+								{
+									const GameValue Bounds =
+										DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
+									AnimationLibraryLogic::AdjustWorldPosition(Runtime,
+										StageData,
+										Bounds,
+										DrawingContextLogic::BuildBounds(Runtime,
+											ProbeStageCollisionSelection,
+											ProbeStageCollisionSelection2,
+											20,
+											20),
+										Direction);
+								}
+
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							}
+
+							break;
+						}
+						case 1:
+						{
+							const GameValue TileHeight2 =
+								IntMath::Add(IntMath::Subtract(ProbeStageCollisionSelection2,
+												 Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
+									1);
+
+							if (AnimationLibraryLogic::CheckTerrain(Runtime,
+									Self,
+									StageData,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									TileHeight2,
+									1000,
+									1000,
+									Runtime.Field(Self, FieldId::AnimationLibraryTileWidth),
+									0,
+									Direction) != 0)
+							{
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							}
+
+							break;
+						}
+						case 2:
+						{
+							if (AnimationLibraryLogic::CheckTerrain(Runtime,
+									Self,
+									StageData,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
+									-1000,
+									1000,
+									Runtime.Field(Self, FieldId::AnimationLibraryTileWidth),
+									0,
+									Direction) != 0)
+							{
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							}
+
+							break;
+						}
+						case 3:
+						{
+							if (Direction == 2)
+							{
+								const GameValue AdjustedPositionY = IntMath::Subtract(PositionY, Height);
+
+								if (AnimationLibraryLogic::ClassifyCollision(Runtime,
+										PositionX,
+										AdjustedPositionY,
+										Width,
+										1,
+										ProbeStageCollisionSelection,
+										IntMath::Subtract(ProbeStageCollisionSelection2, 20),
+										20,
+										2,
+										Direction) < 3000)
+								{
+									if (Enabled != 0 && 0 != StageData)
+									{
+										const GameValue Bounds = DrawingContextLogic::BuildBounds(
+											Runtime, PositionX, IntMath::Subtract(PositionY, Height), Width, 1);
+										AnimationLibraryLogic::AdjustWorldPosition(Runtime,
+											StageData,
+											Bounds,
+											DrawingContextLogic::BuildBounds(Runtime,
+												ProbeStageCollisionSelection,
+												IntMath::Subtract(ProbeStageCollisionSelection2, 20),
+												20,
+												1),
+											Direction);
+									}
+
+									return IntMath::Add(ProbeStageCollisionEntry, 1000);
+								}
+							}
+
+							break;
+						}
+						case 4:
+						{
+							if (Direction == 1 &&
+								AnimationLibraryLogic::ClassifyCollision(Runtime,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
 									20,
 									2,
 									Direction) < 3000)
 							{
 								if (Enabled != 0 && 0 != StageData)
 								{
-									const GameValue Bounds = DrawingContextLogic::BuildBounds(
-										Runtime, PositionX, IntMath::Subtract(PositionY, Height), Width, 1);
+									const GameValue Bounds =
+										DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
 									AnimationLibraryLogic::AdjustWorldPosition(Runtime,
 										StageData,
 										Bounds,
 										DrawingContextLogic::BuildBounds(Runtime,
 											ProbeStageCollisionSelection,
-											IntMath::Subtract(ProbeStageCollisionSelection2, 20),
+											ProbeStageCollisionSelection2,
 											20,
 											1),
 										Direction);
@@ -1074,159 +1126,139 @@ GameValue AnimationLibraryLogic::ProbeStageCollision(Engine& Runtime,
 
 								return IntMath::Add(ProbeStageCollisionEntry, 1000);
 							}
-						}
 
-						break;
-					}
-					case 4:
-					{
-						if (Direction == 1 &&
-							AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								2,
-								Direction) < 3000)
+							break;
+						}
+						case 5:
 						{
-							if (Enabled != 0 && 0 != StageData)
+							if ((Direction == 4 || Direction == 8) &&
+								AnimationLibraryLogic::ClassifyCollision(Runtime,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
+									20,
+									20,
+									Direction) == 1000)
 							{
-								const GameValue Bounds =
-									DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
-								AnimationLibraryLogic::AdjustWorldPosition(Runtime,
-									StageData,
-									Bounds,
-									DrawingContextLogic::BuildBounds(
-										Runtime, ProbeStageCollisionSelection, ProbeStageCollisionSelection2, 20, 1),
-									Direction);
+								if (Enabled != 0 && 0 != StageData)
+								{
+									const GameValue Bounds =
+										DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
+									AnimationLibraryLogic::AdjustWorldPosition(Runtime,
+										StageData,
+										Bounds,
+										DrawingContextLogic::BuildBounds(Runtime,
+											ProbeStageCollisionSelection,
+											ProbeStageCollisionSelection2,
+											20,
+											20),
+										Direction);
+								}
+
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
 							}
 
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							break;
 						}
-
-						break;
-					}
-					case 5:
-					{
-						if ((Direction == 4 || Direction == 8) &&
-							AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								20,
-								Direction) == 1000)
+						case 6:
 						{
-							if (Enabled != 0 && 0 != StageData)
+							if (Direction == 8 &&
+								AnimationLibraryLogic::ClassifyCollision(Runtime,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
+									20,
+									20,
+									Direction) == 1000)
 							{
-								const GameValue Bounds =
-									DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
-								AnimationLibraryLogic::AdjustWorldPosition(Runtime,
-									StageData,
-									Bounds,
-									DrawingContextLogic::BuildBounds(
-										Runtime, ProbeStageCollisionSelection, ProbeStageCollisionSelection2, 20, 20),
-									Direction);
+								if (Enabled != 0 && 0 != StageData)
+								{
+									const GameValue Bounds =
+										DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
+									AnimationLibraryLogic::AdjustWorldPosition(Runtime,
+										StageData,
+										Bounds,
+										DrawingContextLogic::BuildBounds(Runtime,
+											ProbeStageCollisionSelection,
+											ProbeStageCollisionSelection2,
+											20,
+											20),
+										Direction);
+								}
+
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
 							}
 
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							break;
 						}
-
-						break;
-					}
-					case 6:
-					{
-						if (Direction == 8 &&
-							AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								20,
-								Direction) == 1000)
+						case 7:
 						{
-							if (Enabled != 0 && 0 != StageData)
+							if (Direction == 4 &&
+								AnimationLibraryLogic::ClassifyCollision(Runtime,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
+									20,
+									20,
+									Direction) == 1000)
 							{
-								const GameValue Bounds =
-									DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
-								AnimationLibraryLogic::AdjustWorldPosition(Runtime,
-									StageData,
-									Bounds,
-									DrawingContextLogic::BuildBounds(
-										Runtime, ProbeStageCollisionSelection, ProbeStageCollisionSelection2, 20, 20),
-									Direction);
+								if (Enabled != 0 && 0 != StageData)
+								{
+									const GameValue Bounds =
+										DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
+									AnimationLibraryLogic::AdjustWorldPosition(Runtime,
+										StageData,
+										Bounds,
+										DrawingContextLogic::BuildBounds(Runtime,
+											ProbeStageCollisionSelection,
+											ProbeStageCollisionSelection2,
+											20,
+											20),
+										Direction);
+								}
+
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
 							}
 
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							break;
 						}
-
-						break;
-					}
-					case 7:
-					{
-						if (Direction == 4 &&
-							AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								20,
-								Direction) == 1000)
+						case 8:
 						{
-							if (Enabled != 0 && 0 != StageData)
+							if (AnimationLibraryLogic::ClassifyCollision(Runtime,
+									PositionX,
+									PositionY,
+									Width,
+									Height,
+									ProbeStageCollisionSelection,
+									ProbeStageCollisionSelection2,
+									20,
+									20,
+									Direction) == 1000)
 							{
-								const GameValue Bounds =
-									DrawingContextLogic::BuildBounds(Runtime, PositionX, PositionY, Width, Height);
-								AnimationLibraryLogic::AdjustWorldPosition(Runtime,
-									StageData,
-									Bounds,
-									DrawingContextLogic::BuildBounds(
-										Runtime, ProbeStageCollisionSelection, ProbeStageCollisionSelection2, 20, 20),
-									Direction);
+								return IntMath::Add(ProbeStageCollisionEntry, 1000);
 							}
 
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							break;
 						}
-
-						break;
-					}
-					case 8:
-						if (AnimationLibraryLogic::ClassifyCollision(Runtime,
-								PositionX,
-								PositionY,
-								Width,
-								Height,
-								ProbeStageCollisionSelection,
-								ProbeStageCollisionSelection2,
-								20,
-								20,
-								Direction) == 1000)
+						default:
 						{
-							return IntMath::Add(ProbeStageCollisionEntry, 1000);
+							break;
 						}
-
-						break;
-					default:
-						break;
 					}
 				}
 
-				switch (int(Direction))
-				{
-				case 1:
-				case 2:
+				const int DirectionCode = int(Direction);
+
+				if (DirectionCode == 1 || DirectionCode == 2)
 				{
 					const GameValue TileHeight2 =
 						IntMath::Add(PositionX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
@@ -1236,11 +1268,23 @@ GameValue AnimationLibraryLogic::ProbeStageCollision(Engine& Runtime,
 					{
 						PositionX2 = IntMath::Add(PositionX, Width);
 					}
-
-					break;
 				}
-				case 4:
-				case 8:
+				else if (DirectionCode == 4 || DirectionCode == 8)
+				{
+					const GameValue TileHeight2 =
+						IntMath::Subtract(PositionY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+					PositionY2 = TileHeight2;
+
+					if (TileHeight2 < IntMath::Subtract(PositionY, Height))
+					{
+						PositionY2 = IntMath::Subtract(PositionY, Height);
+					}
+				}
+			}
+
+			switch (int(Direction))
+			{
+				case 1:
 				{
 					const GameValue TileHeight2 =
 						IntMath::Subtract(PositionY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
@@ -1251,73 +1295,55 @@ GameValue AnimationLibraryLogic::ProbeStageCollision(Engine& Runtime,
 						PositionY2 = IntMath::Subtract(PositionY, Height);
 					}
 
+					PositionX2 = PositionX;
+					break;
+				}
+				case 2:
+				{
+					const GameValue TileHeight2 =
+						IntMath::Add(PositionY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
+					PositionY2 = TileHeight2;
+
+					if (TileHeight2 > IntMath::Add(PositionY, Height))
+					{
+						PositionY2 = IntMath::Add(PositionY, Height);
+					}
+
+					PositionX2 = PositionX;
+					break;
+				}
+				case 3:
+				{
+					const GameValue TileHeight2 =
+						IntMath::Add(PositionX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+					PositionX2 = TileHeight2;
+
+					if (TileHeight2 > IntMath::Add(PositionX, Width))
+					{
+						PositionX2 = IntMath::Add(PositionX, Width);
+					}
+
+					PositionY2 = PositionY;
+					break;
+				}
+				case 4:
+				{
+					const GameValue TileHeight2 =
+						IntMath::Subtract(PositionX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+					PositionX2 = TileHeight2;
+
+					if (TileHeight2 < IntMath::Subtract(PositionX, Width))
+					{
+						PositionX2 = IntMath::Subtract(PositionX, Width);
+					}
+
+					PositionY2 = PositionY;
 					break;
 				}
 				default:
+				{
 					break;
 				}
-			}
-
-			switch (int(Direction))
-			{
-			case 1:
-			{
-				const GameValue TileHeight2 =
-					IntMath::Subtract(PositionY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-				PositionY2 = TileHeight2;
-
-				if (TileHeight2 < IntMath::Subtract(PositionY, Height))
-				{
-					PositionY2 = IntMath::Subtract(PositionY, Height);
-				}
-
-				PositionX2 = PositionX;
-				break;
-			}
-			case 2:
-			{
-				const GameValue TileHeight2 =
-					IntMath::Add(PositionY2, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight));
-				PositionY2 = TileHeight2;
-
-				if (TileHeight2 > IntMath::Add(PositionY, Height))
-				{
-					PositionY2 = IntMath::Add(PositionY, Height);
-				}
-
-				PositionX2 = PositionX;
-				break;
-			}
-			case 3:
-			{
-				const GameValue TileHeight2 =
-					IntMath::Add(PositionX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-				PositionX2 = TileHeight2;
-
-				if (TileHeight2 > IntMath::Add(PositionX, Width))
-				{
-					PositionX2 = IntMath::Add(PositionX, Width);
-				}
-
-				PositionY2 = PositionY;
-				break;
-			}
-			case 4:
-			{
-				const GameValue TileHeight2 =
-					IntMath::Subtract(PositionX2, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-				PositionX2 = TileHeight2;
-
-				if (TileHeight2 < IntMath::Subtract(PositionX, Width))
-				{
-					PositionX2 = IntMath::Subtract(PositionX, Width);
-				}
-
-				PositionY2 = PositionY;
-				break;
-			}
-			default:
-				break;
 			}
 
 			Index = IntMath::Add(Index, 1);

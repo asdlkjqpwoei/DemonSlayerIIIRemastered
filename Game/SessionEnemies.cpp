@@ -9,401 +9,436 @@ void GameSessionLogic::ConfigureEnemy(
 
 	switch (int(EnemyIndex))
 	{
-	case 1:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model1OffsetX,
-			EnemyBounds::Model1OffsetY,
-			EnemyBounds::Model1Width,
-			EnemyBounds::Model1Height);
-		Runtime.SetField(Self,
-			FieldId::GameSessionModelPlacement,
-			GameSessionLogic::BuildAttackStats(
-				Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry2 =
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry2,
-			ModelPlacementEntry3,
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
-		BattleActorLogic::SetWorldPosition(Runtime,
-			EnemyActor,
-			HitPointEntry,
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 23));
-		return;
-	}
-	case 2:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model2OffsetX,
-			EnemyBounds::Model2OffsetY,
-			EnemyBounds::Model2Width,
-			EnemyBounds::Model2Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 80));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 160);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 17);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 3:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model3OffsetX,
-			EnemyBounds::Model3OffsetY,
-			EnemyBounds::Model3Width,
-			EnemyBounds::Model3Height);
-		Runtime.SetField(Self,
-			FieldId::GameSessionModelPlacement,
-			GameSessionLogic::BuildAttackStats(
-				Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry2 =
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry2,
-			ModelPlacementEntry3,
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 14);
-		BattleActorLogic::SetWorldPosition(Runtime,
-			EnemyActor,
-			HitPointEntry,
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 9));
-		return;
-	}
-	case 4:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model4OffsetX,
-			EnemyBounds::Model4OffsetY,
-			EnemyBounds::Model4Width,
-			EnemyBounds::Model4Height);
-		Runtime.SetField(Self,
-			FieldId::GameSessionModelPlacement,
-			GameSessionLogic::BuildAttackStats(
-				Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry2 =
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry2,
-			ModelPlacementEntry3,
-			IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 11);
-		BattleActorLogic::SetWorldPosition(Runtime,
-			EnemyActor,
-			HitPointEntry,
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 28));
-		return;
-	}
-	case 5:
-	{
-		Runtime.SetField(EnemyActor, FieldId::StageDataModelIndex, EnemyIndex);
-		Runtime.SetField(EnemyActor, FieldId::StageDataFrameIndex, 0);
-		Runtime.SetField(EnemyActor, FieldId::StageDataHitState, 0);
-		Runtime.SetField(EnemyActor, FieldId::BattleActorScriptCondition, -1);
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model5OffsetX,
-			EnemyBounds::Model5OffsetY,
-			EnemyBounds::Model5Width,
-			EnemyBounds::Model5Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 80));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 160);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 26);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 6:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model6OffsetX,
-			EnemyBounds::Model6OffsetY,
-			EnemyBounds::Model6Width,
-			EnemyBounds::Model6Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 7:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model7OffsetX,
-			EnemyBounds::Model7OffsetY,
-			EnemyBounds::Model7Width,
-			EnemyBounds::Model7Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 8:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model8OffsetX,
-			EnemyBounds::Model8OffsetY,
-			EnemyBounds::Model8Width,
-			EnemyBounds::Model8Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 12);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 9:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model9OffsetX,
-			EnemyBounds::Model9OffsetY,
-			EnemyBounds::Model9Width,
-			EnemyBounds::Model9Height);
-		const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		const GameValue ModelPlacementEntry = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-		const GameValue ModelPlacementEntry3 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
-		const GameValue ModelPlacementEntry4 = Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			ModelPlacementEntry,
-			ModelPlacementEntry3,
-			ModelPlacementEntry4,
-			Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
-		const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
-		Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 40));
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
-		Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
-		Runtime.SetField(Self,
-			FieldId::GameSessionHitPoint,
-			GameSessionLogic::RandomPointInBounds(Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
-		const GameValue HitPointEntry =
-			IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 20);
-		BattleActorLogic::SetWorldPosition(
-			Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
-		return;
-	}
-	case 10:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model10OffsetX,
-			EnemyBounds::Model10OffsetY,
-			EnemyBounds::Model10Width,
-			EnemyBounds::Model10Height);
-		BattleActorLogic::SetWorldPosition(Runtime, EnemyActor, IntMath::Add(SpawnX, 20), SpawnY);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			IntMath::Add(SpawnX, 20),
-			SpawnY,
-			EnemyBounds::Model10WidthStep2,
-			EnemyBounds::Model10HeightStep2);
-		return;
-	}
-	case 11:
-	{
-		Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
-			EnemyBounds::Model11OffsetX,
-			EnemyBounds::Model11OffsetY,
-			EnemyBounds::Model11Width,
-			EnemyBounds::Model11Height);
-		BattleActorLogic::SetWorldPosition(Runtime, EnemyActor, IntMath::Add(SpawnX, 20), SpawnY);
-		const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
-		BattleActorLogic::SetCoordinatePairs(Runtime,
-			ActorModelValues,
-			IntMath::Add(SpawnX, 20),
-			SpawnY,
-			EnemyBounds::Model11WidthStep2,
-			EnemyBounds::Model11HeightStep2);
-		return;
-	}
-	default:
-		return;
+		case 1:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model1OffsetX,
+				EnemyBounds::Model1OffsetY,
+				EnemyBounds::Model1Width,
+				EnemyBounds::Model1Height);
+			Runtime.SetField(Self,
+				FieldId::GameSessionModelPlacement,
+				GameSessionLogic::BuildAttackStats(
+					Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry2 =
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry2,
+				ModelPlacementEntry3,
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
+			BattleActorLogic::SetWorldPosition(Runtime,
+				EnemyActor,
+				HitPointEntry,
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 23));
+			return;
+		}
+		case 2:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model2OffsetX,
+				EnemyBounds::Model2OffsetY,
+				EnemyBounds::Model2Width,
+				EnemyBounds::Model2Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 80));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 160);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 17);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 3:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model3OffsetX,
+				EnemyBounds::Model3OffsetY,
+				EnemyBounds::Model3Width,
+				EnemyBounds::Model3Height);
+			Runtime.SetField(Self,
+				FieldId::GameSessionModelPlacement,
+				GameSessionLogic::BuildAttackStats(
+					Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry2 =
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry2,
+				ModelPlacementEntry3,
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 14);
+			BattleActorLogic::SetWorldPosition(Runtime,
+				EnemyActor,
+				HitPointEntry,
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 9));
+			return;
+		}
+		case 4:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model4OffsetX,
+				EnemyBounds::Model4OffsetY,
+				EnemyBounds::Model4Width,
+				EnemyBounds::Model4Height);
+			Runtime.SetField(Self,
+				FieldId::GameSessionModelPlacement,
+				GameSessionLogic::BuildAttackStats(
+					Runtime, Self, Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)));
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry2 =
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1), 40);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry2,
+				ModelPlacementEntry3,
+				IntMath::Subtract(Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3), 80));
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 40));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 1, IntMath::Add(SpawnY, 40));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 80);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 11);
+			BattleActorLogic::SetWorldPosition(Runtime,
+				EnemyActor,
+				HitPointEntry,
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1), 28));
+			return;
+		}
+		case 5:
+		{
+			Runtime.SetField(EnemyActor, FieldId::StageDataModelIndex, EnemyIndex);
+			Runtime.SetField(EnemyActor, FieldId::StageDataFrameIndex, 0);
+			Runtime.SetField(EnemyActor, FieldId::StageDataHitState, 0);
+			Runtime.SetField(EnemyActor, FieldId::BattleActorScriptCondition, -1);
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model5OffsetX,
+				EnemyBounds::Model5OffsetY,
+				EnemyBounds::Model5Width,
+				EnemyBounds::Model5Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 80));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 160);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 26);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 6:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model6OffsetX,
+				EnemyBounds::Model6OffsetY,
+				EnemyBounds::Model6Width,
+				EnemyBounds::Model6Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 7:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model7OffsetX,
+				EnemyBounds::Model7OffsetY,
+				EnemyBounds::Model7Width,
+				EnemyBounds::Model7Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 10);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 8:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model8OffsetX,
+				EnemyBounds::Model8OffsetY,
+				EnemyBounds::Model8Width,
+				EnemyBounds::Model8Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 60));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 120);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 12);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 9:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model9OffsetX,
+				EnemyBounds::Model9OffsetY,
+				EnemyBounds::Model9Width,
+				EnemyBounds::Model9Height);
+			const GameValue ModelPlacement = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement, 0, IntMath::Subtract(SpawnX, 100));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 200);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			const GameValue ModelPlacementEntry =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
+			const GameValue ModelPlacementEntry3 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1);
+			const GameValue ModelPlacementEntry4 =
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				ModelPlacementEntry,
+				ModelPlacementEntry3,
+				ModelPlacementEntry4,
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3));
+			const GameValue ModelPlacement2 = Runtime.Field(Self, FieldId::GameSessionModelPlacement);
+			Runtime.SetAt(ModelPlacement2, 0, IntMath::Subtract(SpawnX, 40));
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1, SpawnY);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2, 80);
+			Runtime.SetAt(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 3, 0);
+			Runtime.SetField(Self,
+				FieldId::GameSessionHitPoint,
+				GameSessionLogic::RandomPointInBounds(
+					Runtime, Runtime.Field(Self, FieldId::GameSessionModelPlacement)));
+			const GameValue HitPointEntry =
+				IntMath::Add(Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 0), 20);
+			BattleActorLogic::SetWorldPosition(
+				Runtime, EnemyActor, HitPointEntry, Runtime.At(Runtime.Field(Self, FieldId::GameSessionHitPoint), 1));
+			return;
+		}
+		case 10:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model10OffsetX,
+				EnemyBounds::Model10OffsetY,
+				EnemyBounds::Model10Width,
+				EnemyBounds::Model10Height);
+			BattleActorLogic::SetWorldPosition(Runtime, EnemyActor, IntMath::Add(SpawnX, 20), SpawnY);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				IntMath::Add(SpawnX, 20),
+				SpawnY,
+				EnemyBounds::Model10WidthStep2,
+				EnemyBounds::Model10HeightStep2);
+			return;
+		}
+		case 11:
+		{
+			Runtime.SetField(EnemyActor, FieldId::BattleActorPoseVisible, 1);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				Runtime.Field(EnemyActor, FieldId::BattleActorEnemySetup),
+				EnemyBounds::Model11OffsetX,
+				EnemyBounds::Model11OffsetY,
+				EnemyBounds::Model11Width,
+				EnemyBounds::Model11Height);
+			BattleActorLogic::SetWorldPosition(Runtime, EnemyActor, IntMath::Add(SpawnX, 20), SpawnY);
+			const GameValue ActorModelValues = Runtime.Field(EnemyActor, FieldId::BattleActorActorModelValues);
+			BattleActorLogic::SetCoordinatePairs(Runtime,
+				ActorModelValues,
+				IntMath::Add(SpawnX, 20),
+				SpawnY,
+				EnemyBounds::Model11WidthStep2,
+				EnemyBounds::Model11HeightStep2);
+			return;
+		}
+		default:
+		{
+			return;
+		}
 	}
 }
 
@@ -712,581 +747,661 @@ void GameSessionLogic::UpdateEnemyAction(Engine& Runtime, GameValue Self, GameVa
 			if (Runtime.Field(Enemy, FieldId::BattleActorPoseVisible) != 0)
 			{
 				GameValue Index2 = 0;
+
 				switch (int(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0)))
 				{
-				case 0:
-					Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
-					DrawingContextLogic::PushByteState(
-						Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
-					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
-					break;
-				case 1:
-				{
-					const GameValue UpdateEnemyActionRows = Runtime.Array(Kind::ArrayOfObject, 2);
-					const GameValue UpdateEnemyActionRows2 = Runtime.Array(Kind::ArrayOfObject, 5);
-					Runtime.Fill(UpdateEnemyActionRows2,
-						0,
-						{Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow2),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow3),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow4),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow5)});
-					Runtime.SetAt(UpdateEnemyActionRows, 0, UpdateEnemyActionRows2);
-					const GameValue UpdateEnemyActionRows3 = Runtime.Array(Kind::ArrayOfObject, 5);
-					Runtime.Fill(UpdateEnemyActionRows3,
-						0,
-						{Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow6),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow7),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow8),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow9),
-							Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow10)});
-					Runtime.SetAt(UpdateEnemyActionRows, 1, UpdateEnemyActionRows3);
-
-					GameValue Index = 0;
-
-					if (Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 17 ||
-						Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 18 ||
-						Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 19 ||
-						Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 16)
+					case 0:
 					{
-						Index = 1;
+						Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
+						DrawingContextLogic::PushByteState(
+							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
+						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
+						break;
 					}
-
-					const GameValue HealthEntry = Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 1);
-					const GameValue ScaledHealthEntry = IntMath::Multiply(
-						IntMath::Subtract(HealthEntry, Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 0)),
-						100);
-					const GameValue ScaledHealthEntry2 =
-						Runtime.Divide(Runtime.Divide(ScaledHealthEntry,
-										   Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 1)),
-							20);
-
-					if (ScaledHealthEntry2 > Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24) &&
-						ScaledHealthEntry2 < 5)
+					case 1:
 					{
-						const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
-						Runtime.SetAt(Counters, 24, int16_t(ScaledHealthEntry2));
-						const GameValue Row = Runtime.At(UpdateEnemyActionRows, Index);
-						Index2 = IntMath::Subtract(
-							Runtime.Length(
-								Runtime.At(Row, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24))),
-							1);
-					}
-					else
-					{
-						const GameValue Row = Runtime.At(UpdateEnemyActionRows, Index);
-						Index2 = GameSessionLogic::ChooseWeightedIndex(Runtime,
-							Runtime.At(Row, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24)));
-					}
-
-					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
-					GameSessionLogic::SetActorState(Runtime, Enemy, Index2, 0);
-					DrawingContextLogic::PushByteState(
-						Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
-					static_cast<void>(Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) != -1);
-					break;
-				}
-				case 2:
-					if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) == 4)
-					{
-						static_cast<void>(GameSessionLogic::RunActorScript(
-							Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
-
-						if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
-						{
-							Runtime.SetField(Enemy, FieldId::BattleActorPoseVisible, 0);
-						}
-					}
-
-					if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) == 6)
-					{
-						static_cast<void>(GameSessionLogic::RunActorScript(
-							Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
-
-						if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
-						{
-							DrawingContextLogic::PushByteState(
-								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
-							Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 0);
-							GameSessionLogic::TriggerEvent(Runtime, Self, 162);
-						}
-					}
-					else
-					{
-						static_cast<void>(GameSessionLogic::RunActorScript(
-							Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
-
-						if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
-						{
-							DrawingContextLogic::PushByteState(
-								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
-						}
-					}
-
-					break;
-				case 4:
-				{
-					Runtime.SetField(Enemy, FieldId::StageDataHitState, 0);
-					Runtime.SetField(Enemy, FieldId::BattleActorScriptCondition, -1);
-					Runtime.SetField(Enemy, FieldId::StageDataAnimationFinished, 1);
-					const GameValue AttackPatterns4 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-					const GameValue StageIndexEntry =
-						Runtime.At(AttackPatterns4, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry,
-												  Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-									   1),
-							5) == 0)
-					{
-						const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-						const GameValue StageIndexEntry2 =
-							Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-						if (Runtime.At(
-								Runtime.At(Runtime.At(StageIndexEntry2,
-											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-									1),
-								8) == 1)
-						{
-							Runtime.SetField(Enemy, FieldId::StageDataFacing, 1);
-						}
-						else
-						{
-							Runtime.SetField(Enemy, FieldId::StageDataFacing, 2);
-						}
-
-						GameSessionLogic::SetActorState(Runtime, Enemy, 11, 0);
-						GameSessionLogic::UpdateActorCounters(Runtime, Self, Enemy, 1);
-					}
-					else
-					{
-						GameSessionLogic::SetActorState(Runtime, Enemy, 10, 0);
-					}
-
-					Runtime.SetField(Enemy, FieldId::StageDataRestartAction, 1);
-					Runtime.SetField(Enemy, FieldId::StageDataScriptDelay, 0);
-
-					if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 90) == 1)
-					{
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						Runtime.SetAt(
-							ModelFrames, 0, Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryModelFrames), 24));
-						const GameValue ModelFrameGroups =
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups);
-						Runtime.SetAt(ModelFrameGroups,
+						const GameValue UpdateEnemyActionRows = Runtime.Array(Kind::ArrayOfObject, 2);
+						const GameValue UpdateEnemyActionRows2 = Runtime.Array(Kind::ArrayOfObject, 5);
+						Runtime.Fill(UpdateEnemyActionRows2,
 							0,
-							Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups), 24));
-						const GameValue PoseBounds = Runtime.Field(Self, FieldId::AnimationLibraryPoseBounds);
-						Runtime.SetAt(
-							PoseBounds, 0, Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryPoseBounds), 24));
-						const GameValue AnimationGroups = Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-						Runtime.SetAt(AnimationGroups,
+							{Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow2),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow3),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow4),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow5)});
+						Runtime.SetAt(UpdateEnemyActionRows, 0, UpdateEnemyActionRows2);
+						const GameValue UpdateEnemyActionRows3 = Runtime.Array(Kind::ArrayOfObject, 5);
+						Runtime.Fill(UpdateEnemyActionRows3,
 							0,
-							Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups), 24));
-						const GameValue AttackBounds = Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
-						Runtime.SetAt(AttackBounds,
-							0,
-							Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds), 24));
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue WorldY = Runtime.Field(Hero, FieldId::StageDataWorldY);
-						Runtime.SetField(Hero,
-							FieldId::StageDataWorldY,
-							IntMath::Subtract(WorldY, DrawingContextLogic::PassThrough(Runtime, 50)));
+							{Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow6),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow7),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow8),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow9),
+								Runtime.LoadTable(GameTables::GameSessionUpdateEnemyActionRow10)});
+						Runtime.SetAt(UpdateEnemyActionRows, 1, UpdateEnemyActionRows3);
 
-						if (Runtime.Field(Self, FieldId::AnimationLibraryStageVariant) == 2)
-						{
-							Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 90, int16_t(2));
-						}
-						else
-						{
-							Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 90, int16_t(0));
-						}
-
-						Runtime.SetAt(Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-													 FieldId::StageDataItemRows),
-										  19),
-							1,
-							80);
-					}
-
-					if (Runtime.Field(Enemy, FieldId::BattleActorActionValues) != 0 &&
-						Runtime.Length(Runtime.Field(Enemy, FieldId::BattleActorActionValues)) > 0)
-					{
 						GameValue Index = 0;
 
-						while (Index < Runtime.Length(Runtime.Field(Enemy, FieldId::BattleActorActionValues)))
+						if (Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 17 ||
+							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 18 ||
+							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 19 ||
+							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 16)
 						{
-							GameValue Index3 = 0;
-
-							while (Index3 < Runtime.Length(Runtime.At(
-												Runtime.Field(Enemy, FieldId::BattleActorActionValues), Index)))
-							{
-								Runtime.SetAt(
-									Runtime.At(
-										Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorActionValues), Index),
-										Index3),
-									0,
-									int16_t(0));
-								const GameValue ReactionOptions =
-									Runtime.Field(Enemy, FieldId::BattleActorReactionOptions);
-								Runtime.SetAt(ReactionOptions,
-									Index,
-									int8_t(int8_t(IntMath::Subtract(Runtime.At(ReactionOptions, Index), 1))));
-								Index3 = IntMath::Add(Index3, 1);
-							}
-
-							Index = IntMath::Add(Index, 1);
+							Index = 1;
 						}
+
+						const GameValue HealthEntry = Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 1);
+						const GameValue ScaledHealthEntry =
+							IntMath::Multiply(IntMath::Subtract(HealthEntry,
+												  Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 0)),
+								100);
+						const GameValue ScaledHealthEntry2 =
+							Runtime.Divide(Runtime.Divide(ScaledHealthEntry,
+											   Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorHealth), 1)),
+								20);
+
+						if (ScaledHealthEntry2 > Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24) &&
+							ScaledHealthEntry2 < 5)
+						{
+							const GameValue Counters = Runtime.Field(Self, FieldId::SessionTablesCounters);
+							Runtime.SetAt(Counters, 24, int16_t(ScaledHealthEntry2));
+							const GameValue Row = Runtime.At(UpdateEnemyActionRows, Index);
+							Index2 = IntMath::Subtract(
+								Runtime.Length(Runtime.At(
+									Row, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24))),
+								1);
+						}
+						else
+						{
+							const GameValue Row = Runtime.At(UpdateEnemyActionRows, Index);
+							Index2 = GameSessionLogic::ChooseWeightedIndex(Runtime,
+								Runtime.At(Row, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 24)));
+						}
+
+						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
+						GameSessionLogic::SetActorState(Runtime, Enemy, Index2, 0);
+						DrawingContextLogic::PushByteState(
+							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+						static_cast<void>(Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) != -1);
+						break;
 					}
-
-					Runtime.SetField(Enemy, FieldId::StageDataItemRows, Runtime.Matrix(Kind::ArrayOfInt, {26, 12}));
-					Runtime.SetField(Enemy, FieldId::EnemyActorEnemyActors, 0);
-					DrawingContextLogic::PushByteState(
-						Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
-					GameSessionLogic::ResumeMusic(Runtime, Self);
-					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 4, int16_t(0));
-					GameSessionLogic::CreateEffectObject(
-						Runtime, Self, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 4));
-					const GameValue AttackPatterns = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-					const GameValue StageIndexEntry3 =
-						Runtime.At(AttackPatterns, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry3,
-												  Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-									   1),
-							0) == 0)
+					case 2:
 					{
-						const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-						const GameValue StageIndexEntry2 =
-							Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-						Runtime.SetAt(
-							Runtime.At(Runtime.At(StageIndexEntry2,
-										   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-								1),
-							0,
-							int8_t(1));
-
-						switch (int(ModelIndex))
+						if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) == 4)
 						{
-						case 12:
-						{
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(34,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							const GameValue AttackPatterns6 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-							const GameValue StageIndexEntry4 =
-								Runtime.At(AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							static_cast<void>(GameSessionLogic::RunActorScript(
+								Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
-							if (Runtime.At(
-									Runtime.At(Runtime.At(StageIndexEntry4,
-												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-										1),
-									5) == 1)
+							if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
 							{
-								GameSessionLogic::TriggerEvent(Runtime, Self, 85);
-								GameSessionLogic::TriggerEvent(Runtime, Self, 98);
+								Runtime.SetField(Enemy, FieldId::BattleActorPoseVisible, 0);
 							}
-
-							break;
 						}
-						case 13:
+
+						if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) == 6)
 						{
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(36,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							const GameValue AttackPatterns6 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-							const GameValue StageIndexEntry4 =
-								Runtime.At(AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							static_cast<void>(GameSessionLogic::RunActorScript(
+								Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
-							if (Runtime.At(
-									Runtime.At(Runtime.At(StageIndexEntry4,
-												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-										1),
-									5) == 1)
+							if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
 							{
-								GameSessionLogic::TriggerEvent(Runtime, Self, 79);
+								DrawingContextLogic::PushByteState(
+									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+								Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 0);
+								GameSessionLogic::TriggerEvent(Runtime, Self, 162);
 							}
-
-							break;
 						}
-						case 14:
+						else
 						{
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(38,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							const GameValue AttackPatterns6 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-							const GameValue StageIndexEntry4 =
-								Runtime.At(AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							static_cast<void>(GameSessionLogic::RunActorScript(
+								Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
-							if (Runtime.At(
-									Runtime.At(Runtime.At(StageIndexEntry4,
-												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-										1),
-									5) == 1)
+							if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
 							{
-								GameSessionLogic::TriggerEvent(Runtime, Self, 77);
+								DrawingContextLogic::PushByteState(
+									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
 							}
-
-							break;
 						}
-						case 15:
-						{
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(40,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							const GameValue AttackPatterns6 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-							const GameValue StageIndexEntry4 =
-								Runtime.At(AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
 
-							if (Runtime.At(
-									Runtime.At(Runtime.At(StageIndexEntry4,
-												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-										1),
-									5) == 1)
-							{
-								GameSessionLogic::TriggerEvent(Runtime, Self, 74);
-							}
-
-							break;
-						}
-						case 16:
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(42,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							break;
-						case 17:
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(44,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							break;
-						case 19:
-							GameSessionLogic::TriggerEvent(Runtime,
-								Self,
-								IntMath::Add(47,
-									IntMath::ShiftLeft(
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22), 1)));
-							break;
-						default:
-							break;
-						}
+						break;
 					}
-
-					const GameValue AttackPatterns2 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-					const GameValue StageIndexEntry5 =
-						Runtime.At(AttackPatterns2, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry5,
-												  Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-									   1),
-							6) == 0)
+					case 4:
 					{
-						const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-						const GameValue StageIndexEntry2 =
-							Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-						Runtime.SetAt(
-							Runtime.At(Runtime.At(StageIndexEntry2,
-										   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-								1),
-							6,
-							int8_t(1));
-					}
+						Runtime.SetField(Enemy, FieldId::StageDataHitState, 0);
+						Runtime.SetField(Enemy, FieldId::BattleActorScriptCondition, -1);
+						Runtime.SetField(Enemy, FieldId::StageDataAnimationFinished, 1);
+						const GameValue AttackPatterns4 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+						const GameValue StageIndexEntry =
+							Runtime.At(AttackPatterns4, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
 
-					const GameValue AttackPatterns3 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-					const GameValue StageIndexEntry6 =
-						Runtime.At(AttackPatterns3, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+						if (Runtime.At(
+								Runtime.At(Runtime.At(StageIndexEntry,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								5) == 0)
+						{
+							const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+							const GameValue StageIndexEntry2 =
+								Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
 
-					if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry6,
-												  Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-									   1),
-							5) == 1 &&
-						(ModelIndex == 17 || ModelIndex == 18 || ModelIndex == 19 || ModelIndex == 16))
-					{
-						const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-						const GameValue StageIndexEntry2 =
-							Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-						const GameValue Index = IntMath::Subtract(
-							IntMath::Add(1,
-								Runtime.At(
+							if (Runtime.At(
 									Runtime.At(Runtime.At(StageIndexEntry2,
 												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
 										1),
-									1)),
-							12);
-						const GameValue EnemyCounter = Runtime.Field(Self, FieldId::GameSessionEnemyCounter);
-
-						if (EnemyCounter <=
-							Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), Index))
-						{
-							const GameValue EquipmentValues =
-								Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
-							Runtime.SetAt(
-								EquipmentValues, Index, Runtime.Field(Self, FieldId::GameSessionEnemyCounter));
-							Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 63, int16_t(1));
-
-							if (Runtime.Field(Self, FieldId::GameSessionEnemyCounter) < 387)
+									8) == 1)
 							{
-								switch (int(ModelIndex))
-								{
-								case 16:
-									GameSessionLogic::TriggerEvent(Runtime, Self, 87);
-									break;
-								case 17:
-									GameSessionLogic::TriggerEvent(Runtime, Self, 78);
-									break;
-								case 18:
-									GameSessionLogic::TriggerEvent(Runtime, Self, 75);
-									break;
-								case 19:
-									GameSessionLogic::TriggerEvent(Runtime, Self, 72);
-									break;
-								default:
-									break;
-								}
-							}
-						}
-						else
-						{
-							Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 63, int16_t(0));
-						}
-
-						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 64, int16_t(40));
-						GameSessionLogic::TriggerEvent(Runtime, Self, 130);
-					}
-
-					break;
-				}
-				case 5:
-				{
-					if (Runtime.Field(Enemy, FieldId::BattleActorReactionFlag) == 0)
-					{
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-
-						if (GameSessionLogic::IsEnemyInRange(
-								Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemyDecisions), 2) > 0)
-						{
-							const GameValue AttackPatterns4 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
-							const GameValue StageIndexEntry =
-								Runtime.At(AttackPatterns4, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-							if (Runtime.At(
-									Runtime.At(Runtime.At(StageIndexEntry,
-												   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
-										1),
-									0) == 0)
-							{
-								switch (int(ModelIndex))
-								{
-								case 12:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(33,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 13:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(35,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 14:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(37,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 15:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(39,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 16:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(41,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 17:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(43,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 18:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(45,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								case 19:
-									GameSessionLogic::TriggerEvent(Runtime,
-										Self,
-										IntMath::Add(46,
-											IntMath::ShiftLeft(
-												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
-												1)));
-									break;
-								default:
-									break;
-								}
-							}
-
-							if (ModelIndex != 15 && ModelIndex != 18 && ModelIndex != 19)
-							{
-								GameSessionLogic::PlayMusic(Runtime, Self, 7, -1);
+								Runtime.SetField(Enemy, FieldId::StageDataFacing, 1);
 							}
 							else
 							{
-								GameSessionLogic::PlayMusic(Runtime, Self, 8, -1);
+								Runtime.SetField(Enemy, FieldId::StageDataFacing, 2);
 							}
 
-							Runtime.SetField(Enemy, FieldId::BattleActorReactionFlag, 1);
-							DrawingContextLogic::PushByteState(
-								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+							GameSessionLogic::SetActorState(Runtime, Enemy, 11, 0);
+							GameSessionLogic::UpdateActorCounters(Runtime, Self, Enemy, 1);
 						}
-					}
+						else
+						{
+							GameSessionLogic::SetActorState(Runtime, Enemy, 10, 0);
+						}
 
-					break;
-				}
-				case 6:
-					if (ModelIndex == 15)
-					{
 						Runtime.SetField(Enemy, FieldId::StageDataRestartAction, 1);
-						GameSessionLogic::SetActorState(Runtime, Enemy, 11, 0);
+						Runtime.SetField(Enemy, FieldId::StageDataScriptDelay, 0);
+
+						if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 90) == 1)
+						{
+							const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+							Runtime.SetAt(ModelFrames,
+								0,
+								Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryModelFrames), 24));
+							const GameValue ModelFrameGroups =
+								Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups);
+							Runtime.SetAt(ModelFrameGroups,
+								0,
+								Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups), 24));
+							const GameValue PoseBounds = Runtime.Field(Self, FieldId::AnimationLibraryPoseBounds);
+							Runtime.SetAt(PoseBounds,
+								0,
+								Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryPoseBounds), 24));
+							const GameValue AnimationGroups =
+								Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+							Runtime.SetAt(AnimationGroups,
+								0,
+								Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups), 24));
+							const GameValue AttackBounds = Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds);
+							Runtime.SetAt(AttackBounds,
+								0,
+								Runtime.At(Runtime.Field(Self, FieldId::AnimationLibraryAttackBounds), 24));
+							const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+							const GameValue WorldY = Runtime.Field(Hero, FieldId::StageDataWorldY);
+							Runtime.SetField(Hero,
+								FieldId::StageDataWorldY,
+								IntMath::Subtract(WorldY, DrawingContextLogic::PassThrough(Runtime, 50)));
+
+							if (Runtime.Field(Self, FieldId::AnimationLibraryStageVariant) == 2)
+							{
+								Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 90, int16_t(2));
+							}
+							else
+							{
+								Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 90, int16_t(0));
+							}
+
+							Runtime.SetAt(Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
+														 FieldId::StageDataItemRows),
+											  19),
+								1,
+								80);
+						}
+
+						if (Runtime.Field(Enemy, FieldId::BattleActorActionValues) != 0 &&
+							Runtime.Length(Runtime.Field(Enemy, FieldId::BattleActorActionValues)) > 0)
+						{
+							GameValue Index = 0;
+
+							while (Index < Runtime.Length(Runtime.Field(Enemy, FieldId::BattleActorActionValues)))
+							{
+								GameValue Index3 = 0;
+
+								while (Index3 < Runtime.Length(Runtime.At(
+													Runtime.Field(Enemy, FieldId::BattleActorActionValues), Index)))
+								{
+									Runtime.SetAt(
+										Runtime.At(
+											Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorActionValues), Index),
+											Index3),
+										0,
+										int16_t(0));
+									const GameValue ReactionOptions =
+										Runtime.Field(Enemy, FieldId::BattleActorReactionOptions);
+									Runtime.SetAt(ReactionOptions,
+										Index,
+										int8_t(int8_t(IntMath::Subtract(Runtime.At(ReactionOptions, Index), 1))));
+									Index3 = IntMath::Add(Index3, 1);
+								}
+
+								Index = IntMath::Add(Index, 1);
+							}
+						}
+
+						Runtime.SetField(Enemy, FieldId::StageDataItemRows, Runtime.Matrix(Kind::ArrayOfInt, {26, 12}));
+						Runtime.SetField(Enemy, FieldId::EnemyActorEnemyActors, 0);
 						DrawingContextLogic::PushByteState(
 							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
-						Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 1);
-					}
+						GameSessionLogic::ResumeMusic(Runtime, Self);
+						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 4, int16_t(0));
+						GameSessionLogic::CreateEffectObject(
+							Runtime, Self, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 4));
+						const GameValue AttackPatterns = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+						const GameValue StageIndexEntry3 =
+							Runtime.At(AttackPatterns, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
 
-					break;
-				default:
-					break;
+						if (Runtime.At(
+								Runtime.At(Runtime.At(StageIndexEntry3,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								0) == 0)
+						{
+							const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+							const GameValue StageIndexEntry2 =
+								Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							Runtime.SetAt(
+								Runtime.At(Runtime.At(StageIndexEntry2,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								0,
+								int8_t(1));
+
+							switch (int(ModelIndex))
+							{
+								case 12:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(34,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									const GameValue AttackPatterns6 =
+										Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+									const GameValue StageIndexEntry4 = Runtime.At(
+										AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+									if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry4,
+																  Runtime.At(Runtime.Field(
+																				 Self, FieldId::SessionTablesCounters),
+																	  22)),
+													   1),
+											5) == 1)
+									{
+										GameSessionLogic::TriggerEvent(Runtime, Self, 85);
+										GameSessionLogic::TriggerEvent(Runtime, Self, 98);
+									}
+
+									break;
+								}
+								case 13:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(36,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									const GameValue AttackPatterns6 =
+										Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+									const GameValue StageIndexEntry4 = Runtime.At(
+										AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+									if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry4,
+																  Runtime.At(Runtime.Field(
+																				 Self, FieldId::SessionTablesCounters),
+																	  22)),
+													   1),
+											5) == 1)
+									{
+										GameSessionLogic::TriggerEvent(Runtime, Self, 79);
+									}
+
+									break;
+								}
+								case 14:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(38,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									const GameValue AttackPatterns6 =
+										Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+									const GameValue StageIndexEntry4 = Runtime.At(
+										AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+									if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry4,
+																  Runtime.At(Runtime.Field(
+																				 Self, FieldId::SessionTablesCounters),
+																	  22)),
+													   1),
+											5) == 1)
+									{
+										GameSessionLogic::TriggerEvent(Runtime, Self, 77);
+									}
+
+									break;
+								}
+								case 15:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(40,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									const GameValue AttackPatterns6 =
+										Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+									const GameValue StageIndexEntry4 = Runtime.At(
+										AttackPatterns6, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+									if (Runtime.At(Runtime.At(Runtime.At(StageIndexEntry4,
+																  Runtime.At(Runtime.Field(
+																				 Self, FieldId::SessionTablesCounters),
+																	  22)),
+													   1),
+											5) == 1)
+									{
+										GameSessionLogic::TriggerEvent(Runtime, Self, 74);
+									}
+
+									break;
+								}
+								case 16:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(42,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									break;
+								}
+								case 17:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(44,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									break;
+								}
+								case 19:
+								{
+									GameSessionLogic::TriggerEvent(Runtime,
+										Self,
+										IntMath::Add(47,
+											IntMath::ShiftLeft(
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+												1)));
+									break;
+								}
+								default:
+								{
+									break;
+								}
+							}
+						}
+
+						const GameValue AttackPatterns2 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+						const GameValue StageIndexEntry5 =
+							Runtime.At(AttackPatterns2, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+						if (Runtime.At(
+								Runtime.At(Runtime.At(StageIndexEntry5,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								6) == 0)
+						{
+							const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+							const GameValue StageIndexEntry2 =
+								Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							Runtime.SetAt(
+								Runtime.At(Runtime.At(StageIndexEntry2,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								6,
+								int8_t(1));
+						}
+
+						const GameValue AttackPatterns3 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+						const GameValue StageIndexEntry6 =
+							Runtime.At(AttackPatterns3, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+						if (Runtime.At(
+								Runtime.At(Runtime.At(StageIndexEntry6,
+											   Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+									1),
+								5) == 1 &&
+							(ModelIndex == 17 || ModelIndex == 18 || ModelIndex == 19 || ModelIndex == 16))
+						{
+							const GameValue AttackPatterns5 = Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+							const GameValue StageIndexEntry2 =
+								Runtime.At(AttackPatterns5, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+							const GameValue Index = IntMath::Subtract(
+								IntMath::Add(1,
+									Runtime.At(
+										Runtime.At(
+											Runtime.At(StageIndexEntry2,
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+											1),
+										1)),
+								12);
+							const GameValue EnemyCounter = Runtime.Field(Self, FieldId::GameSessionEnemyCounter);
+
+							if (EnemyCounter <=
+								Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), Index))
+							{
+								const GameValue EquipmentValues =
+									Runtime.Field(Self, FieldId::SessionTablesEquipmentValues);
+								Runtime.SetAt(
+									EquipmentValues, Index, Runtime.Field(Self, FieldId::GameSessionEnemyCounter));
+								Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 63, int16_t(1));
+
+								if (Runtime.Field(Self, FieldId::GameSessionEnemyCounter) < 387)
+								{
+									switch (int(ModelIndex))
+									{
+										case 16:
+										{
+											GameSessionLogic::TriggerEvent(Runtime, Self, 87);
+											break;
+										}
+										case 17:
+										{
+											GameSessionLogic::TriggerEvent(Runtime, Self, 78);
+											break;
+										}
+										case 18:
+										{
+											GameSessionLogic::TriggerEvent(Runtime, Self, 75);
+											break;
+										}
+										case 19:
+										{
+											GameSessionLogic::TriggerEvent(Runtime, Self, 72);
+											break;
+										}
+										default:
+										{
+											break;
+										}
+									}
+								}
+							}
+							else
+							{
+								Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 63, int16_t(0));
+							}
+
+							Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 64, int16_t(40));
+							GameSessionLogic::TriggerEvent(Runtime, Self, 130);
+						}
+
+						break;
+					}
+					case 5:
+					{
+						if (Runtime.Field(Enemy, FieldId::BattleActorReactionFlag) == 0)
+						{
+							const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+
+							if (GameSessionLogic::IsEnemyInRange(
+									Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemyDecisions), 2) >
+								0)
+							{
+								const GameValue AttackPatterns4 =
+									Runtime.Field(Self, FieldId::SessionTablesAttackPatterns);
+								const GameValue StageIndexEntry = Runtime.At(
+									AttackPatterns4, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+								if (Runtime.At(
+										Runtime.At(
+											Runtime.At(StageIndexEntry,
+												Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 22)),
+											1),
+										0) == 0)
+								{
+									switch (int(ModelIndex))
+									{
+										case 12:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(33,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 13:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(35,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 14:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(37,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 15:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(39,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 16:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(41,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 17:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(43,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 18:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(45,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										case 19:
+										{
+											GameSessionLogic::TriggerEvent(Runtime,
+												Self,
+												IntMath::Add(46,
+													IntMath::ShiftLeft(
+														Runtime.At(
+															Runtime.Field(Self, FieldId::SessionTablesCounters), 22),
+														1)));
+											break;
+										}
+										default:
+										{
+											break;
+										}
+									}
+								}
+
+								if (ModelIndex != 15 && ModelIndex != 18 && ModelIndex != 19)
+								{
+									GameSessionLogic::PlayMusic(Runtime, Self, 7, -1);
+								}
+								else
+								{
+									GameSessionLogic::PlayMusic(Runtime, Self, 8, -1);
+								}
+
+								Runtime.SetField(Enemy, FieldId::BattleActorReactionFlag, 1);
+								DrawingContextLogic::PushByteState(
+									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+							}
+						}
+
+						break;
+					}
+					case 6:
+					{
+						if (ModelIndex == 15)
+						{
+							Runtime.SetField(Enemy, FieldId::StageDataRestartAction, 1);
+							GameSessionLogic::SetActorState(Runtime, Enemy, 11, 0);
+							DrawingContextLogic::PushByteState(
+								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+							Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 1);
+						}
+
+						break;
+					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 
@@ -1373,47 +1488,9 @@ void GameSessionLogic::UpdateEnemyAction(Engine& Runtime, GameValue Self, GameVa
 			{
 				switch (int(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0)))
 				{
-				case 0:
-				{
-					Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
-					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-
-					if (GameSessionLogic::IsEnemyInRange(
-							Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemySetup), 2) > 0)
+					case 0:
 					{
-						DrawingContextLogic::PushByteState(
-							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
-					}
-					else
-					{
-						GameSessionLogic::SetActorState(Runtime, Enemy, 7, 0);
-						DrawingContextLogic::PushByteState(
-							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
-					}
-
-					break;
-				}
-				case 1:
-				{
-					DrawingContextLogic::PushByteState(
-						Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
-					const GameValue ChooseWeightedIndex = GameSessionLogic::ChooseWeightedIndex(
-						Runtime, Runtime.At(Runtime.Field(Self, FieldId::ProgressDataEnemyActions), ModelIndex));
-					GameSessionLogic::SetActorState(Runtime, Enemy, ChooseWeightedIndex, 0);
-					static_cast<void>(Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) != -1);
-					break;
-				}
-				case 2:
-				{
-					if (Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == 7 &&
-						(Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 2 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 4 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 5 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 6 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 7 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 8 ||
-							Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 9))
-					{
+						Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
 						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
 
 						if (GameSessionLogic::IsEnemyInRange(
@@ -1424,32 +1501,99 @@ void GameSessionLogic::UpdateEnemyAction(Engine& Runtime, GameValue Self, GameVa
 						}
 						else
 						{
-							static_cast<void>(GameSessionLogic::RunActorScript(
-								Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
+							GameSessionLogic::SetActorState(Runtime, Enemy, 7, 0);
+							DrawingContextLogic::PushByteState(
+								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+						}
 
-							if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
+						break;
+					}
+					case 1:
+					{
+						DrawingContextLogic::PushByteState(
+							Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+						const GameValue ChooseWeightedIndex = GameSessionLogic::ChooseWeightedIndex(
+							Runtime, Runtime.At(Runtime.Field(Self, FieldId::ProgressDataEnemyActions), ModelIndex));
+						GameSessionLogic::SetActorState(Runtime, Enemy, ChooseWeightedIndex, 0);
+						static_cast<void>(Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) != -1);
+						break;
+					}
+					case 2:
+					{
+						if (Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == 7 &&
+							(Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 2 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 4 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 5 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 6 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 7 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 8 ||
+								Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 9))
+						{
+							const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+
+							if (GameSessionLogic::IsEnemyInRange(
+									Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemySetup), 2) > 0)
 							{
 								DrawingContextLogic::PushByteState(
-									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
 							}
-						}
-					}
-					else
-					{
-						if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 4 &&
-							Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 11)
-						{
-							if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 3 &&
-								Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 6)
+							else
 							{
 								static_cast<void>(GameSessionLogic::RunActorScript(
 									Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
-								if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1 ||
-									Runtime.Field(Enemy, FieldId::StageDataAnimationFinished) != 0)
+								if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1)
 								{
 									DrawingContextLogic::PushByteState(
 										Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+								}
+							}
+						}
+						else
+						{
+							if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 4 &&
+								Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 11)
+							{
+								if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 3 &&
+									Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1) != 6)
+								{
+									static_cast<void>(GameSessionLogic::RunActorScript(
+										Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
+
+									if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1 ||
+										Runtime.Field(Enemy, FieldId::StageDataAnimationFinished) != 0)
+									{
+										DrawingContextLogic::PushByteState(
+											Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+									}
+								}
+								else
+								{
+									static_cast<void>(GameSessionLogic::RunActorScript(
+										Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
+
+									if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1 ||
+										Runtime.Field(Enemy, FieldId::StageDataAnimationFinished) != 0)
+									{
+										Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
+										const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+
+										if (GameSessionLogic::IsEnemyInRange(Runtime,
+												Hero,
+												Enemy,
+												Runtime.Field(Enemy, FieldId::BattleActorEnemySetup),
+												2) > 0)
+										{
+											DrawingContextLogic::PushByteState(
+												Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
+										}
+										else
+										{
+											GameSessionLogic::SetActorState(Runtime, Enemy, 7, 0);
+											DrawingContextLogic::PushByteState(
+												Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+										}
+									}
 								}
 							}
 							else
@@ -1458,103 +1602,94 @@ void GameSessionLogic::UpdateEnemyAction(Engine& Runtime, GameValue Self, GameVa
 									Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
 								if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1 ||
-									Runtime.Field(Enemy, FieldId::StageDataAnimationFinished) != 0)
+									Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == -1)
 								{
-									Runtime.SetAt(Runtime.Field(Enemy, FieldId::BattleActorFlags), 11, int8_t(1));
-									const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+									Runtime.SetField(Enemy, FieldId::BattleActorPoseVisible, 0);
 
-									if (GameSessionLogic::IsEnemyInRange(Runtime,
-											Hero,
-											Enemy,
-											Runtime.Field(Enemy, FieldId::BattleActorEnemySetup),
-											2) > 0)
+									if (Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 10 ||
+										Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 11)
 									{
-										DrawingContextLogic::PushByteState(
-											Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 1);
-									}
-									else
-									{
-										GameSessionLogic::SetActorState(Runtime, Enemy, 7, 0);
-										DrawingContextLogic::PushByteState(
-											Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 2);
+										Runtime.SetAt(
+											Runtime.Field(Self, FieldId::SessionTablesCounters), 4, int16_t(0));
+										GameSessionLogic::CreateEffectObject(Runtime,
+											Self,
+											Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 4));
+										const GameValue StageEnemies =
+											Runtime.Field(Self, FieldId::SessionResourcesStageEnemies);
+										const GameValue StageIndexEntry7 = Runtime.At(
+											StageEnemies, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+										Runtime.SetAt(StageIndexEntry7,
+											Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex),
+											int8_t(1));
 									}
 								}
 							}
 						}
-						else
-						{
-							static_cast<void>(GameSessionLogic::RunActorScript(
-								Runtime, Self, Enemy, Runtime.Field(Self, FieldId::GameSessionHero)));
 
-							if (Runtime.Field(Enemy, FieldId::StageDataScriptOffset) == -1 ||
-								Runtime.At(Runtime.Field(Enemy, FieldId::StageDataStateHistory), 0) == -1)
-							{
-								Runtime.SetField(Enemy, FieldId::BattleActorPoseVisible, 0);
-
-								if (Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 10 ||
-									Runtime.Field(Enemy, FieldId::StageDataModelIndex) == 11)
-								{
-									Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 4, int16_t(0));
-									GameSessionLogic::CreateEffectObject(Runtime,
-										Self,
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 4));
-									const GameValue StageEnemies =
-										Runtime.Field(Self, FieldId::SessionResourcesStageEnemies);
-									const GameValue StageIndexEntry7 = Runtime.At(
-										StageEnemies, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-									Runtime.SetAt(StageIndexEntry7,
-										Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex),
-										int8_t(1));
-								}
-							}
-						}
+						break;
 					}
-
-					break;
-				}
-				case 3:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 8, 2);
-					break;
-				case 4:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 9, 2);
-					break;
-				case 5:
-				{
-					if (Runtime.Field(Enemy, FieldId::BattleActorReactionFlag) == 0)
+					case 3:
 					{
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-
-						if (GameSessionLogic::IsEnemyInRange(
-								Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemyDecisions), 2) > 0)
-						{
-							Runtime.SetField(Enemy, FieldId::BattleActorReactionFlag, 1);
-							DrawingContextLogic::PushByteState(
-								Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
-						}
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 8, 2);
+						break;
 					}
+					case 4:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 9, 2);
+						break;
+					}
+					case 5:
+					{
+						if (Runtime.Field(Enemy, FieldId::BattleActorReactionFlag) == 0)
+						{
+							const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
 
-					break;
-				}
-				case 6:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 11, 2);
-					break;
-				case 7:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 12, 2);
-					break;
-				case 8:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 13, 2);
-					break;
-				case 9:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 14, 2);
-					break;
-				case 10:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 15, 2);
-					break;
-				case 11:
-					GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 16, 2);
-					break;
-				default:
-					break;
+							if (GameSessionLogic::IsEnemyInRange(
+									Runtime, Hero, Enemy, Runtime.Field(Enemy, FieldId::BattleActorEnemyDecisions), 2) >
+								0)
+							{
+								Runtime.SetField(Enemy, FieldId::BattleActorReactionFlag, 1);
+								DrawingContextLogic::PushByteState(
+									Runtime, Runtime.Field(Enemy, FieldId::BattleActorReactionValues), 0);
+							}
+						}
+
+						break;
+					}
+					case 6:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 11, 2);
+						break;
+					}
+					case 7:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 12, 2);
+						break;
+					}
+					case 8:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 13, 2);
+						break;
+					}
+					case 9:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 14, 2);
+						break;
+					}
+					case 10:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 15, 2);
+						break;
+					}
+					case 11:
+					{
+						GameSessionLogic::ResetEnemyStats(Runtime, Self, Enemy, 16, 2);
+						break;
+					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 		}

@@ -136,6 +136,7 @@ void GameSessionLogic::LoadMap(Engine& Runtime, GameValue Self, GameValue MapInd
 		GameValue Index6 = 0;
 
 		GameValue LoadMapSelection = 0;
+
 		while (Index6 < MapChecksum)
 		{
 			if (Index5 < -1)
@@ -149,382 +150,65 @@ void GameSessionLogic::LoadMap(Engine& Runtime, GameValue Self, GameValue MapInd
 
 				switch (int(DecodedByte2))
 				{
-				case 0:
-				{
-					const GameValue LayerRows = Runtime.Field(Self, FieldId::GameSessionLayerRows);
-					const GameValue Index8 = int8_t(IntMath::Add(Index3, 1));
-					Index3 = Index8;
-					Runtime.SetAt(
-						LayerRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
-					break;
-				}
-				case 1:
-				{
-					const GameValue TileRows = Runtime.Field(Self, FieldId::GameSessionTileRows);
-					const GameValue Index8 = int8_t(IntMath::Add(Index2, 1));
-					Index2 = Index8;
-					Runtime.SetAt(
-						TileRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
-					break;
-				}
-				case 2:
-				default:
-					break;
-				case 3:
-				{
-					const GameValue MapRows = Runtime.Field(Self, FieldId::GameSessionMapRows);
-					const GameValue Index8 = int8_t(IntMath::Add(Index, 1));
-					Index = Index8;
-					Runtime.SetAt(
-						MapRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
-					break;
-				}
-				case 4:
-				{
-					const GameValue ObjectDefinitions = Runtime.Field(Self, FieldId::GameSessionObjectDefinitions);
-					const GameValue Index8 = int8_t(IntMath::Add(Index4, 1));
-					Index4 = Index8;
-					Runtime.SetAt(ObjectDefinitions,
-						Index8,
-						Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
-					break;
-				}
-				case 5:
-					Runtime.SetField(
-						Self, FieldId::GameSessionMapActors, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					break;
-				case 6:
-					Runtime.SetField(
-						Self, FieldId::GameSessionMapDecorations, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					break;
-				case 7:
-				{
-					const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-					const GameValue StageIndexEntry =
-						Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(StageIndexEntry,
-							IntMath::Add(
-								IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
-								3)) == 0)
-					{
-						Runtime.SetField(
-							Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					}
-
-					break;
-				}
-				case 8:
-				{
-					const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-					const GameValue StageIndexEntry =
-						Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(StageIndexEntry,
-							IntMath::Add(
-								IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
-								3)) == 1)
-					{
-						Runtime.SetField(
-							Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					}
-
-					break;
-				}
-				case 9:
-				{
-					const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
-					const GameValue StageIndexEntry =
-						Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-					if (Runtime.At(StageIndexEntry,
-							IntMath::Add(
-								IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
-								3)) == 2)
-					{
-						Runtime.SetField(
-							Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					}
-
-					break;
-				}
-				case 10:
-					Runtime.SetField(
-						Self, FieldId::GameSessionMapObjects, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
-					break;
-				}
-
-				while (Index5 >= 0)
-				{
-					static_cast<void>(Runtime.ReadAvailable(Stream, Bytes2));
-					const GameValue Index8 = int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes2)));
-
-					switch (int(DecodedByte2))
-					{
 					case 0:
 					{
-						const GameValue LayerRowEntry =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
-						const GameValue Index9 = Index7;
-						const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
-						Runtime.SetAt(LayerRowEntry, Index9, int16_t(Index5));
-						const GameValue LayerRowEntry2 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
-						const GameValue ShortValue5 = ShortValue;
-						const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
-						Runtime.SetAt(LayerRowEntry2, ShortValue5, int16_t(Index8));
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue LayerRowEntry3 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
-						const GameValue ShortValue32 = ShortValue3;
-						Index7 = int16_t(IntMath::Add(ShortValue3, 1));
-						Runtime.SetAt(LayerRowEntry3,
-							ShortValue32,
-							int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+						const GameValue LayerRows = Runtime.Field(Self, FieldId::GameSessionLayerRows);
+						const GameValue Index8 = int8_t(IntMath::Add(Index3, 1));
+						Index3 = Index8;
+						Runtime.SetAt(
+							LayerRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
 						break;
 					}
 					case 1:
 					{
-						const GameValue TileRowEntry =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
-						const GameValue Index9 = Index7;
-						const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
-						Runtime.SetAt(TileRowEntry, Index9, int16_t(Index5));
-						const GameValue TileRowEntry2 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
-						const GameValue ShortValue5 = ShortValue;
-						const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
-						Runtime.SetAt(TileRowEntry2, ShortValue5, int16_t(Index8));
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue TileRowEntry3 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
-						const GameValue ShortValue32 = ShortValue3;
-						Index7 = int16_t(IntMath::Add(ShortValue3, 1));
-						Runtime.SetAt(TileRowEntry3,
-							ShortValue32,
-							int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+						const GameValue TileRows = Runtime.Field(Self, FieldId::GameSessionTileRows);
+						const GameValue Index8 = int8_t(IntMath::Add(Index2, 1));
+						Index2 = Index8;
+						Runtime.SetAt(
+							TileRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
 						break;
 					}
 					case 2:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue TerrainEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::GameSessionTerrain), 0), Index5);
-						Runtime.SetAt(TerrainEntry,
-							Index8,
-							int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+						break;
+					}
+					default:
+					{
 						break;
 					}
 					case 3:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue MapRowEntry =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
-						const GameValue Index9 = Index7;
-						const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
-						Runtime.SetAt(MapRowEntry, Index9, int16_t(Index5));
-						const GameValue MapRowEntry2 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
-						const GameValue ShortValue5 = ShortValue;
-						const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
-						Runtime.SetAt(MapRowEntry2, ShortValue5, int16_t(Index8));
-						const GameValue MapRowEntry3 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
-						const GameValue ShortValue32 = ShortValue3;
-						Index7 = int16_t(IntMath::Add(ShortValue3, 1));
-						Runtime.SetAt(MapRowEntry3,
-							ShortValue32,
-							int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+						const GameValue MapRows = Runtime.Field(Self, FieldId::GameSessionMapRows);
+						const GameValue Index8 = int8_t(IntMath::Add(Index, 1));
+						Index = Index8;
+						Runtime.SetAt(
+							MapRows, Index8, Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
 						break;
 					}
 					case 4:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue ObjectDefinitionEntry =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
-						const GameValue Index9 = Index7;
-						const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
-						Runtime.SetAt(ObjectDefinitionEntry, Index9, int16_t(Index5));
-						const GameValue ObjectDefinitionEntry2 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
-						const GameValue ShortValue5 = ShortValue;
-						const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
-						Runtime.SetAt(ObjectDefinitionEntry2, ShortValue5, int16_t(Index8));
-						const GameValue ObjectDefinitionEntry3 =
-							Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
-						const GameValue ShortValue32 = ShortValue3;
-						Index7 = int16_t(IntMath::Add(ShortValue3, 1));
-						Runtime.SetAt(ObjectDefinitionEntry3,
-							ShortValue32,
-							int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+						const GameValue ObjectDefinitions = Runtime.Field(Self, FieldId::GameSessionObjectDefinitions);
+						const GameValue Index8 = int8_t(IntMath::Add(Index4, 1));
+						Index4 = Index8;
+						Runtime.SetAt(ObjectDefinitions,
+							Index8,
+							Runtime.Array(Kind::ArrayOfShort, IntMath::Multiply(MapChecksum4, 3)));
 						break;
 					}
 					case 5:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue MapData = Runtime.Field(Self, FieldId::SessionResourcesMapData);
-						const GameValue StageIndexEntry2 =
-							Runtime.At(MapData, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
-
-						if (Runtime.At(Runtime.At(StageIndexEntry2,
-										   Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)),
-								Index7) == 0)
-						{
-							const GameValue MapActors = Runtime.Field(Self, FieldId::GameSessionMapActors);
-							const GameValue BattleActor = Runtime.New(Kind::BattleActor);
-							BattleActorLogic::InitializeBattleActor(Runtime, BattleActor);
-							Runtime.SetAt(MapActors, Index7, BattleActor);
-							const GameValue MapActorEntry =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
-							Runtime.SetField(
-								MapActorEntry, FieldId::StageDataItemRows, Runtime.Matrix(Kind::ArrayOfInt, {1, 12}));
-							const GameValue AdjustedBytes = IntMath::Subtract(
-								IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3), 9);
-							const GameValue MapActorEntry2 =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
-							const GameValue MapRecordEntry = Runtime.At(
-								Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapRecords), AdjustedBytes), 0);
-							Runtime.SetField(MapActorEntry2,
-								FieldId::StageDataModelParameter,
-								Runtime.At(MapRecordEntry,
-									GameSessionLogic::ChooseWeightedIndex(Runtime,
-										Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapRecords),
-													   AdjustedBytes),
-											1))));
-							Runtime.SetField(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-								FieldId::StageDataModelIndex,
-								28);
-							const GameValue MapActorEntry3 =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
-							const GameValue ActorIds = Runtime.Field(Self, FieldId::ProgressDataActorIds);
-							GameSessionLogic::SetObjectAction(Runtime,
-								Self,
-								MapActorEntry3,
-								Runtime.At(ActorIds,
-									Runtime.Field(
-										Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-										FieldId::StageDataModelParameter)),
-								0);
-							const GameValue MapActorEntry4 =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
-							const GameValue ScaledIndex =
-								IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-							BattleActorLogic::SetWorldPosition(Runtime,
-								MapActorEntry4,
-								ScaledIndex,
-								IntMath::Multiply(Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)));
-							Runtime.SetField(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-								FieldId::StageDataModelVariant,
-								1);
-							const GameValue MapActorEntry5 =
-								Runtime.Field(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-									FieldId::StageDataPoseValues);
-							const GameValue AnimationGroups =
-								Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
-							const GameValue AnimationTables = Runtime.At(AnimationGroups,
-								Runtime.Field(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-									FieldId::StageDataModelIndex));
-							const GameValue AnimationTable = Runtime.At(AnimationTables,
-								Runtime.At(Runtime.Field(
-											   Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-											   FieldId::StageDataActionState),
-									0));
-							Runtime.SetAt(MapActorEntry5,
-								0,
-								int16_t(Runtime.At(
-									Runtime.At(AnimationTable,
-										Runtime.Field(
-											Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-											FieldId::StageDataFrameIndex)),
-									1)));
-							GameSessionLogic::ConfigureStageObject(Runtime,
-								Self,
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
-								0,
-								58,
-								0,
-								0,
-								1,
-								26,
-								0,
-								1,
-								-1,
-								1,
-								0);
-							const GameValue MapActorEntry6 =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
-							BattleActorLogic::ReadActorStats(Runtime,
-								MapActorEntry6,
-								Runtime.Field(Self, FieldId::SessionTablesActorStats),
-								0,
-								4,
-								0);
-						}
-
-						Index7 = int16_t(IntMath::Add(Index7, 1));
+						Runtime.SetField(
+							Self, FieldId::GameSessionMapActors, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						break;
 					}
 					case 6:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue Index9 = Index7;
-						Index7 = int16_t(IntMath::Add(Index7, 1));
-						const GameValue AdjustedBytes = IntMath::Subtract(
-							IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3), 13);
-
-						if (Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapDecorations)) > 0)
-						{
-							const GameValue LoadMapCells = Runtime.LoadTable(GameTables::GameSessionLoadMapCells);
-
-							GameSessionLogic::LoadActorActions(Runtime, Self, Runtime.At(LoadMapCells, AdjustedBytes));
-							GameSessionLogic::LoadRoleImages(Runtime, Self, Runtime.At(LoadMapCells, AdjustedBytes));
-
-							if (Runtime.At(LoadMapCells, AdjustedBytes) == 42 &&
-								Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 21) == 1)
-							{
-								const GameValue MapDecorations =
-									Runtime.Field(Self, FieldId::GameSessionMapDecorations);
-								const GameValue LoadMapCells2Entry = Runtime.At(LoadMapCells, AdjustedBytes);
-								const GameValue ScaledIndex =
-									IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-								Runtime.SetAt(MapDecorations,
-									Index9,
-									GameSessionLogic::CreateStageData(Runtime,
-										Self,
-										LoadMapCells2Entry,
-										ScaledIndex,
-										IntMath::Multiply(
-											Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
-										1,
-										0,
-										1));
-							}
-							else
-							{
-								const GameValue MapDecorations =
-									Runtime.Field(Self, FieldId::GameSessionMapDecorations);
-								const GameValue LoadMapCells2Entry = Runtime.At(LoadMapCells, AdjustedBytes);
-								const GameValue ScaledIndex =
-									IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-								Runtime.SetAt(MapDecorations,
-									Index9,
-									GameSessionLogic::CreateStageData(Runtime,
-										Self,
-										LoadMapCells2Entry,
-										ScaledIndex,
-										IntMath::Multiply(
-											Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
-										0,
-										0,
-										1));
-							}
-						}
-
+						Runtime.SetField(
+							Self, FieldId::GameSessionMapDecorations, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						break;
 					}
 					case 7:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
 						const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
 						const GameValue StageIndexEntry =
 							Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
@@ -534,25 +218,14 @@ void GameSessionLogic::LoadMap(Engine& Runtime, GameValue Self, GameValue MapInd
 									IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
 									3)) == 0)
 						{
-							const GameValue Index9 = Index7;
-							Index7 = int16_t(IntMath::Add(Index7, 1));
-							GameSessionLogic::SpawnEnemyGroup(Runtime,
-								Self,
-								Index9,
-								Index5,
-								Index8,
-								IntMath::Add(
-									IntMath::Subtract(IntMath::ShiftRight(
-														  int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
-										18),
-									1));
+							Runtime.SetField(
+								Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						}
 
 						break;
 					}
 					case 8:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
 						const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
 						const GameValue StageIndexEntry =
 							Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
@@ -562,25 +235,14 @@ void GameSessionLogic::LoadMap(Engine& Runtime, GameValue Self, GameValue MapInd
 									IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
 									3)) == 1)
 						{
-							const GameValue Index9 = Index7;
-							Index7 = int16_t(IntMath::Add(Index7, 1));
-							GameSessionLogic::SpawnEnemyGroup(Runtime,
-								Self,
-								Index9,
-								Index5,
-								Index8,
-								IntMath::Add(
-									IntMath::Subtract(IntMath::ShiftRight(
-														  int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
-										18),
-									1));
+							Runtime.SetField(
+								Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						}
 
 						break;
 					}
 					case 9:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
 						const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
 						const GameValue StageIndexEntry =
 							Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
@@ -590,74 +252,436 @@ void GameSessionLogic::LoadMap(Engine& Runtime, GameValue Self, GameValue MapInd
 									IntMath::ShiftLeft(Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
 									3)) == 2)
 						{
-							const GameValue Index9 = Index7;
-							Index7 = int16_t(IntMath::Add(Index7, 1));
-							GameSessionLogic::SpawnEnemyGroup(Runtime,
-								Self,
-								Index9,
-								Index5,
-								Index8,
-								IntMath::Add(
-									IntMath::Subtract(IntMath::ShiftRight(
-														  int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
-										18),
-									1));
+							Runtime.SetField(
+								Self, FieldId::GameSessionEnemies, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						}
 
 						break;
 					}
 					case 10:
 					{
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						const GameValue Index9 = Index7;
-						Index7 = int16_t(IntMath::Add(Index7, 1));
-						const GameValue AdjustedBytes = IntMath::Add(
-							IntMath::Subtract(
-								IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3), 29),
-							1);
-
-						if (Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapObjects)) > 0)
-						{
-							GameSessionLogic::LoadActorActions(Runtime, Self, 37);
-							GameSessionLogic::LoadRoleImages(Runtime, Self, 37);
-
-							if (Runtime.At(
-									Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags), AdjustedBytes),
-									0) == 1)
-							{
-								LoadMapSelection = 3;
-							}
-							else
-							{
-								LoadMapSelection =
-									Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags),
-												   AdjustedBytes),
-										1) == 1;
-							}
-
-							const GameValue MapObjects = Runtime.Field(Self, FieldId::GameSessionMapObjects);
-							const GameValue ScaledIndex =
-								IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
-							Runtime.SetAt(MapObjects,
-								Index9,
-								GameSessionLogic::CreateStageData(Runtime,
-									Self,
-									37,
-									ScaledIndex,
-									IntMath::Multiply(Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
-									LoadMapSelection,
-									0,
-									1));
-							const GameValue MapObjectEntry =
-								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapObjects), Index9);
-							Runtime.SetField(MapObjectEntry, FieldId::StageDataMapObjectType, int8_t(AdjustedBytes));
-						}
-
+						Runtime.SetField(
+							Self, FieldId::GameSessionMapObjects, Runtime.Array(Kind::ArrayOfObject, MapChecksum4));
 						break;
 					}
-					default:
-						static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
-						break;
+				}
+
+				while (Index5 >= 0)
+				{
+					static_cast<void>(Runtime.ReadAvailable(Stream, Bytes2));
+					const GameValue Index8 = int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes2)));
+
+					switch (int(DecodedByte2))
+					{
+						case 0:
+						{
+							const GameValue LayerRowEntry =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
+							const GameValue Index9 = Index7;
+							const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
+							Runtime.SetAt(LayerRowEntry, Index9, int16_t(Index5));
+							const GameValue LayerRowEntry2 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
+							const GameValue ShortValue5 = ShortValue;
+							const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
+							Runtime.SetAt(LayerRowEntry2, ShortValue5, int16_t(Index8));
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue LayerRowEntry3 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionLayerRows), Index3);
+							const GameValue ShortValue32 = ShortValue3;
+							Index7 = int16_t(IntMath::Add(ShortValue3, 1));
+							Runtime.SetAt(LayerRowEntry3,
+								ShortValue32,
+								int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+							break;
+						}
+						case 1:
+						{
+							const GameValue TileRowEntry =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
+							const GameValue Index9 = Index7;
+							const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
+							Runtime.SetAt(TileRowEntry, Index9, int16_t(Index5));
+							const GameValue TileRowEntry2 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
+							const GameValue ShortValue5 = ShortValue;
+							const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
+							Runtime.SetAt(TileRowEntry2, ShortValue5, int16_t(Index8));
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue TileRowEntry3 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionTileRows), Index2);
+							const GameValue ShortValue32 = ShortValue3;
+							Index7 = int16_t(IntMath::Add(ShortValue3, 1));
+							Runtime.SetAt(TileRowEntry3,
+								ShortValue32,
+								int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+							break;
+						}
+						case 2:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue TerrainEntry =
+								Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::GameSessionTerrain), 0), Index5);
+							Runtime.SetAt(TerrainEntry,
+								Index8,
+								int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+							break;
+						}
+						case 3:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue MapRowEntry =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
+							const GameValue Index9 = Index7;
+							const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
+							Runtime.SetAt(MapRowEntry, Index9, int16_t(Index5));
+							const GameValue MapRowEntry2 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
+							const GameValue ShortValue5 = ShortValue;
+							const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
+							Runtime.SetAt(MapRowEntry2, ShortValue5, int16_t(Index8));
+							const GameValue MapRowEntry3 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapRows), Index);
+							const GameValue ShortValue32 = ShortValue3;
+							Index7 = int16_t(IntMath::Add(ShortValue3, 1));
+							Runtime.SetAt(MapRowEntry3,
+								ShortValue32,
+								int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+							break;
+						}
+						case 4:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue ObjectDefinitionEntry =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
+							const GameValue Index9 = Index7;
+							const GameValue ShortValue = int16_t(IntMath::Add(Index7, 1));
+							Runtime.SetAt(ObjectDefinitionEntry, Index9, int16_t(Index5));
+							const GameValue ObjectDefinitionEntry2 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
+							const GameValue ShortValue5 = ShortValue;
+							const GameValue ShortValue3 = int16_t(IntMath::Add(ShortValue, 1));
+							Runtime.SetAt(ObjectDefinitionEntry2, ShortValue5, int16_t(Index8));
+							const GameValue ObjectDefinitionEntry3 =
+								Runtime.At(Runtime.Field(Self, FieldId::GameSessionObjectDefinitions), Index4);
+							const GameValue ShortValue32 = ShortValue3;
+							Index7 = int16_t(IntMath::Add(ShortValue3, 1));
+							Runtime.SetAt(ObjectDefinitionEntry3,
+								ShortValue32,
+								int16_t(int16_t(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)))));
+							break;
+						}
+						case 5:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue MapData = Runtime.Field(Self, FieldId::SessionResourcesMapData);
+							const GameValue StageIndexEntry2 =
+								Runtime.At(MapData, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+							if (Runtime.At(Runtime.At(StageIndexEntry2,
+											   Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex)),
+									Index7) == 0)
+							{
+								const GameValue MapActors = Runtime.Field(Self, FieldId::GameSessionMapActors);
+								const GameValue BattleActor = Runtime.New(Kind::BattleActor);
+								BattleActorLogic::InitializeBattleActor(Runtime, BattleActor);
+								Runtime.SetAt(MapActors, Index7, BattleActor);
+								const GameValue MapActorEntry =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
+								Runtime.SetField(MapActorEntry,
+									FieldId::StageDataItemRows,
+									Runtime.Matrix(Kind::ArrayOfInt, {1, 12}));
+								const GameValue AdjustedBytes = IntMath::Subtract(
+									IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
+									9);
+								const GameValue MapActorEntry2 =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
+								const GameValue MapRecordEntry = Runtime.At(
+									Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapRecords), AdjustedBytes), 0);
+								Runtime.SetField(MapActorEntry2,
+									FieldId::StageDataModelParameter,
+									Runtime.At(MapRecordEntry,
+										GameSessionLogic::ChooseWeightedIndex(Runtime,
+											Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMapRecords),
+														   AdjustedBytes),
+												1))));
+								Runtime.SetField(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+									FieldId::StageDataModelIndex,
+									28);
+								const GameValue MapActorEntry3 =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
+								const GameValue ActorIds = Runtime.Field(Self, FieldId::ProgressDataActorIds);
+								GameSessionLogic::SetObjectAction(Runtime,
+									Self,
+									MapActorEntry3,
+									Runtime.At(ActorIds,
+										Runtime.Field(
+											Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+											FieldId::StageDataModelParameter)),
+									0);
+								const GameValue MapActorEntry4 =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
+								const GameValue ScaledIndex =
+									IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+								BattleActorLogic::SetWorldPosition(Runtime,
+									MapActorEntry4,
+									ScaledIndex,
+									IntMath::Multiply(
+										Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)));
+								Runtime.SetField(Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+									FieldId::StageDataModelVariant,
+									1);
+								const GameValue MapActorEntry5 = Runtime.Field(
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+									FieldId::StageDataPoseValues);
+								const GameValue AnimationGroups =
+									Runtime.Field(Self, FieldId::AnimationLibraryAnimationGroups);
+								const GameValue AnimationTables = Runtime.At(AnimationGroups,
+									Runtime.Field(
+										Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+										FieldId::StageDataModelIndex));
+								const GameValue AnimationTable = Runtime.At(AnimationTables,
+									Runtime.At(
+										Runtime.Field(
+											Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+											FieldId::StageDataActionState),
+										0));
+								Runtime.SetAt(MapActorEntry5,
+									0,
+									int16_t(Runtime.At(
+										Runtime.At(AnimationTable,
+											Runtime.Field(
+												Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+												FieldId::StageDataFrameIndex)),
+										1)));
+								GameSessionLogic::ConfigureStageObject(Runtime,
+									Self,
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7),
+									0,
+									58,
+									0,
+									0,
+									1,
+									26,
+									0,
+									1,
+									-1,
+									1,
+									0);
+								const GameValue MapActorEntry6 =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapActors), Index7);
+								BattleActorLogic::ReadActorStats(Runtime,
+									MapActorEntry6,
+									Runtime.Field(Self, FieldId::SessionTablesActorStats),
+									0,
+									4,
+									0);
+							}
+
+							Index7 = int16_t(IntMath::Add(Index7, 1));
+							break;
+						}
+						case 6:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue Index9 = Index7;
+							Index7 = int16_t(IntMath::Add(Index7, 1));
+							const GameValue AdjustedBytes = IntMath::Subtract(
+								IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3), 13);
+
+							if (Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapDecorations)) > 0)
+							{
+								const GameValue LoadMapCells = Runtime.LoadTable(GameTables::GameSessionLoadMapCells);
+
+								GameSessionLogic::LoadActorActions(
+									Runtime, Self, Runtime.At(LoadMapCells, AdjustedBytes));
+								GameSessionLogic::LoadRoleImages(
+									Runtime, Self, Runtime.At(LoadMapCells, AdjustedBytes));
+
+								if (Runtime.At(LoadMapCells, AdjustedBytes) == 42 &&
+									Runtime.At(Runtime.Field(Self, FieldId::SessionTablesEquipmentValues), 21) == 1)
+								{
+									const GameValue MapDecorations =
+										Runtime.Field(Self, FieldId::GameSessionMapDecorations);
+									const GameValue LoadMapCells2Entry = Runtime.At(LoadMapCells, AdjustedBytes);
+									const GameValue ScaledIndex = IntMath::Multiply(
+										Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+									Runtime.SetAt(MapDecorations,
+										Index9,
+										GameSessionLogic::CreateStageData(Runtime,
+											Self,
+											LoadMapCells2Entry,
+											ScaledIndex,
+											IntMath::Multiply(
+												Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
+											1,
+											0,
+											1));
+								}
+								else
+								{
+									const GameValue MapDecorations =
+										Runtime.Field(Self, FieldId::GameSessionMapDecorations);
+									const GameValue LoadMapCells2Entry = Runtime.At(LoadMapCells, AdjustedBytes);
+									const GameValue ScaledIndex = IntMath::Multiply(
+										Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+									Runtime.SetAt(MapDecorations,
+										Index9,
+										GameSessionLogic::CreateStageData(Runtime,
+											Self,
+											LoadMapCells2Entry,
+											ScaledIndex,
+											IntMath::Multiply(
+												Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
+											0,
+											0,
+											1));
+								}
+							}
+
+							break;
+						}
+						case 7:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
+							const GameValue StageIndexEntry =
+								Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+							if (Runtime.At(StageIndexEntry,
+									IntMath::Add(IntMath::ShiftLeft(
+													 Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
+										3)) == 0)
+							{
+								const GameValue Index9 = Index7;
+								Index7 = int16_t(IntMath::Add(Index7, 1));
+								GameSessionLogic::SpawnEnemyGroup(Runtime,
+									Self,
+									Index9,
+									Index5,
+									Index8,
+									IntMath::Add(IntMath::Subtract(
+													 IntMath::ShiftRight(
+														 int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
+													 18),
+										1));
+							}
+
+							break;
+						}
+						case 8:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
+							const GameValue StageIndexEntry =
+								Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+							if (Runtime.At(StageIndexEntry,
+									IntMath::Add(IntMath::ShiftLeft(
+													 Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
+										3)) == 1)
+							{
+								const GameValue Index9 = Index7;
+								Index7 = int16_t(IntMath::Add(Index7, 1));
+								GameSessionLogic::SpawnEnemyGroup(Runtime,
+									Self,
+									Index9,
+									Index5,
+									Index8,
+									IntMath::Add(IntMath::Subtract(
+													 IntMath::ShiftRight(
+														 int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
+													 18),
+										1));
+							}
+
+							break;
+						}
+						case 9:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue PlayerLocations = Runtime.Field(Self, FieldId::ProgressDataPlayerLocations);
+							const GameValue StageIndexEntry =
+								Runtime.At(PlayerLocations, Runtime.Field(Self, FieldId::AnimationLibraryStageIndex));
+
+							if (Runtime.At(StageIndexEntry,
+									IntMath::Add(IntMath::ShiftLeft(
+													 Runtime.Field(Self, FieldId::AnimationLibraryLocationIndex), 2),
+										3)) == 2)
+							{
+								const GameValue Index9 = Index7;
+								Index7 = int16_t(IntMath::Add(Index7, 1));
+								GameSessionLogic::SpawnEnemyGroup(Runtime,
+									Self,
+									Index9,
+									Index5,
+									Index8,
+									IntMath::Add(IntMath::Subtract(
+													 IntMath::ShiftRight(
+														 int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
+													 18),
+										1));
+							}
+
+							break;
+						}
+						case 10:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							const GameValue Index9 = Index7;
+							Index7 = int16_t(IntMath::Add(Index7, 1));
+							const GameValue AdjustedBytes = IntMath::Add(
+								IntMath::Subtract(
+									IntMath::ShiftRight(int32_t(DrawingContextLogic::MapChecksum(Runtime, Bytes)), 3),
+									29),
+								1);
+
+							if (Runtime.Length(Runtime.Field(Self, FieldId::GameSessionMapObjects)) > 0)
+							{
+								GameSessionLogic::LoadActorActions(Runtime, Self, 37);
+								GameSessionLogic::LoadRoleImages(Runtime, Self, 37);
+
+								if (Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags),
+												   AdjustedBytes),
+										0) == 1)
+								{
+									LoadMapSelection = 3;
+								}
+								else
+								{
+									LoadMapSelection =
+										Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataProgressFlags),
+													   AdjustedBytes),
+											1) == 1;
+								}
+
+								const GameValue MapObjects = Runtime.Field(Self, FieldId::GameSessionMapObjects);
+								const GameValue ScaledIndex =
+									IntMath::Multiply(Index5, Runtime.Field(Self, FieldId::AnimationLibraryTileWidth));
+								Runtime.SetAt(MapObjects,
+									Index9,
+									GameSessionLogic::CreateStageData(Runtime,
+										Self,
+										37,
+										ScaledIndex,
+										IntMath::Multiply(
+											Index8, Runtime.Field(Self, FieldId::AnimationLibraryTileHeight)),
+										LoadMapSelection,
+										0,
+										1));
+								const GameValue MapObjectEntry =
+									Runtime.At(Runtime.Field(Self, FieldId::GameSessionMapObjects), Index9);
+								Runtime.SetField(
+									MapObjectEntry, FieldId::StageDataMapObjectType, int8_t(AdjustedBytes));
+							}
+
+							break;
+						}
+						default:
+						{
+							static_cast<void>(Runtime.ReadAvailable(Stream, Bytes));
+							break;
+						}
 					}
 
 					static_cast<void>(Runtime.ReadAvailable(Stream, Bytes2));
@@ -1261,38 +1285,40 @@ void GameSessionLogic::ResumeMusic(Engine& Runtime, GameValue Self)
 
 	switch (int(Runtime.Field(Self, FieldId::AnimationLibraryStageVariant)))
 	{
-	case 0:
-	{
-		ResumeMusicSelection = 0;
-		break;
-	}
-	case 1:
-	{
-		ResumeMusicSelection = 1;
-		break;
-	}
-	case 2:
-	{
-		ResumeMusicSelection = 2;
-		break;
-	}
-	case 3:
-	{
-		ResumeMusicSelection = 3;
-		break;
-	}
-	case 4:
-	{
-		ResumeMusicSelection = 4;
-		break;
-	}
-	case 5:
-	{
-		ResumeMusicSelection = 4;
-		break;
-	}
-	default:
-		break;
+		case 0:
+		{
+			ResumeMusicSelection = 0;
+			break;
+		}
+		case 1:
+		{
+			ResumeMusicSelection = 1;
+			break;
+		}
+		case 2:
+		{
+			ResumeMusicSelection = 2;
+			break;
+		}
+		case 3:
+		{
+			ResumeMusicSelection = 3;
+			break;
+		}
+		case 4:
+		{
+			ResumeMusicSelection = 4;
+			break;
+		}
+		case 5:
+		{
+			ResumeMusicSelection = 4;
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	GameSessionLogic::PlayMusic(Runtime, Self, ResumeMusicSelection, -1);

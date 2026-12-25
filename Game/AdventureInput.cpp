@@ -119,48 +119,60 @@ void SessionInput::HandleAdventure()
 {
 	GameValue Screen = Runtime.At(Field(FieldId::GameSessionScreen), 0);
 
-	switch (Screen)
+	if (Screen == 23 || Screen == 25)
 	{
-	case 0:
-		if (Counter(58))
-		{
-			return;
-		}
-
-		HandleShortcuts();
-
-		if (!Field(FieldId::GameSessionMenuOpen) && !Flag(9))
-		{
-			UseSkill();
-			Attack();
-			HandleMovement();
-		}
-
-		break;
-	case 2:
-		HandlePauseMenu();
-		break;
-	case 13:
-		GameSessionLogic::HandleMap(Runtime, Session);
-		break;
-	case 19:
-		HandleDefeat();
-		break;
-	case 23:
-	case 25:
 		if (Confirm() || Held(-7))
 		{
 			DismissMessage(Screen);
 		}
-
-		break;
-	case 24:
-		if (Confirm() || Held(-7))
+	}
+	else
+	{
+		switch (Screen)
 		{
-			CompleteUpgrade();
-		}
+			case 0:
+			{
+				if (Counter(58))
+				{
+					return;
+				}
 
-		break;
+				HandleShortcuts();
+
+				if (!Field(FieldId::GameSessionMenuOpen) && !Flag(9))
+				{
+					UseSkill();
+					Attack();
+					HandleMovement();
+				}
+
+				break;
+			}
+			case 2:
+			{
+				HandlePauseMenu();
+				break;
+			}
+			case 13:
+			{
+				GameSessionLogic::HandleMap(Runtime, Session);
+				break;
+			}
+			case 19:
+			{
+				HandleDefeat();
+				break;
+			}
+			case 24:
+			{
+				if (Confirm() || Held(-7))
+				{
+					CompleteUpgrade();
+				}
+
+				break;
+			}
+		}
 	}
 }
 
@@ -282,53 +294,65 @@ void SessionInput::HandlePauseMenu()
 
 		switch (Command)
 		{
-		case 2:
-			GameSessionLogic::StopMusic(Runtime, Session);
-			SetCounter(66, 0);
-			SetCounter(67, 2);
-			GameSessionLogic::ConfigureStageMarker(Runtime, Session);
-			ChangeMode(4);
-			ChangeScreen(4);
-			break;
-		case 6:
-			GameSessionLogic::StopMusic(Runtime, Session);
-			ChangeMode(4);
-			ChangeScreen(3);
-			break;
-		case 20:
-			GameSessionLogic::BeginScreenTransition(Runtime, Session);
-			break;
-		case 26:
-			ChangeScreen(0);
-			PlayTrack(0);
-			SetField(FieldId::GameSessionMenuOpen, 0);
-			break;
-		case 30:
-			PlayTrack(0);
-			SetField(FieldId::GameSessionMenuOpen, 1);
-			ChangeMode(7);
-			ChangeScreen(13);
-			GameSessionLogic::ConfigureStageMarker(Runtime, Session);
-			LocatePlayer();
-			break;
-		case 31:
-		{
-			GameValue Status = Runtime.At(Field(FieldId::SessionTablesRewardRows), 0);
-
-			if (Runtime.At(Status, 3) >= Runtime.At(Status, 2))
+			case 2:
 			{
-				GameSessionLogic::GrantBonus(Runtime, Session, 0);
+				GameSessionLogic::StopMusic(Runtime, Session);
+				SetCounter(66, 0);
+				SetCounter(67, 2);
+				GameSessionLogic::ConfigureStageMarker(Runtime, Session);
+				ChangeMode(4);
+				ChangeScreen(4);
+				break;
 			}
-
-			break;
-		}
-		case 33:
-			if (Runtime.At(Field(FieldId::SessionTablesInventory), 0) == 1)
+			case 6:
 			{
-				GameSessionLogic::OpenMenuPage(Runtime, Session);
+				GameSessionLogic::StopMusic(Runtime, Session);
+				ChangeMode(4);
+				ChangeScreen(3);
+				break;
 			}
+			case 20:
+			{
+				GameSessionLogic::BeginScreenTransition(Runtime, Session);
+				break;
+			}
+			case 26:
+			{
+				ChangeScreen(0);
+				PlayTrack(0);
+				SetField(FieldId::GameSessionMenuOpen, 0);
+				break;
+			}
+			case 30:
+			{
+				PlayTrack(0);
+				SetField(FieldId::GameSessionMenuOpen, 1);
+				ChangeMode(7);
+				ChangeScreen(13);
+				GameSessionLogic::ConfigureStageMarker(Runtime, Session);
+				LocatePlayer();
+				break;
+			}
+			case 31:
+			{
+				GameValue Status = Runtime.At(Field(FieldId::SessionTablesRewardRows), 0);
 
-			break;
+				if (Runtime.At(Status, 3) >= Runtime.At(Status, 2))
+				{
+					GameSessionLogic::GrantBonus(Runtime, Session, 0);
+				}
+
+				break;
+			}
+			case 33:
+			{
+				if (Runtime.At(Field(FieldId::SessionTablesInventory), 0) == 1)
+				{
+					GameSessionLogic::OpenMenuPage(Runtime, Session);
+				}
+
+				break;
+			}
 		}
 
 		ClearKeys();
@@ -583,16 +607,22 @@ void SessionInput::UseSkill()
 
 	switch (Runtime.At(Skill, 4))
 	{
-	case 0:
-		ChangeAction(13);
-		break;
-	case 1:
-		Release('7');
-		Release('9');
-		ChangeAction(22);
-		break;
-	case 2:
-		ChangeAction(23);
-		break;
+		case 0:
+		{
+			ChangeAction(13);
+			break;
+		}
+		case 1:
+		{
+			Release('7');
+			Release('9');
+			ChangeAction(22);
+			break;
+		}
+		case 2:
+		{
+			ChangeAction(23);
+			break;
+		}
 	}
 }

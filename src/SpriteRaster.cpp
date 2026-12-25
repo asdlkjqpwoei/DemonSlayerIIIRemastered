@@ -64,6 +64,29 @@ std::shared_ptr<const SpriteTile> SpriteRaster::Expand(
 	return Tile;
 }
 
+// Weights are in 256ths. Weight RGB by coverage so transparent padding cannot tint an edge.
+uint32_t SpriteRaster::Mix(uint32_t First, uint32_t Second, int Weight)
+{
+	if (First == Second || Weight == 0)
+	{
+		return First;
+	}
+
+	const uint32_t A = (First >> 24) * (256 - Weight);
+	const uint32_t B = (Second >> 24) * Weight;
+	const uint32_t Total = A + B;
+
+	if (!Total)
+	{
+		return 0;
+	}
+
+	const uint32_t Red = (((First >> 16) & 255) * A + ((Second >> 16) & 255) * B + Total / 2) / Total;
+	const uint32_t Green = (((First >> 8) & 255) * A + ((Second >> 8) & 255) * B + Total / 2) / Total;
+	const uint32_t Blue = ((First & 255) * A + (Second & 255) * B + Total / 2) / Total;
+	return (((Total + 128) >> 8) << 24) | (Red << 16) | (Green << 8) | Blue;
+}
+
 std::shared_ptr<const SpriteTile> SpriteRaster::Sample(const Bitmap& Source, const SpriteRegion& Region, int Scale)
 {
 	const Bitmap& Sheet = Source.Artwork ? *Source.Artwork : Source;
@@ -138,29 +161,6 @@ int SpriteRaster::Distance(uint32_t Left, uint32_t Right)
 	const int Green = std::abs(int((Left >> 8) & 255) - int((Right >> 8) & 255));
 	const int Blue = std::abs(int(Left & 255) - int(Right & 255));
 	return std::abs(Alpha - Other) + ((Red + 2 * Green + Blue) * std::min(Alpha, Other) >> 10);
-}
-
-// Weights are in 256ths. Weight RGB by coverage so transparent padding cannot tint an edge.
-uint32_t SpriteRaster::Mix(uint32_t First, uint32_t Second, int Weight)
-{
-	if (First == Second || Weight == 0)
-	{
-		return First;
-	}
-
-	const uint32_t A = (First >> 24) * (256 - Weight);
-	const uint32_t B = (Second >> 24) * Weight;
-	const uint32_t Total = A + B;
-
-	if (!Total)
-	{
-		return 0;
-	}
-
-	const uint32_t Red = (((First >> 16) & 255) * A + ((Second >> 16) & 255) * B + Total / 2) / Total;
-	const uint32_t Green = (((First >> 8) & 255) * A + ((Second >> 8) & 255) * B + Total / 2) / Total;
-	const uint32_t Blue = ((First & 255) * A + (Second & 255) * B + Total / 2) / Total;
-	return (((Total + 128) >> 8) << 24) | (Red << 16) | (Green << 8) | Blue;
 }
 
 void SpriteRaster::ShadeCorner(uint32_t* Dest,

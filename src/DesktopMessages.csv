@@ -3,7 +3,7 @@ WindowTitle,斩妖伏魔录3
 InterfaceFont,Microsoft YaHei UI
 DesktopNotice,Controls.yaml 无法读取或配置有误，本次使用默认按键。
 DesktopNotice2,无法播放 MIDI，请检查曲目数据和系统软件合成器。
-DesktopNotice3,游戏遇到异常，请查看存档目录的 Runtime.log。
+DesktopNotice3,游戏遇到异常，请查看游戏程序同目录下的 Runtime.log。
 DesktopNotice4,Display.yaml 格式有误，使用默认倍速。
 DesktopNotice5,Display.yaml 配置项有误，使用默认倍速。
 DesktopNotice6,Display.yaml 倍速无效，使用默认倍速。

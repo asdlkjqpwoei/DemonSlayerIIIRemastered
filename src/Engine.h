@@ -219,6 +219,8 @@ class Engine
 
 		inline const CombatSettings& Combat() const { return Assistance; }
 
+		inline GameValue DisplayDevice(GameValue Application) const { return Device; }
+
 		inline GameValue GameTime() const { return Time; }
 
 		inline const Bitmap& Screen() const { return *Surface; }
@@ -275,7 +277,6 @@ class Engine
 		void DecodeString(GameValue Line, GameValue Source, GameValue Offset, GameValue Count);
 		void DeleteRecord(GameValue StoreId, GameValue RowId);
 		GameValue DeleteStore(GameValue StoreName);
-		GameValue DisplayDevice(GameValue Application);
 		GameValue EncodeString(GameValue Line);
 		GameValue EnumerateRecords(GameValue StoreId);
 		GameValue EraseText(GameValue Builder, GameValue Start, GameValue End);

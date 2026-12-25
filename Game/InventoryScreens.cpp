@@ -443,11 +443,9 @@ void GameCanvasLogic::DrawConsumablePrompt(Engine& Runtime,
 
 	if (Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::GameSessionDialogState) == 0)
 	{
-		switch (int(Runtime.At(ItemOrder, Runtime.At(Runtime.At(SourceActivePageEntry, 0), 0))))
-		{
-		case 12:
-		case 13:
-		case 14:
+		const int ItemType = int(Runtime.At(ItemOrder, Runtime.At(Runtime.At(SourceActivePageEntry, 0), 0)));
+
+		if (ItemType == 12 || ItemType == 13 || ItemType == 14)
 		{
 			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel3);
 			GameCanvasLogic::DrawString(Runtime,
@@ -481,70 +479,75 @@ void GameCanvasLogic::DrawConsumablePrompt(Engine& Runtime,
 				17,
 				RenderColors::RgbFDFFCA,
 				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-			break;
 		}
-		case 15:
+		else
 		{
-			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel4);
-			GameCanvasLogic::DrawString(Runtime,
-				Self,
-				Text,
-				LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-				LayoutRules::GameCanvasDrawConsumablePromptStringTop,
-				17,
-				RenderColors::RgbFDFFCA,
-				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+			switch (ItemType)
+			{
+				case 15:
+				{
+					const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel4);
+					GameCanvasLogic::DrawString(Runtime,
+						Self,
+						Text,
+						LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+						LayoutRules::GameCanvasDrawConsumablePromptStringTop,
+						17,
+						RenderColors::RgbFDFFCA,
+						Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+					const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-			const GameValue TextBuilder =
-				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
-			const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
-				Runtime.At(Runtime.Field(
-							   Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::GameSessionHero),
-							   FieldId::BattleActorEnergy),
-					0));
-			const GameValue TextBuilder3 = Runtime.AppendText(TextBuilder2, Runtime.Intern(ResourceNames::Path));
-			const GameValue Text2 = Runtime.FinishText(Runtime.AppendNumber(TextBuilder3,
-				Runtime.At(Runtime.Field(
-							   Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::GameSessionHero),
-							   FieldId::BattleActorEnergy),
-					1)));
-			GameCanvasLogic::DrawString(Runtime,
-				Self,
-				Text2,
-				LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-				LayoutRules::GameCanvasDrawConsumablePromptStringTopStep2,
-				17,
-				RenderColors::RgbFDFFCA,
-				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-			break;
-		}
-		case 16:
-		{
-			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel5);
-			GameCanvasLogic::DrawString(Runtime,
-				Self,
-				Text,
-				LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-				LayoutRules::GameCanvasDrawConsumablePromptStringTopStep3,
-				17,
-				RenderColors::RgbFDFFCA,
-				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-			break;
-		}
-		default:
-			break;
+					const GameValue TextBuilder =
+						Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
+					const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
+						Runtime.At(Runtime.Field(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+													 FieldId::GameSessionHero),
+									   FieldId::BattleActorEnergy),
+							0));
+					const GameValue TextBuilder3 =
+						Runtime.AppendText(TextBuilder2, Runtime.Intern(ResourceNames::Path));
+					const GameValue Text2 = Runtime.FinishText(Runtime.AppendNumber(TextBuilder3,
+						Runtime.At(Runtime.Field(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+													 FieldId::GameSessionHero),
+									   FieldId::BattleActorEnergy),
+							1)));
+					GameCanvasLogic::DrawString(Runtime,
+						Self,
+						Text2,
+						LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+						LayoutRules::GameCanvasDrawConsumablePromptStringTopStep2,
+						17,
+						RenderColors::RgbFDFFCA,
+						Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+					break;
+				}
+				case 16:
+				{
+					const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel5);
+					GameCanvasLogic::DrawString(Runtime,
+						Self,
+						Text,
+						LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+						LayoutRules::GameCanvasDrawConsumablePromptStringTopStep3,
+						17,
+						RenderColors::RgbFDFFCA,
+						Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+					break;
+				}
+				default:
+				{
+					break;
+				}
+			}
 		}
 	}
 	else
 	{
 		if (Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::GameSessionDialogState) == 1)
 		{
-			switch (int(Runtime.At(ItemOrder, Runtime.At(Runtime.At(SourceActivePageEntry, 0), 0))))
-			{
-			case 12:
-			case 13:
-			case 14:
+			const int ItemType = int(Runtime.At(ItemOrder, Runtime.At(Runtime.At(SourceActivePageEntry, 0), 0)));
+
+			if (ItemType == 12 || ItemType == 13 || ItemType == 14)
 			{
 				const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel6);
 				GameCanvasLogic::DrawString(Runtime,
@@ -555,45 +558,51 @@ void GameCanvasLogic::DrawConsumablePrompt(Engine& Runtime,
 					17,
 					RenderColors::RgbFDFFCA,
 					Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-				break;
 			}
-			case 15:
+			else
 			{
-				const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel7);
-				GameCanvasLogic::DrawString(Runtime,
-					Self,
-					Text,
-					LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-					LayoutRules::GameCanvasDrawConsumablePromptStringTopStep3,
-					17,
-					RenderColors::RgbFDFFCA,
-					Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-				break;
-			}
-			case 17:
-			{
-				const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel8);
-				GameCanvasLogic::DrawString(Runtime,
-					Self,
-					Text,
-					LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-					LayoutRules::GameCanvasDrawConsumablePromptStringTop,
-					17,
-					RenderColors::RgbFDFFCA,
-					Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-				const GameValue Text2 = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel9);
-				GameCanvasLogic::DrawString(Runtime,
-					Self,
-					Text2,
-					LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
-					LayoutRules::GameCanvasDrawConsumablePromptStringTopStep2,
-					17,
-					RenderColors::RgbFDFFCA,
-					Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-				break;
-			}
-			default:
-				break;
+				switch (ItemType)
+				{
+					case 15:
+					{
+						const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel7);
+						GameCanvasLogic::DrawString(Runtime,
+							Self,
+							Text,
+							LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+							LayoutRules::GameCanvasDrawConsumablePromptStringTopStep3,
+							17,
+							RenderColors::RgbFDFFCA,
+							Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+						break;
+					}
+					case 17:
+					{
+						const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel8);
+						GameCanvasLogic::DrawString(Runtime,
+							Self,
+							Text,
+							LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+							LayoutRules::GameCanvasDrawConsumablePromptStringTop,
+							17,
+							RenderColors::RgbFDFFCA,
+							Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+						const GameValue Text2 = Runtime.Intern(GameMessages::GameCanvasDrawConsumablePromptLabel9);
+						GameCanvasLogic::DrawString(Runtime,
+							Self,
+							Text2,
+							LayoutRules::GameCanvasDrawConsumablePromptStringLeftStep4,
+							LayoutRules::GameCanvasDrawConsumablePromptStringTopStep2,
+							17,
+							RenderColors::RgbFDFFCA,
+							Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+						break;
+					}
+					default:
+					{
+						break;
+					}
+				}
 			}
 		}
 	}
@@ -889,95 +898,13 @@ void GameCanvasLogic::DrawEnchantmentPanel(Engine& Runtime,
 					LayoutRules::GameCanvasDrawEnchantmentPanelTextLineAnchorY,
 					20);
 
-				switch (int(Runtime.At(MenuLayout, Runtime.At(Runtime.At(SourceActivePageEntry, 1), 0))))
-				{
-				case 1:
-				{
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+				const int MenuItem = int(Runtime.At(MenuLayout, Runtime.At(Runtime.At(SourceActivePageEntry, 1), 0)));
 
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel6));
-					Text = Runtime.FinishText(Runtime.AppendNumber(
-						TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorAttackValues), 1)));
-					break;
-				}
-				case 2:
-				{
-					const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-						Self,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::SessionTablesEquipmentValues),
-							8));
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
-					const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
-					const GameValue TextBuilder4 =
-						Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
-					const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
-					Text = Runtime.FinishText(
-						Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
-					break;
-				}
-				case 3:
-				{
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel8));
-					Text = Runtime.FinishText(Runtime.AppendNumber(
-						TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorEnergy), 1)));
-					break;
-				}
-				case 4:
-				case 7:
-				case 9:
-				case 15:
+				if (MenuItem == 4 || MenuItem == 7 || MenuItem == 9 || MenuItem == 15)
 				{
 					Text = Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel9);
-					break;
 				}
-				case 5:
-				{
-					const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-						Self,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::SessionTablesEquipmentValues),
-							7));
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
-					const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
-					const GameValue TextBuilder4 =
-						Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
-					const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
-					Text = Runtime.FinishText(
-						Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
-					break;
-				}
-				case 8:
-				{
-					const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-						Self,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::SessionTablesEquipmentValues),
-							6));
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
-					const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
-					const GameValue TextBuilder4 =
-						Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
-					const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
-					Text = Runtime.FinishText(
-						Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
-					break;
-				}
-				case 10:
-				case 11:
+				else if (MenuItem == 10 || MenuItem == 11)
 				{
 					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
@@ -987,74 +914,167 @@ void GameCanvasLogic::DrawEnchantmentPanel(Engine& Runtime,
 						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
 									   FieldId::ProgressDataRewardThresholds),
 							0)));
-					break;
 				}
-				case 13:
+				else
 				{
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+					switch (MenuItem)
+					{
+						case 1:
+						{
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel11));
-					Text = Runtime.FinishText(Runtime.AppendNumber(
-						TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorProgressValues), 0)));
-					break;
-				}
-				case 14:
-				{
-					const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-						Self,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::ProgressDataPlayTimeValues),
-							1));
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel6));
+							Text = Runtime.FinishText(Runtime.AppendNumber(TextBuilder2,
+								Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorAttackValues), 1)));
+							break;
+						}
+						case 2:
+						{
+							const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::SessionTablesEquipmentValues),
+									8));
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
-					const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::ProgressDataPlayTimeValues),
-							0));
-					const GameValue TextBuilder4 = Runtime.AppendText(
-						TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel12));
-					const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 1));
-					const GameValue TextBuilder6 =
-						Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
-					const GameValue TextBuilder7 = Runtime.AppendNumber(TextBuilder6, Runtime.At(SessionEntry, 2));
-					Text = Runtime.FinishText(
-						Runtime.AppendText(TextBuilder7, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
-					break;
-				}
-				case 16:
-				{
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
+							const GameValue TextBuilder3 =
+								Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
+							const GameValue TextBuilder4 = Runtime.AppendText(
+								TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
+							const GameValue TextBuilder5 =
+								Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
+							Text = Runtime.FinishText(Runtime.AppendText(
+								TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
+							break;
+						}
+						case 3:
+						{
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel13));
-					Text = Runtime.FinishText(Runtime.AppendNumber(
-						TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::HeroStatsWallet), 0)));
-					break;
-				}
-				case 17:
-				{
-					const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-						Self,
-						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-									   FieldId::SessionTablesEquipmentValues),
-							5));
-					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel8));
+							Text = Runtime.FinishText(Runtime.AppendNumber(
+								TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorEnergy), 1)));
+							break;
+						}
+						case 5:
+						{
+							const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::SessionTablesEquipmentValues),
+									7));
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-					const GameValue TextBuilder2 = Runtime.AppendText(
-						TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
-					const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
-					const GameValue TextBuilder4 =
-						Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
-					const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
-					Text = Runtime.FinishText(
-						Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
-					break;
-				}
-				default:
-					break;
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
+							const GameValue TextBuilder3 =
+								Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
+							const GameValue TextBuilder4 = Runtime.AppendText(
+								TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
+							const GameValue TextBuilder5 =
+								Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
+							Text = Runtime.FinishText(Runtime.AppendText(
+								TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
+							break;
+						}
+						case 8:
+						{
+							const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::SessionTablesEquipmentValues),
+									6));
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
+							const GameValue TextBuilder3 =
+								Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
+							const GameValue TextBuilder4 = Runtime.AppendText(
+								TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
+							const GameValue TextBuilder5 =
+								Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
+							Text = Runtime.FinishText(Runtime.AppendText(
+								TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
+							break;
+						}
+						case 13:
+						{
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel11));
+							Text = Runtime.FinishText(Runtime.AppendNumber(TextBuilder2,
+								Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorProgressValues), 0)));
+							break;
+						}
+						case 14:
+						{
+							const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::ProgressDataPlayTimeValues),
+									1));
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
+							const GameValue TextBuilder3 = Runtime.AppendNumber(TextBuilder2,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::ProgressDataPlayTimeValues),
+									0));
+							const GameValue TextBuilder4 = Runtime.AppendText(
+								TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel12));
+							const GameValue TextBuilder5 =
+								Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 1));
+							const GameValue TextBuilder6 = Runtime.AppendText(
+								TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
+							const GameValue TextBuilder7 =
+								Runtime.AppendNumber(TextBuilder6, Runtime.At(SessionEntry, 2));
+							Text = Runtime.FinishText(Runtime.AppendText(
+								TextBuilder7, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
+							break;
+						}
+						case 16:
+						{
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel13));
+							Text = Runtime.FinishText(Runtime.AppendNumber(
+								TextBuilder2, Runtime.At(Runtime.Field(HeroStats, FieldId::HeroStatsWallet), 0)));
+							break;
+						}
+						case 17:
+						{
+							const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+								Self,
+								Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											   FieldId::SessionTablesEquipmentValues),
+									5));
+							const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+							const GameValue TextBuilder2 = Runtime.AppendText(
+								TextBuffer2, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel7));
+							const GameValue TextBuilder3 =
+								Runtime.AppendNumber(TextBuilder2, Runtime.At(SessionEntry, 1));
+							const GameValue TextBuilder4 = Runtime.AppendText(
+								TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel2));
+							const GameValue TextBuilder5 =
+								Runtime.AppendNumber(TextBuilder4, Runtime.At(SessionEntry, 2));
+							Text = Runtime.FinishText(Runtime.AppendText(
+								TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawBattleHudLabel3)));
+							break;
+						}
+						default:
+						{
+							break;
+						}
+					}
 				}
 
 				Runtime.DrawTextLine(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
@@ -2209,275 +2229,278 @@ void GameCanvasLogic::DrawEquipmentOptions(Engine& Runtime,
 
 	switch (int(Column))
 	{
-	case 1:
-	{
-		const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow2,
-			ModelFrameGroupsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			ModelFrameGroupsEntry5,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel10);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		return;
-	}
-	case 2:
-	{
-		const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow2,
-			ModelFrameGroupsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			ModelFrameGroupsEntry5,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel11);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow6,
-			ModelFrameGroupsEntry6,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		return;
-	}
-	case 3:
-	{
-		const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow2,
-			ModelFrameGroupsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			ModelFrameGroupsEntry5,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel12);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow6,
-			ModelFrameGroupsEntry6,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		return;
-	}
-	case 4:
-	{
-		const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow2,
-			ModelFrameGroupsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 11);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			ModelFrameGroupsEntry5,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel11);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep5,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+		case 1:
+		{
+			const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow2,
+				ModelFrameGroupsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				ModelFrameGroupsEntry5,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel10);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			return;
+		}
+		case 2:
+		{
+			const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow2,
+				ModelFrameGroupsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				ModelFrameGroupsEntry5,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel11);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow6,
+				ModelFrameGroupsEntry6,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			return;
+		}
+		case 3:
+		{
+			const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow2,
+				ModelFrameGroupsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				ModelFrameGroupsEntry5,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel12);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep4,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow6,
+				ModelFrameGroupsEntry6,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			return;
+		}
+		case 4:
+		{
+			const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 20);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow2,
+				ModelFrameGroupsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry5 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 11);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				ModelFrameGroupsEntry5,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel11);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep5,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder = Runtime.AppendNumber(
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel8)), Row);
-		const GameValue Text2 = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder, Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel13)));
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text2,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep6,
-			17,
-			RenderColors::Red,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue Text3 = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel14);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
-			LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep7,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow6,
-			ModelFrameGroupsEntry6,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		const GameValue ImageRow7 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry7 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 47);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow7,
-			ModelFrameGroupsEntry7,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
-		return;
-	}
-	default:
-		return;
+			const GameValue TextBuilder = Runtime.AppendNumber(
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel8)),
+				Row);
+			const GameValue Text2 = Runtime.FinishText(
+				Runtime.AppendText(TextBuilder, Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel13)));
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text2,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep6,
+				17,
+				RenderColors::Red,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue Text3 = Runtime.Intern(GameMessages::GameCanvasDrawEquipmentOptionsLabel14);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringLeftStep3,
+				LayoutRules::GameCanvasDrawEquipmentOptionsStringTopStep7,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry6 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow6,
+				ModelFrameGroupsEntry6,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			const GameValue ImageRow7 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry7 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 47);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow7,
+				ModelFrameGroupsEntry7,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawEquipmentOptionsSpritePartsHeight);
+			return;
+		}
+		default:
+		{
+			return;
+		}
 	}
 }
 
@@ -2696,6 +2719,7 @@ void GameCanvasLogic::DrawItemPanel(Engine& Runtime,
 
 		GameValue LookupColor = 0;
 		GameValue LookupColor2 = 0;
+
 		while (Index < 3 && Index < Runtime.Length(StatChanges))
 		{
 			const GameValue ImageRow3 = Runtime.At(ImageRows, 28);
@@ -3520,483 +3544,488 @@ void GameCanvasLogic::DrawPlayTimeRewards(Engine& Runtime,
 
 	switch (int(Runtime.At(MenuSpacing, Runtime.At(Runtime.At(ActivePageEntry, 0), 0))))
 	{
-	case 0:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataPlayTimeValues),
-				1));
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder = Runtime.AppendText(TextBuffer,
-			GameCanvasLogic::FormatTimePart(Runtime,
+		case 0:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+				Self,
 				Runtime.At(
 					Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataPlayTimeValues),
-					0)));
-		const GameValue TextBuilder2 =
-			Runtime.AppendText(TextBuilder, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder2, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(Runtime.AppendText(
-				TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep2,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			17);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel3),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel4),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
-			20);
-		break;
-	}
-	case 1:
-	{
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+					1));
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel5));
-		GameCanvasLogic::DrawClippedArea(Runtime,
-			Self,
-			1,
-			15,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTop,
-			Runtime.FinishText(Runtime.AppendNumber(TextBuilder,
-				Runtime.At(Runtime.Field(
-							   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataRewardThresholds),
-					0))),
-			RenderColors::RgbFDFFCA);
-		GameCanvasLogic::DrawClippedArea(Runtime,
-			Self,
-			1,
-			15,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep2,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel6),
-			RenderColors::RgbFDFFCA);
-		GameCanvasLogic::DrawClippedArea(Runtime,
-			Self,
-			1,
-			70,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel7),
-			RenderColors::RgbFDFFCA);
-		GameCanvasLogic::DrawClippedArea(Runtime,
-			Self,
-			1,
-			15,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel8),
-			RenderColors::RgbFDFFCA);
-		GameCanvasLogic::DrawClippedArea(Runtime,
-			Self,
-			1,
-			70,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep5,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel9),
-			RenderColors::RgbFDFFCA);
-		break;
-	}
-	case 2:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel10));
-		const GameValue TextBuilder2 = Runtime.AppendNumber(
-			TextBuilder, GameSessionLogic::UnlockPercentage(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
-		Runtime.DrawTextLine(Graphics,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		GameValue Index2 = 0;
-
-		while (Index2 < 22)
-		{
-			if (Runtime.At(Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-										  FieldId::ProgressDataProgressFlags),
-							   Index2),
-					0) == 0)
-			{
-				const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(IntMath::ShiftLeft(Index2, 1), 24));
-				GameCanvasLogic::DrawClippedArea(Runtime,
-					Self,
-					1,
-					15,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
-					AdjustedIndex,
-					Runtime.At(Runtime.At(MenuTextEntry, 11), Index2),
-					RenderColors::Red);
-				const GameValue AdjustedIndex2 =
-					IntMath::Add(196, IntMath::Multiply(IntMath::Add(IntMath::ShiftLeft(Index2, 1), 1), 24));
-				GameCanvasLogic::DrawClippedArea(Runtime,
-					Self,
-					1,
-					15,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
-					AdjustedIndex2,
-					Runtime.At(Runtime.At(MenuTextEntry, 12), Index2),
-					RenderColors::Red);
-			}
-			else
-			{
-				const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(IntMath::ShiftLeft(Index2, 1), 24));
-				GameCanvasLogic::DrawClippedArea(Runtime,
-					Self,
-					1,
-					15,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
-					AdjustedIndex,
-					Runtime.At(Runtime.At(MenuTextEntry, 11), Index2),
-					RenderColors::RgbFDFFCA);
-				const GameValue AdjustedIndex2 =
-					IntMath::Add(196, IntMath::Multiply(IntMath::Add(IntMath::ShiftLeft(Index2, 1), 1), 24));
-				GameCanvasLogic::DrawClippedArea(Runtime,
-					Self,
-					1,
-					15,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
-					AdjustedIndex2,
-					Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel12),
-					RenderColors::RgbFDFFCA);
-			}
-
-			Index2 = IntMath::Add(Index2, 1);
-		}
-
-		break;
-	}
-	case 3:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel13));
-		const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
-			Runtime.Divide(
-				GameSessionLogic::CountProgressFlags(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)), 22));
-		Runtime.DrawTextLine(Graphics,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		GameValue Index2 = 0;
-
-		while (Index2 < 22)
-		{
-			const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(Index2, 24));
-			const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
-
+			const GameValue TextBuilder = Runtime.AppendText(TextBuffer,
+				GameCanvasLogic::FormatTimePart(Runtime,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::ProgressDataPlayTimeValues),
+						0)));
+			const GameValue TextBuilder2 =
+				Runtime.AppendText(TextBuilder, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
 			const GameValue TextBuilder3 =
-				Runtime.AppendText(TextBuffer2, Runtime.At(Runtime.At(MenuTextEntry, 11), Index2));
+				Runtime.AppendText(TextBuilder2, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
 			const GameValue TextBuilder4 =
-				Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel14));
-			const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataRewardClaims),
-					Index2));
+				Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep2,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				17);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel3),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel4),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
+				20);
+			break;
+		}
+		case 1:
+		{
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel5));
 			GameCanvasLogic::DrawClippedArea(Runtime,
 				Self,
 				1,
 				15,
-				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
 				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
-				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
-				AdjustedIndex,
-				Runtime.FinishText(Runtime.AppendText(
-					TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTop,
+				Runtime.FinishText(Runtime.AppendNumber(TextBuilder,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::ProgressDataRewardThresholds),
+						0))),
 				RenderColors::RgbFDFFCA);
-			Index2 = IntMath::Add(Index2, 1);
-		}
-
-		break;
-	}
-	case 4:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel15));
-		const GameValue TextBuilder2 = Runtime.AppendNumber(
-			TextBuilder, GameSessionLogic::ProgressScore(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
-		Runtime.DrawTextLine(Graphics,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-
-		for (GameValue Index2 = 0; Index2 < 10; Index2 = IntMath::Add(Index2, 1))
-		{
-			const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(Index2, 24));
-			const GameValue MenuTextEntryEntry = Runtime.At(Runtime.At(MenuTextEntry, 10), Index2);
-			const GameValue Matches = Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
-													 FieldId::ProgressDataRewardStatus),
-										  Index2) != 0;
-			const GameValue DrawPlayTimeRewardsPart = 1;
-			const GameValue DrawPlayTimeRewardsPart2 = 15;
-			const GameValue DrawPlayTimeRewardsPart3 = 196;
-			const GameValue DrawPlayTimeRewardsPart4 = 210;
-			const GameValue DrawPlayTimeRewardsPart5 = 72;
-			const GameValue DrawPlayTimeRewardsPart6 = Matches == 0 ? RenderColors::Red : RenderColors::RgbFDFFCA;
 			GameCanvasLogic::DrawClippedArea(Runtime,
 				Self,
-				DrawPlayTimeRewardsPart,
-				DrawPlayTimeRewardsPart2,
-				DrawPlayTimeRewardsPart3,
-				DrawPlayTimeRewardsPart4,
-				DrawPlayTimeRewardsPart5,
-				AdjustedIndex,
-				MenuTextEntryEntry,
-				DrawPlayTimeRewardsPart6);
+				1,
+				15,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep2,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel6),
+				RenderColors::RgbFDFFCA);
+			GameCanvasLogic::DrawClippedArea(Runtime,
+				Self,
+				1,
+				70,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel7),
+				RenderColors::RgbFDFFCA);
+			GameCanvasLogic::DrawClippedArea(Runtime,
+				Self,
+				1,
+				15,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel8),
+				RenderColors::RgbFDFFCA);
+			GameCanvasLogic::DrawClippedArea(Runtime,
+				Self,
+				1,
+				70,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidth,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeft,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaTopStep5,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel9),
+				RenderColors::RgbFDFFCA);
+			break;
 		}
+		case 2:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		break;
-	}
-	case 5:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel10));
+			const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
+				GameSessionLogic::UnlockPercentage(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
+			Runtime.DrawTextLine(Graphics,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			GameValue Index2 = 0;
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel15));
-		const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
-			GameSessionLogic::CompletionPercentage(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
-		Runtime.DrawTextLine(Graphics,
-			Runtime.FinishText(
-				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel16),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel17),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		break;
-	}
-	case 6:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel18),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				5));
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+			while (Index2 < 22)
+			{
+				if (Runtime.At(Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+											  FieldId::ProgressDataProgressFlags),
+								   Index2),
+						0) == 0)
+				{
+					const GameValue AdjustedIndex =
+						IntMath::Add(196, IntMath::Multiply(IntMath::ShiftLeft(Index2, 1), 24));
+					GameCanvasLogic::DrawClippedArea(Runtime,
+						Self,
+						1,
+						15,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
+						AdjustedIndex,
+						Runtime.At(Runtime.At(MenuTextEntry, 11), Index2),
+						RenderColors::Red);
+					const GameValue AdjustedIndex2 =
+						IntMath::Add(196, IntMath::Multiply(IntMath::Add(IntMath::ShiftLeft(Index2, 1), 1), 24));
+					GameCanvasLogic::DrawClippedArea(Runtime,
+						Self,
+						1,
+						15,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
+						AdjustedIndex2,
+						Runtime.At(Runtime.At(MenuTextEntry, 12), Index2),
+						RenderColors::Red);
+				}
+				else
+				{
+					const GameValue AdjustedIndex =
+						IntMath::Add(196, IntMath::Multiply(IntMath::ShiftLeft(Index2, 1), 24));
+					GameCanvasLogic::DrawClippedArea(Runtime,
+						Self,
+						1,
+						15,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
+						AdjustedIndex,
+						Runtime.At(Runtime.At(MenuTextEntry, 11), Index2),
+						RenderColors::RgbFDFFCA);
+					const GameValue AdjustedIndex2 =
+						IntMath::Add(196, IntMath::Multiply(IntMath::Add(IntMath::ShiftLeft(Index2, 1), 1), 24));
+					GameCanvasLogic::DrawClippedArea(Runtime,
+						Self,
+						1,
+						15,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+						LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
+						AdjustedIndex2,
+						Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel12),
+						RenderColors::RgbFDFFCA);
+				}
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
-		const GameValue TextBuilder2 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(Runtime.AppendText(
-				TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel21),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
-			20);
-		break;
-	}
-	case 7:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel22),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				6));
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+				Index2 = IntMath::Add(Index2, 1);
+			}
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
-		const GameValue TextBuilder2 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(Runtime.AppendText(
-				TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel23),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
-			20);
-		break;
-	}
-	case 8:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel24),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				7));
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+			break;
+		}
+		case 3:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
-		const GameValue TextBuilder2 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(Runtime.AppendText(
-				TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel25),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
-			20);
-		break;
-	}
-	case 9:
-	{
-		const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel26),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
-			20);
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				8));
-		const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel13));
+			const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
+				Runtime.Divide(
+					GameSessionLogic::CountProgressFlags(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)),
+					22));
+			Runtime.DrawTextLine(Graphics,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			GameValue Index2 = 0;
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
-		const GameValue TextBuilder2 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Runtime.DrawTextLine(Graphics2,
-			Runtime.FinishText(Runtime.AppendText(
-				TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
-			20);
-		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics3,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
-			20);
-		const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		Runtime.DrawTextLine(Graphics4,
-			Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel27),
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
-			LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
-			20);
-		break;
-	}
-	default:
-		break;
+			while (Index2 < 22)
+			{
+				const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(Index2, 24));
+				const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder3 =
+					Runtime.AppendText(TextBuffer2, Runtime.At(Runtime.At(MenuTextEntry, 11), Index2));
+				const GameValue TextBuilder4 = Runtime.AppendText(
+					TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel14));
+				const GameValue TextBuilder5 = Runtime.AppendNumber(TextBuilder4,
+					Runtime.At(Runtime.Field(
+								   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataRewardClaims),
+						Index2));
+				GameCanvasLogic::DrawClippedArea(Runtime,
+					Self,
+					1,
+					15,
+					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaWidthStep2,
+					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaHeight,
+					LayoutRules::GameCanvasDrawPlayTimeRewardsClippedAreaLeftStep2,
+					AdjustedIndex,
+					Runtime.FinishText(Runtime.AppendText(
+						TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+					RenderColors::RgbFDFFCA);
+				Index2 = IntMath::Add(Index2, 1);
+			}
+
+			break;
+		}
+		case 4:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel15));
+			const GameValue TextBuilder2 = Runtime.AppendNumber(
+				TextBuilder, GameSessionLogic::ProgressScore(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
+			Runtime.DrawTextLine(Graphics,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+
+			for (GameValue Index2 = 0; Index2 < 10; Index2 = IntMath::Add(Index2, 1))
+			{
+				const GameValue AdjustedIndex = IntMath::Add(196, IntMath::Multiply(Index2, 24));
+				const GameValue MenuTextEntryEntry = Runtime.At(Runtime.At(MenuTextEntry, 10), Index2);
+				const GameValue Matches = Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+														 FieldId::ProgressDataRewardStatus),
+											  Index2) != 0;
+				const GameValue DrawPlayTimeRewardsPart = 1;
+				const GameValue DrawPlayTimeRewardsPart2 = 15;
+				const GameValue DrawPlayTimeRewardsPart3 = 196;
+				const GameValue DrawPlayTimeRewardsPart4 = 210;
+				const GameValue DrawPlayTimeRewardsPart5 = 72;
+				const GameValue DrawPlayTimeRewardsPart6 = Matches == 0 ? RenderColors::Red : RenderColors::RgbFDFFCA;
+				GameCanvasLogic::DrawClippedArea(Runtime,
+					Self,
+					DrawPlayTimeRewardsPart,
+					DrawPlayTimeRewardsPart2,
+					DrawPlayTimeRewardsPart3,
+					DrawPlayTimeRewardsPart4,
+					DrawPlayTimeRewardsPart5,
+					AdjustedIndex,
+					MenuTextEntryEntry,
+					DrawPlayTimeRewardsPart6);
+			}
+
+			break;
+		}
+		case 5:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel15));
+			const GameValue TextBuilder2 = Runtime.AppendNumber(TextBuilder,
+				GameSessionLogic::CompletionPercentage(Runtime, Runtime.Field(Self, FieldId::GameCanvasSession)));
+			Runtime.DrawTextLine(Graphics,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel16),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel17),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			break;
+		}
+		case 6:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel18),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+				Self,
+				Runtime.At(Runtime.Field(
+							   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
+					5));
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
+			const GameValue TextBuilder2 =
+				Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+			const GameValue TextBuilder3 =
+				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel21),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
+				20);
+			break;
+		}
+		case 7:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel22),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+				Self,
+				Runtime.At(Runtime.Field(
+							   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
+					6));
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
+			const GameValue TextBuilder2 =
+				Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+			const GameValue TextBuilder3 =
+				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel23),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
+				20);
+			break;
+		}
+		case 8:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel24),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+				Self,
+				Runtime.At(Runtime.Field(
+							   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
+					7));
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
+			const GameValue TextBuilder2 =
+				Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+			const GameValue TextBuilder3 =
+				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel25),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
+				20);
+			break;
+		}
+		case 9:
+		{
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel26),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorY,
+				20);
+			const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+				Self,
+				Runtime.At(Runtime.Field(
+							   Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
+					8));
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+			const GameValue TextBuilder =
+				Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel19));
+			const GameValue TextBuilder2 =
+				Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+			const GameValue TextBuilder3 =
+				Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+			Runtime.DrawTextLine(Graphics2,
+				Runtime.FinishText(Runtime.AppendText(
+					TextBuilder3, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2)))),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep2,
+				20);
+			const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics3,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel20),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorX,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep3,
+				20);
+			const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.DrawTextLine(Graphics4,
+				Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel27),
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorXStep3,
+				LayoutRules::GameCanvasDrawPlayTimeRewardsTextLineAnchorYStep4,
+				20);
+			break;
+		}
+		default:
+		{
+			break;
+		}
 	}
 
 	const GameValue ClipSize = Runtime.Field(Self, FieldId::GameCanvasClipSize);
@@ -4280,6 +4309,7 @@ void GameCanvasLogic::DrawSellDialog(Engine& Runtime,
 		GameValue ByteEntry = 0;
 		GameValue LookupColor = 0;
 		GameValue LookupColor2 = 0;
+
 		while (Index < 3)
 		{
 			const GameValue AdjustedByteRows2 =
@@ -4974,95 +5004,13 @@ void GameCanvasLogic::DrawUnlockConditions(Engine& Runtime,
 		LayoutRules::GameCanvasDrawUnlockConditionsTextLineAnchorY,
 		20);
 
-	switch (int(Runtime.At(MenuLayout, Runtime.At(Runtime.At(ActivePageEntry, 0), 0))))
-	{
-	case 1:
-	{
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+	const int MenuItem = int(Runtime.At(MenuLayout, Runtime.At(Runtime.At(ActivePageEntry, 0), 0)));
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel6));
-		Text = Runtime.FinishText(Runtime.AppendNumber(
-			TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorAttackValues), 1)));
-		break;
-	}
-	case 2:
-	{
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				8));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Text = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
-		break;
-	}
-	case 3:
-	{
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel8));
-		Text = Runtime.FinishText(
-			Runtime.AppendNumber(TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorEnergy), 1)));
-		break;
-	}
-	case 4:
-	case 7:
-	case 9:
-	case 15:
+	if (MenuItem == 4 || MenuItem == 7 || MenuItem == 9 || MenuItem == 15)
 	{
 		Text = Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel9);
-		break;
 	}
-	case 5:
-	{
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				7));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Text = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
-		break;
-	}
-	case 8:
-	{
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				6));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
-
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Text = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
-		break;
-	}
-	case 10:
-	case 11:
+	else if (MenuItem == 10 || MenuItem == 11)
 	{
 		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
@@ -5072,75 +5020,158 @@ void GameCanvasLogic::DrawUnlockConditions(Engine& Runtime,
 			Runtime.At(
 				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataRewardThresholds),
 				0)));
-		break;
 	}
-	case 13:
+	else
 	{
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+		switch (MenuItem)
+		{
+			case 1:
+			{
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel11));
-		Text = Runtime.FinishText(Runtime.AppendNumber(
-			TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorProgressValues), 0)));
-		break;
-	}
-	case 14:
-	{
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataPlayTimeValues),
-				1));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel6));
+				Text = Runtime.FinishText(Runtime.AppendNumber(
+					TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorAttackValues), 1)));
+				break;
+			}
+			case 2:
+			{
+				const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+					Self,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::SessionTablesEquipmentValues),
+						8));
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
-		const GameValue TextBuilder3 = Runtime.AppendText(TextBuilder,
-			GameCanvasLogic::FormatTimePart(Runtime,
-				Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::ProgressDataPlayTimeValues),
-					0)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		const GameValue TextBuilder5 =
-			Runtime.AppendText(TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder6 =
-			Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Text = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder6, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
-		break;
-	}
-	case 16:
-	{
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
+				const GameValue TextBuilder3 = Runtime.AppendText(
+					TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+				const GameValue TextBuilder4 =
+					Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				Text = Runtime.FinishText(Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
+				break;
+			}
+			case 3:
+			{
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel13));
-		Text = Runtime.FinishText(
-			Runtime.AppendNumber(TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::HeroStatsWallet), 0)));
-		break;
-	}
-	case 17:
-	{
-		const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
-			Self,
-			Runtime.At(
-				Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentValues),
-				5));
-		const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel8));
+				Text = Runtime.FinishText(Runtime.AppendNumber(
+					TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorEnergy), 1)));
+				break;
+			}
+			case 5:
+			{
+				const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+					Self,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::SessionTablesEquipmentValues),
+						7));
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-		const GameValue TextBuilder =
-			Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
-		const GameValue TextBuilder3 =
-			Runtime.AppendText(TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
-		const GameValue TextBuilder4 =
-			Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
-		Text = Runtime.FinishText(
-			Runtime.AppendText(TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
-		break;
-	}
-	default:
-		break;
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
+				const GameValue TextBuilder3 = Runtime.AppendText(
+					TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+				const GameValue TextBuilder4 =
+					Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				Text = Runtime.FinishText(Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
+				break;
+			}
+			case 8:
+			{
+				const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+					Self,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::SessionTablesEquipmentValues),
+						6));
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
+				const GameValue TextBuilder3 = Runtime.AppendText(
+					TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+				const GameValue TextBuilder4 =
+					Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				Text = Runtime.FinishText(Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
+				break;
+			}
+			case 13:
+			{
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel11));
+				Text = Runtime.FinishText(Runtime.AppendNumber(
+					TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::BattleActorProgressValues), 0)));
+				break;
+			}
+			case 14:
+			{
+				const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+					Self,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::ProgressDataPlayTimeValues),
+						1));
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
+				const GameValue TextBuilder3 = Runtime.AppendText(TextBuilder,
+					GameCanvasLogic::FormatTimePart(Runtime,
+						Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+									   FieldId::ProgressDataPlayTimeValues),
+							0)));
+				const GameValue TextBuilder4 =
+					Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				const GameValue TextBuilder5 = Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+				const GameValue TextBuilder6 =
+					Runtime.AppendText(TextBuilder5, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				Text = Runtime.FinishText(Runtime.AppendText(
+					TextBuilder6, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
+				break;
+			}
+			case 16:
+			{
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel13));
+				Text = Runtime.FinishText(Runtime.AppendNumber(
+					TextBuilder, Runtime.At(Runtime.Field(HeroStats, FieldId::HeroStatsWallet), 0)));
+				break;
+			}
+			case 17:
+			{
+				const GameValue SessionEntry = GameCanvasLogic::SplitTime(Runtime,
+					Self,
+					Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameCanvasSession),
+								   FieldId::SessionTablesEquipmentValues),
+						5));
+				const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+
+				const GameValue TextBuilder =
+					Runtime.AppendText(TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawUnlockConditionsLabel2));
+				const GameValue TextBuilder3 = Runtime.AppendText(
+					TextBuilder, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 1)));
+				const GameValue TextBuilder4 =
+					Runtime.AppendText(TextBuilder3, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel2));
+				Text = Runtime.FinishText(Runtime.AppendText(
+					TextBuilder4, GameCanvasLogic::FormatTimePart(Runtime, Runtime.At(SessionEntry, 2))));
+				break;
+			}
+			default:
+			{
+				break;
+			}
+		}
 	}
 
 	Runtime.DrawTextLine(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
@@ -5464,97 +5495,99 @@ void GameCanvasLogic::DrawWeaponDetails(Engine& Runtime,
 
 	switch (int(DialogState))
 	{
-	case 0:
-	{
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue UpgradeRowsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			UpgradeRowsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
-		const GameValue Text6 = Runtime.Intern(GameMessages::GameCanvasDrawWeaponDetailsLabel);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text6,
-			LayoutRules::GameCanvasDrawWeaponDetailsStringLeftStep5,
-			LayoutRules::GameCanvasDrawWeaponDetailsStringTopStep3,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry4 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow6,
-			ModelFrameGroupsEntry4,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
-		return;
-	}
-	case 1:
-	{
-		const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
-		const GameValue UpgradeRowsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow3,
-			UpgradeRowsEntry2,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
-		const GameValue Text6 = Runtime.Intern(GameMessages::GameCanvasDrawWeaponDetailsLabel2);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text6,
-			LayoutRules::GameCanvasDrawWeaponDetailsStringLeftStep5,
-			LayoutRules::GameCanvasDrawWeaponDetailsStringTopStep3,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
-		const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
-		const GameValue ModelFrameGroupsEntry4 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
-		GameCanvasLogic::DrawSpriteParts(Runtime,
-			Self,
-			ImageRow6,
-			ModelFrameGroupsEntry4,
-			0,
-			CanvasSize::Height,
-			Runtime.At(ModelFrames, 27),
-			1,
-			0,
-			0,
-			0,
-			0,
-			CanvasSize::Width,
-			LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
-		return;
-	}
-	default:
-		return;
+		case 0:
+		{
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue UpgradeRowsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				UpgradeRowsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
+			const GameValue Text6 = Runtime.Intern(GameMessages::GameCanvasDrawWeaponDetailsLabel);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text6,
+				LayoutRules::GameCanvasDrawWeaponDetailsStringLeftStep5,
+				LayoutRules::GameCanvasDrawWeaponDetailsStringTopStep3,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry4 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow6,
+				ModelFrameGroupsEntry4,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
+			return;
+		}
+		case 1:
+		{
+			const GameValue ImageRow3 = Runtime.At(ImageRows, 27);
+			const GameValue UpgradeRowsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 10);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow3,
+				UpgradeRowsEntry2,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
+			const GameValue Text6 = Runtime.Intern(GameMessages::GameCanvasDrawWeaponDetailsLabel2);
+			GameCanvasLogic::DrawString(Runtime,
+				Self,
+				Text6,
+				LayoutRules::GameCanvasDrawWeaponDetailsStringLeftStep5,
+				LayoutRules::GameCanvasDrawWeaponDetailsStringTopStep3,
+				17,
+				RenderColors::RgbFDFFCA,
+				Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
+			const GameValue ImageRow6 = Runtime.At(ImageRows, 27);
+			const GameValue ModelFrameGroupsEntry4 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 16);
+			GameCanvasLogic::DrawSpriteParts(Runtime,
+				Self,
+				ImageRow6,
+				ModelFrameGroupsEntry4,
+				0,
+				CanvasSize::Height,
+				Runtime.At(ModelFrames, 27),
+				1,
+				0,
+				0,
+				0,
+				0,
+				CanvasSize::Width,
+				LayoutRules::GameCanvasDrawWeaponDetailsSpritePartsHeight);
+			return;
+		}
+		default:
+		{
+			return;
+		}
 	}
 }

@@ -110,15 +110,13 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 
 		GameSessionLogic::ClearKeys(Runtime, Self);
 
-		switch (int(Runtime.Field(Self, FieldId::SessionTablesRewardProgress)))
+		const int RewardProgress = int(Runtime.Field(Self, FieldId::SessionTablesRewardProgress));
+
+		if (RewardProgress == 0 || RewardProgress == 4)
 		{
-		case 0:
-		case 4:
-		{
-			switch (int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex)))
-			{
-			case 0:
-			case 7:
+			const int RewardIndex = int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex));
+
+			if (RewardIndex == 0 || RewardIndex == 7)
 			{
 				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
 				const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
@@ -129,8 +127,7 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 					Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
 				return;
 			}
-			case 1:
-			case 2:
+			else if (RewardIndex == 1 || RewardIndex == 2)
 			{
 				const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
 				DrawingContextLogic::PushState(
@@ -140,8 +137,7 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 					Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
 				return;
 			}
-			case 3:
-			case 4:
+			else if (RewardIndex == 3 || RewardIndex == 4)
 			{
 				const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
 				DrawingContextLogic::PushState(
@@ -151,76 +147,85 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 					Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
 				return;
 			}
-			case 5:
-			case 6:
+			else if (RewardIndex == 5 || RewardIndex == 6)
+			{
 				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
 				DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
 				DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
 				return;
-			default:
-				return;
 			}
+
+			return;
 		}
-		default:
+		else
+		{
 			return;
 		}
 	}
 
-	switch (int(Runtime.Field(Self, FieldId::SessionTablesRewardProgress)))
+	const int RewardProgress = int(Runtime.Field(Self, FieldId::SessionTablesRewardProgress));
+
+	if (RewardProgress == 0 || RewardProgress == 4)
 	{
-	case 0:
-	case 4:
 		// The confirmation guard above already accepts the weapon and menu keys.
 		Runtime.SetField(Self, FieldId::SessionTablesRewardProgress, 2);
 		GameSessionLogic::ProcessReward(Runtime, Self);
-		break;
-	case 1:
-	default:
-		break;
-	case 2:
-	{
-		switch (int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex)))
-		{
-		case 0:
-		case 7:
-			Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-			break;
-		case 1:
-		case 2:
-		{
-			const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
-			DrawingContextLogic::PushState(Runtime, Mode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 1));
-			const GameValue Screen = Runtime.Field(Self, FieldId::GameSessionScreen);
-			DrawingContextLogic::PushByteState(
-				Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
-			break;
-		}
-		case 3:
-		case 4:
-			Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
-			Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-			GameSessionLogic::ResumeMusic(Runtime, Self);
-			break;
-		case 5:
-		case 6:
-			Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-			DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
-			DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
-			break;
-		default:
-			break;
-		}
-
-		Runtime.SetField(Self, FieldId::SessionTablesRewardProgress, 0);
-		break;
 	}
-	case 3:
-		Runtime.SetField(Self, FieldId::SessionTablesRewardProgress, 0);
-		break;
+	else
+	{
+		switch (RewardProgress)
+		{
+			case 1:
+			{
+				break;
+			}
+			default:
+			{
+				break;
+			}
+			case 2:
+			{
+				const int RewardIndex = int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex));
+
+				if (RewardIndex == 0 || RewardIndex == 7)
+				{
+					Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
+					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+					DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				}
+				else if (RewardIndex == 1 || RewardIndex == 2)
+				{
+					const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
+					DrawingContextLogic::PushState(
+						Runtime, Mode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 1));
+					const GameValue Screen = Runtime.Field(Self, FieldId::GameSessionScreen);
+					DrawingContextLogic::PushByteState(
+						Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
+				}
+				else if (RewardIndex == 3 || RewardIndex == 4)
+				{
+					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
+					Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
+					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+					DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+					GameSessionLogic::ResumeMusic(Runtime, Self);
+				}
+				else if (RewardIndex == 5 || RewardIndex == 6)
+				{
+					Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
+					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
+					DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
+				}
+
+				Runtime.SetField(Self, FieldId::SessionTablesRewardProgress, 0);
+				break;
+			}
+			case 3:
+			{
+				Runtime.SetField(Self, FieldId::SessionTablesRewardProgress, 0);
+				break;
+			}
+		}
 	}
 
 	GameSessionLogic::ClearKeys(Runtime, Self);

@@ -694,32 +694,34 @@ GameValue DrawingContextLogic::MapChecksum(Engine& Runtime, GameValue MapChecksu
 	{
 		switch (int(Count))
 		{
-		case 1:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
-			Total = IntMath::Add(Total, int8_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
-			break;
-		}
-		case 2:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
-			Total = IntMath::Add(Total, int16_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
-			break;
-		}
-		case 4:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
-			Total = IntMath::Add(Total, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3)));
-			break;
-		}
-		case 8:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
-			Total = int32_t(LongMath::Add(Total, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
-			break;
-		}
-		default:
-			break;
+			case 1:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
+				Total = IntMath::Add(Total, int8_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
+				break;
+			}
+			case 2:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
+				Total = IntMath::Add(Total, int16_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
+				break;
+			}
+			case 4:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
+				Total = IntMath::Add(Total, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3)));
+				break;
+			}
+			case 8:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(MapChecksumData, ByteIndex), 255);
+				Total = int32_t(LongMath::Add(Total, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(ByteIndex, 3))));
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 
@@ -945,36 +947,38 @@ GameValue DrawingContextLogic::SaveChecksum(Engine& Runtime, GameValue SaveCheck
 	{
 		switch (int(Count))
 		{
-		case 1:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
-			SaveChecksumResult =
-				LongMath::Add(SaveChecksumResult, int8_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3))));
-			break;
-		}
-		case 2:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
-			SaveChecksumResult =
-				LongMath::Add(SaveChecksumResult, int16_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3))));
-			break;
-		}
-		case 4:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
-			SaveChecksumResult =
-				LongMath::Add(SaveChecksumResult, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3)));
-			break;
-		}
-		case 8:
-		{
-			const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
-			SaveChecksumResult =
-				LongMath::Add(SaveChecksumResult, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3)));
-			break;
-		}
-		default:
-			break;
+			case 1:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
+				SaveChecksumResult =
+					LongMath::Add(SaveChecksumResult, int8_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3))));
+				break;
+			}
+			case 2:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
+				SaveChecksumResult =
+					LongMath::Add(SaveChecksumResult, int16_t(IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3))));
+				break;
+			}
+			case 4:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
+				SaveChecksumResult =
+					LongMath::Add(SaveChecksumResult, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3)));
+				break;
+			}
+			case 8:
+			{
+				const GameValue Bits = IntMath::And(Runtime.At(SaveChecksumData, ByteIndex), 255);
+				SaveChecksumResult =
+					LongMath::Add(SaveChecksumResult, IntMath::ShiftLeft(Bits, IntMath::ShiftLeft(Index, 3)));
+				break;
+			}
+			default:
+			{
+				break;
+			}
 		}
 
 		Index = IntMath::Add(Index, -1);

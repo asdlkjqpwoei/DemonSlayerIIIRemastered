@@ -1180,11 +1180,11 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 
 	if (Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorFlags), 5) != 0)
 	{
-		switch (int(Runtime.At(
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0)))
+		const int HeroState = int(Runtime.At(
+			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0));
+
+		if (HeroState == 1 || HeroState == 2)
 		{
-		case 1:
-		case 2:
 			if (IntMath::And(
 					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataHitState), 12) == 0)
 			{
@@ -1233,10 +1233,6 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 					}
 				}
 			}
-
-			break;
-		default:
-			break;
 		}
 	}
 	else
@@ -1245,14 +1241,10 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 		Runtime.SetField(
 			Hero, FieldId::StageDataHitState, int16_t(IntMath::Or(Runtime.Field(Hero, FieldId::StageDataHitState), 2)));
 
-		switch (int(Runtime.At(
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0)))
-		{
-		case 0:
-		case 2:
-		case 7:
-		case 15:
-		case 17:
+		const int HeroState = int(Runtime.At(
+			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0));
+
+		if (HeroState == 0 || HeroState == 2 || HeroState == 7 || HeroState == 15 || HeroState == 17)
 		{
 			GameSessionLogic::SetActorState(Runtime, Runtime.Field(Self, FieldId::GameSessionHero), 9, 0);
 			Runtime.SetField(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataRestartAction, 1);
@@ -1260,14 +1252,11 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 			const GameValue ActorStats = Runtime.Field(Self, FieldId::SessionTablesActorStats);
 			BattleActorLogic::ReadActorStats(
 				Runtime, Hero2, ActorStats, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 90), 1, 0);
-			break;
 		}
-		case 9:
+		else if (HeroState == 9)
+		{
 			GameSessionLogic::SetActorState(Runtime, Runtime.Field(Self, FieldId::GameSessionHero), 9, 0);
 			Runtime.SetField(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataRestartAction, 1);
-			break;
-		default:
-			break;
 		}
 	}
 
@@ -1330,16 +1319,12 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 						Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataHitState), 12) !=
 						0)
 			{
-				switch (int(Runtime.At(
-					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0)))
+				const int HeroState = int(Runtime.At(
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataStateHistory), 0));
+
+				if (HeroState == 0 || HeroState == 2 || HeroState == 3 || HeroState == 7 || HeroState == 12 ||
+					HeroState == 17 || HeroState == 19)
 				{
-				case 0:
-				case 2:
-				case 3:
-				case 7:
-				case 12:
-				case 17:
-				case 19:
 					Runtime.SetAt(Runtime.At(Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
 															FieldId::BattleActorActionValues),
 												 0),
@@ -1376,10 +1361,6 @@ void GameSessionLogic::UpdateHeroAction(Engine& Runtime, GameValue Self)
 								Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFrameIndex, 0);
 						}
 					}
-
-					break;
-				default:
-					break;
 				}
 
 				if (IntMath::And(
