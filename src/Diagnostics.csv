@@ -1,0 +1,84 @@
+Key,Text
+MissingControls,Missing controls
+UnknownAction,Unknown action
+ExpectedOneListPerAction,Expected one list per action
+UnknownOrConflictingBinding,Unknown or conflicting binding
+IncompleteControls,Incomplete controls
+LocalappdataUnavailable,LOCALAPPDATA unavailable
+GdiStartupFailed,GDI+ startup failed
+UnableToWritePresentationTiming,Unable to write presentation timing
+UnableToWriteFrameSamples,Unable to write frame samples
+InsufficientPresentationSamples,Insufficient presentation samples
+MissingRecordedCanvas,Missing recorded canvas
+InvalidHdCanvas,Unexpected HD canvas size or filtering
+WindowCreationFailed,Window creation failed
+ProfilingDrawFailed,Profiling draw failed
+UnexpectedOldPauseBinding,Unexpected old pause binding
+PauseBinding,Pause binding
+PauseResumeLeakedAKey,Pause resume leaked a key
+MuteBinding,Mute binding
+PointerLocationAffectedActions,Pointer location affected actions
+KeyboardMapping,Keyboard mapping
+ControllerMapping,Controller mapping
+TriggerChordLeakedAFaceButton,Trigger chord leaked a face button
+MultipleActionsOnOneTriggerHold,Multiple actions on one trigger hold
+CutsceneBindingsLeakedIntoGameplay,Cutscene bindings leaked into gameplay
+LeftShoulderDidNotReturnToDigit7AfterTheCutscene,Left shoulder did not return to digit 7 after the cutscene
+ControllerChord,Controller chord
+JPadrt,"[J, PadRT]"
+ZPadrt,"[Z, PadRT]"
+CustomProfile,Custom profile
+LPadrt,"[L, PadRT]"
+ConflictingBindingAccepted,Conflicting binding accepted
+BadProfileCorruptedTheCurrentMapping,Bad profile corrupted the current mapping
+GameMustFillTheInitialClientArea,Game must fill the initial client area
+ResizeDistortedTheCanvas,Resize distorted the canvas
+UnexpectedShortcut,Unexpected desktop shortcut
+LegacyControlProfileLostDefaults,Legacy control profile lost defaults
+OverwroteCustomSpeedBinding,Overwrote custom speed binding
+PresentationPreferencesOrKeyLatch,Presentation preferences or key latch
+SpeedCycle,Unexpected speed cycle
+IncorrectSpritePositionOrOverlayOrdering,Incorrect sprite position or overlay ordering
+ChangedActionMustResetMotion,Changed action must reset motion
+RecycledActorInheritedMotion,Recycled actor inherited motion
+StationaryActorLostMovingPart,Stationary actor lost moving part
+NewSpriteTransformInheritedMotion,New sprite transform inherited motion
+StoryControlsDidNotActivate,Story controls did not activate
+IntroDidNotEndCleanlyInGameplay,Intro did not end cleanly in gameplay
+MissingMedia,Missing media
+InvalidMediaBounds,Invalid media bounds
+CanvasOrLoopDidNotInitialize,Canvas or loop did not initialize
+RecordRoundtripOrArithmeticFailed,Record roundtrip or arithmetic failed
+BoundsCheckFailed,Bounds check failed
+RasterBoundsFailed,Raster bounds failed
+UnexpectedResource,Unexpected resource
+UnexpectedMidiCoverage,Unexpected MIDI coverage
+GameplayOrOfflineContentCheckFailed,Gameplay or offline content check failed
+TrailingGameTableData,Trailing game table data
+IncompleteGameTable,Incomplete game table
+RepeatedGameExceptions,Repeated game exceptions
+InvalidObjectHandle,Invalid object handle
+RecordNameLength,Record name length
+InvalidSaveFileHeader,Invalid save file header
+InvalidRecordSize,Invalid record size
+TruncatedSave,Truncated save
+UnexpectedFormDuringStartup,Unexpected form during startup
+CouldNotCommitSave,Could not commit save
+InvalidMidiDeltaTime,Invalid MIDI delta time
+ZeroMidiTempo,Zero MIDI tempo
+InvalidMidiStatus,Invalid MIDI status
+InvalidChannelData,Invalid channel data
+MissingEndOfMidiTrack,Missing end of MIDI track
+TruncatedMidiChunk,Truncated MIDI chunk
+InvalidMidiVariableLength,Invalid MIDI variable length
+InvalidMidiHeader,Invalid MIDI header
+UnsupportedMidiFormat,Unsupported MIDI format
+MissingMidiTrack,Missing MIDI track
+InvalidMidiDuration,Invalid MIDI duration
+PausedMidiAdvanced,Paused MIDI advanced
+MidiLoopCount,MIDI loop count
+MidiDidNotStop,MIDI did not stop
+MidiInfiniteLoop,MIDI infinite loop
+TruncatedMidiAccepted,Truncated MIDI accepted
+WindowMode,Unexpected window style or placement
+TrainerFailure,Combat trainer regression

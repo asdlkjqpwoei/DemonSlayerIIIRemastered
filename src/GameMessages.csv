@@ -1,0 +1,331 @@
+Key,Text
+SlayerAppSetupLabel,QQGameUrl
+SlayerAppSetupLabel2,Tj1Ur1
+SlayerAppSetupLabel3,Tj1Ur2
+SlayerAppSetupLabel4,Tj1Ur3
+SlayerAppInitializeLabel,
+GameCanvasDrawBattleHudLabel,倒计时:
+GameCanvasDrawBattleHudLabel2,分
+GameCanvasDrawBattleHudLabel3,秒
+GameCanvasDrawBattleHudLabel4,计时:
+GameCanvasDrawBattleHudLabel5,{Hash} 查看攻略
+GameCanvasDrawBattleHudLabel6,{Star} 随身商店
+GameCanvasDrawBattleHudLabel7,从传送门进入游戏关卡
+GameCanvasFormatTimePartLabel,0
+DataCodecParseHexLabel,Length Not Double Num
+HexCodecSetupLabel,0123456789abcdef
+GameSessionLoadConfigurationLabel,con1_qq_j
+GameCanvasDrawAudioOptionsLabel,背景音乐 : 
+GameCanvasDrawAudioOptionsLabel2,设置选项
+GameCanvasDrawConsumablePromptLabel,X
+GameCanvasDrawConsumablePromptLabel2,确定使用?
+GameCanvasDrawConsumablePromptLabel3,生命回复至
+GameCanvasDrawConsumablePromptLabel4,魔力回复至
+GameCanvasDrawConsumablePromptLabel5,30秒内魔力无限
+GameCanvasDrawConsumablePromptLabel6,生命值已满
+GameCanvasDrawConsumablePromptLabel7,魔力值已满
+GameCanvasDrawConsumablePromptLabel8,当前场景
+GameCanvasDrawConsumablePromptLabel9,无法使用
+GameCanvasDrawEnchantmentPanelLabel,已获
+GameCanvasDrawEnchantmentPanelLabel2,锁定
+GameCanvasDrawEnchantmentPanelLabel3,花费金币:
+GameCanvasDrawEnchantmentPanelLabel4,拥有金币:
+GameCanvasDrawEnchantmentPanelLabel5,条件:
+GameCanvasDrawEnchantmentPanelLabel6,当前攻击力:
+GameCanvasDrawEnchantmentPanelLabel7,当前时间:
+GameCanvasDrawEnchantmentPanelLabel8,当前魔力上限:
+GameCanvasDrawEnchantmentPanelLabel9,尚未击败
+GameCanvasDrawEnchantmentPanelLabel10,当前杀敌数量:
+GameCanvasDrawEnchantmentPanelLabel11,当前角色等级:
+GameCanvasDrawEnchantmentPanelLabel12,时
+GameCanvasDrawEnchantmentPanelLabel13,当前金币量:
+GameCanvasDrawEnchantmentPanelLabel14,请选择一个附魔位置:
+GameCanvasDrawEnchantmentPanelLabel15,攻:
+GameCanvasDrawEnchantmentPanelLabel16,等级:
+GameCanvasDrawEnchantmentPanelLabel17,熟练:
+GameCanvasDrawEnchantmentPanelLabel18,----
+GameCanvasDrawEnchantmentPanelLabel19,未开启
+GameCanvasDrawEnchantmentPanelLabel20,无附魔
+GameCanvasDrawEnchantmentPanelLabel21,{Digit0} 清空附魔
+GameCanvasDrawEnchantmentPanelLabel22,你可以随时去找预
+GameCanvasDrawEnchantmentPanelLabel23,言师来给武器附魔
+GameCanvasDrawEnchantmentPanelLabel24,您对当前武器附加了
+GameCanvasDrawEnchantmentPanelLabel25,确定花费
+GameCanvasDrawEnchantmentPanelLabel26,？
+GameCanvasDrawEnchantmentPanelLabel27,武器会失去所有
+GameCanvasDrawEnchantmentPanelLabel28,的附魔，确定吗？
+GameCanvasDrawEnchantmentPanelLabel29,附魔成功！
+GameCanvasDrawEnchantmentPanelLabel30,金钱不足！
+GameCanvasDrawEnchantmentPanelLabel31,清空成功！
+GameCanvasDrawEnchantmentPanelLabel32,该位置已有附魔！
+GameCanvasDrawEnchantmentPanelLabel33,武器等级不足！
+GameCanvasDrawEnchantmentPanelLabel34,附魔未开启！
+GameCanvasDrawEquipmentOptionsLabel,附魔:
+GameCanvasDrawEquipmentOptionsLabel2,(你现在的武器攻击:
+GameCanvasDrawEquipmentOptionsLabel3,选项 
+GameCanvasDrawEquipmentOptionsLabel4, · 离线领取
+GameCanvasDrawEquipmentOptionsLabel5,本游戏最强的武器!
+GameCanvasDrawEquipmentOptionsLabel6,这把强大的武器!
+GameCanvasDrawEquipmentOptionsLabel7, · 免费领取
+GameCanvasDrawEquipmentOptionsLabel8,免费确认 
+GameCanvasDrawEquipmentOptionsLabel9, 次
+GameCanvasDrawEquipmentOptionsLabel10,领取中...
+GameCanvasDrawEquipmentOptionsLabel11,领取成功
+GameCanvasDrawEquipmentOptionsLabel12,领取失败
+GameCanvasDrawEquipmentOptionsLabel13,条信息
+GameCanvasDrawEquipmentOptionsLabel14,确认领取？
+GameCanvasDrawItemPanelLabel,    
+GameCanvasDrawItemPanelLabel2,请选择购买数量:
+GameCanvasDrawItemPanelLabel3,共总花费:
+GameCanvasDrawItemPanelLabel4,已经持有:
+GameCanvasDrawItemPanelLabel5,价格
+GameCanvasDrawItemPanelLabel6,现有:
+GameCanvasDrawItemPanelLabel7,基础攻击
+GameCanvasDrawItemPanelLabel8,，
+GameCanvasDrawItemPanelLabel9,想把所有道具的数#n量上限升至999吗？
+GameCanvasDrawItemPanelLabel10,您等级即将达到上#n限，提升上限吗？
+GameCanvasDrawItemPanelLabel11,{Digit0} 购买金币
+GameCanvasDrawItemPanelLabel12,您购买了
+GameCanvasDrawItemPanelLabel13,个:
+GameCanvasDrawItemPanelLabel14,总价格:
+GameCanvasDrawItemPanelLabel15,确定购买吗?
+GameCanvasDrawItemPanelLabel16,金钱不足
+GameCanvasDrawItemPanelLabel17,携带已达上限
+GameCanvasDrawItemPanelLabel18,已自动使用
+GameCanvasDrawItemPanelLabel19,功能已开启
+GameCanvasDrawPlayTimeRewardsLabel,你的总游戏时间为:
+GameCanvasDrawPlayTimeRewardsLabel2,:
+GameCanvasDrawPlayTimeRewardsLabel3,时间达到3小时可获:
+GameCanvasDrawPlayTimeRewardsLabel4,究级经验附魔
+GameCanvasDrawPlayTimeRewardsLabel5,杀敌总量:
+GameCanvasDrawPlayTimeRewardsLabel6,数量达到1000可获：
+GameCanvasDrawPlayTimeRewardsLabel7,高级吸血附魔
+GameCanvasDrawPlayTimeRewardsLabel8,数量达到2000可获：
+GameCanvasDrawPlayTimeRewardsLabel9,究级吸血附魔
+GameCanvasDrawPlayTimeRewardsLabel10,总解锁度:
+GameCanvasDrawPlayTimeRewardsLabel11,%
+GameCanvasDrawPlayTimeRewardsLabel12, 已解锁
+GameCanvasDrawPlayTimeRewardsLabel13,总探索度:
+GameCanvasDrawPlayTimeRewardsLabel14, 
+GameCanvasDrawPlayTimeRewardsLabel15,总收集度:
+GameCanvasDrawPlayTimeRewardsLabel16,详细收集情况请翻页
+GameCanvasDrawPlayTimeRewardsLabel17,至附魔分页查看。
+GameCanvasDrawPlayTimeRewardsLabel18,血池蛇妖击杀
+GameCanvasDrawPlayTimeRewardsLabel19,最快时间: 
+GameCanvasDrawPlayTimeRewardsLabel20,击杀时间达到30秒可获:
+GameCanvasDrawPlayTimeRewardsLabel21,究级幸运附魔
+GameCanvasDrawPlayTimeRewardsLabel22,魔界死神击杀
+GameCanvasDrawPlayTimeRewardsLabel23,究级防御附魔
+GameCanvasDrawPlayTimeRewardsLabel24,魔鬼伯爵击杀
+GameCanvasDrawPlayTimeRewardsLabel25,究级魔击附魔
+GameCanvasDrawPlayTimeRewardsLabel26,地狱使者击杀
+GameCanvasDrawPlayTimeRewardsLabel27,究级攻击附魔
+GameCanvasDrawSellDialogLabel,请选择出售数量:
+GameCanvasDrawSellDialogLabel2,共总价格:
+GameCanvasDrawSellDialogLabel3,当前持有:
+GameCanvasDrawSellDialogLabel4,您出售了
+GameCanvasDrawSellDialogLabel5,确定出售吗?
+GameCanvasDrawSellDialogLabel6,出售成功
+GameCanvasDrawSellDialogLabel7,装备中
+GameCanvasDrawSellDialogLabel8,无法出售
+GameCanvasDrawUnlockConditionsLabel,已经达成使用条件。
+GameCanvasDrawUnlockConditionsLabel2,当前时间: 
+GameCanvasDrawWeaponDetailsLabel,装备成功
+GameCanvasDrawWeaponDetailsLabel2,已装备
+GameCanvasDrawBossListLabel,头目一：蛇怪
+GameCanvasDrawBossListLabel2,头目二：死神
+GameCanvasDrawBossListLabel3,头目三：魔术师
+GameCanvasDrawBossListLabel4,头目四：伯爵
+GameCanvasDrawBossListLabel5,请选择查看的头目
+GameCanvasDrawBossListLabel6,{Up}/{Down} 选择   {Accept} 查看
+GameCanvasDrawBossRoomGuideLabel,头目房间:蛇怪
+GameCanvasDrawBossRoomGuideLabel2,推荐等级:12
+GameCanvasDrawBossRoomGuideLabel3,基础攻击:48~72
+GameCanvasDrawBossRoomGuideLabel4,头目房间:守门人
+GameCanvasDrawBossRoomGuideLabel5,推荐等级:25
+GameCanvasDrawBossRoomGuideLabel6,基础攻击:96~144
+GameCanvasDrawBossRoomGuideLabel7,头目房间:魔术师
+GameCanvasDrawBossRoomGuideLabel8,推荐等级:31
+GameCanvasDrawBossRoomGuideLabel9,基础攻击:160~240
+GameCanvasDrawBossRoomGuideLabel10,头目房间:伯爵
+GameCanvasDrawBossRoomGuideLabel11,推荐等级:37
+GameCanvasDrawBossRoomGuideLabel12,基础攻击:192~288
+GameCanvasDrawBossRoomGuideLabel13,头目房间:血池蛇怪
+GameCanvasDrawBossRoomGuideLabel14,推荐等级:50
+GameCanvasDrawBossRoomGuideLabel15,基础攻击:240~360
+GameCanvasDrawBossRoomGuideLabel16,头目房间:魔界死神
+GameCanvasDrawBossRoomGuideLabel17,推荐等级:57
+GameCanvasDrawBossRoomGuideLabel18,基础攻击:288~432
+GameCanvasDrawBossRoomGuideLabel19,头目房间:魔鬼伯爵
+GameCanvasDrawBossRoomGuideLabel20,推荐等级:65
+GameCanvasDrawBossRoomGuideLabel21,头目房间:地狱使者
+GameCanvasDrawBossRoomGuideLabel22,推荐等级:90
+GameCanvasDrawBossRoomGuideLabel23,头目掉落:
+GameCanvasDrawBossRoomGuideLabel24,魔法：
+GameCanvasDrawControlHelpLabel,{Left} / {Right}  左右跑动
+GameCanvasDrawControlHelpLabel2,{Attack}  武器攻击
+GameCanvasDrawControlHelpLabel3,攻击时按反向键 {Left} / {Right} 闪避
+GameCanvasDrawControlHelpLabel4,{Up}  向上跳跃
+GameCanvasDrawControlHelpLabel5,{Digit1} / {Digit3}  左右斜跳
+GameCanvasDrawControlHelpLabel6,空中再按 {Digit1} / {Up} / {Digit3} 可二段跳
+GameCanvasDrawControlHelpLabel7,{Digit9}  使用魔法
+GameCanvasDrawControlHelpLabel8,{Down}  下蹲
+GameCanvasDrawControlHelpLabel9,连按两次 {Down} 可下跳
+GameCanvasDrawControlHelpLabel10,{Digit0}  查看地图
+GameCanvasDrawControlHelpLabel11,笼罩城堡的浓雾掩盖了多少不为人知的真相。异域小岛上究竟发生了什么骇人听闻的故事。蛇怪，死神，地狱使者。这些传说中的妖魔鬼怪为什么会出现。想要追寻这一切的真相，就和我们的主人公蒙塔诺一起拿起武器战斗吧。
+WindowTitle,斩妖伏魔录3
+GameCanvasDrawCreditsLabel,发行商：腾讯
+GameCanvasDrawCreditsLabel2,客服电话：
+GameCanvasDrawCreditsLabel3,0755-83765566
+GameCanvasDrawCreditsLabel4,客服EMAIL:
+GameCanvasDrawCreditsLabel5,service@tencent.com
+GameCanvasDrawCreditsLabel6,公司网站:
+GameCanvasDrawCreditsLabel7,内容提供商
+GameCanvasDrawCreditsLabel8,北京华娱无线
+GameCanvasDrawEndingLabel,恭喜您通关，地狱使者
+GameCanvasDrawEndingLabel2,为何而来，艾米利亚究
+GameCanvasDrawEndingLabel3,竟在哪，这一切的谜团
+GameCanvasDrawEndingLabel4,终会被解开，欲知后事
+GameCanvasDrawEndingLabel5,如何，请继续关注华娱
+GameCanvasDrawEndingLabel6,无线《斩妖伏魔录4》。
+GameCanvasDrawEndingLabel7,{FastForward} 快进    {Skip} 跳过
+GameCanvasDrawExplorationMapLabel,{Digit0} 查看小地图
+GameCanvasDrawExplorationMapLabel2,BOSS
+GameCanvasDrawExplorationMapLabel3,存档
+GameCanvasDrawExplorationMapLabel4,传送
+GameCanvasDrawExplorationMapLabel5,当前探索度:
+GameCanvasDrawGameOverLabel,游戏结束
+GameCanvasDrawGameOverLabel2,是否继续?
+GameCanvasDrawGameOverLabel3,是否使用
+GameCanvasDrawGameOverLabel4,复活药剂？
+GameCanvasDrawOverwritePromptLabel,新游戏会清除旧存档
+GameCanvasDrawOverwritePromptLabel2,是否确定?
+GameCanvasDrawOverwritePromptLabel3,是
+GameCanvasDrawOverwritePromptLabel4,否
+GameCanvasDrawPauseMenuLabel,地图
+GameCanvasDrawPauseMenuLabel2,攻略
+GameCanvasDrawPauseMenuLabel3,随身商店
+GameCanvasDrawPauseMenuLabel4,继续游戏
+GameCanvasDrawPauseMenuLabel5,查看帮助
+GameCanvasDrawPauseMenuLabel6,游戏设置
+GameCanvasDrawPauseMenuLabel7,回主菜单
+GameCanvasDrawPauseMenuLabel8,此功能未开启
+GameCanvasDrawPauseMenuLabel9,需要正版激活
+GameCanvasDrawScoreDialogLabel,免费上传(不含通信费)
+GameCanvasDrawScoreDialogLabel2,QQ游戏积分，挑战QQ手
+GameCanvasDrawScoreDialogLabel3,游PK台，PK英雄榜，
+GameCanvasDrawScoreDialogLabel4,赢取大奖！
+GameCanvasDrawScoreDialogLabel5,QQ游戏积分
+GameCanvasDrawScoreDialogLabel6,累计最高分:
+GameCanvasDrawScoreDialogLabel7,QQ游戏积分:
+GameCanvasDrawScoreDialogLabel8,免费上传
+GameCanvasDrawScoreDialogLabel9,返回游戏
+GameCanvasDrawScoreDialogLabel10,登陆
+GameCanvasDrawScoreDialogLabel11,取消
+GameCanvasDrawScoreDialogLabel12,可登陆QQ手游PK台
+GameCanvasDrawScoreDialogLabel13,查看QQ游戏积分排名。
+GameCanvasDrawScoreDialogLabel14,QQ手游PK台
+GameCanvasDrawScoreDialogLabel15,积分说明：
+GameCanvasDrawScoreDialogLabel16,关卡解锁度得分：
+GameCanvasDrawScoreDialogLabel17,30x关卡解锁度
+GameCanvasDrawScoreDialogLabel18,武器收集度得分：
+GameCanvasDrawScoreDialogLabel19,30x武器收集度
+GameCanvasDrawScoreDialogLabel20,附魔收集度得分：
+GameCanvasDrawScoreDialogLabel21,40x附魔收集度
+GameCanvasDrawScoreDialogLabel22,不足一分时舍掉
+GameCanvasDrawScoreDialogLabel23,总分100分。赶快行动，
+GameCanvasDrawScoreDialogLabel24,上传积分，赢取大奖！
+GameCanvasDrawScoreDialogLabel25,游戏分数与QQ积
+GameCanvasDrawScoreDialogLabel26,分兑换比例为1:1
+GameCanvasDrawScoreDialogLabel27,返回
+GameCanvasDrawScoreDialogLabel28,积分兑换规则
+GameCanvasDrawScoreDialogLabel29,上传积分
+GameCanvasDrawScoreDialogLabel30,请输入您的QQ号参与QQ
+GameCanvasDrawScoreDialogLabel31,游戏积分榜排名。
+GameCanvasDrawScoreDialogLabel32,QQ号:
+GameCanvasDrawScoreDialogLabel33,{Star} 退格
+GameCanvasDrawScoreDialogLabel34,确定
+GameCanvasDrawScoreDialogLabel35,恭喜您
+GameCanvasDrawScoreDialogLabel36,积分已成功上传!
+GameCanvasDrawScoreDialogLabel37,积分上传失败!
+GameCanvasDrawScoreDialogLabel38,{Back} 返回
+GameCanvasDrawScoreDialogLabel39,<<                                    >>
+GameCanvasDrawScoreDialogLabel40,<<                                  >>
+GameCanvasDrawTrainingAreasLabel,练级区拥有5倍经验！
+GameCanvasDrawTrainingAreasLabel2,适合15~30等级
+GameCanvasDrawTrainingAreasLabel3,适合45~60等级
+GameCanvasDrawTrainingAreasLabel4,适合70~90等级
+GameCanvasDrawTrainingAreasLabel5,每次进入可以拥有
+GameCanvasDrawTrainingAreasLabel6,5分钟的练级时间
+GameCanvasDrawTrainingAreasLabel7,需要花费：
+GameCanvasDrawTrainingAreasLabel8,是否马上进入？
+GameCanvasDrawTrainingAreasLabel9,获得新武器:
+GameCanvasDrawTrainingAreasLabel10,","
+GameCanvasDrawTrainingAreasLabel11,满级攻击力:
+GameCanvasDrawTrainingAreasLabel12,是否马上装备？
+DrawingContextCharacterWidthLabel,字
+GameAudioClosePlayerLabel,javax.microedition.media.Player
+GameAudioHasClassLabel,XMessage
+GameAudioHasClassLabel2,XConnection
+GameAudioInitializeLabel,media_state
+GameAudioStartPlayerLabel,javax.microedition.media.control.VolumeControl
+ProgressDataSetupLabel,zhan3_N73_sms
+ProgressDataSetupLabel2,zhanyao3_rms
+GameSessionLoadRoleImagesLabel,_
+GameSessionPaintLabel,级
+GameSessionPaintLabel2,生命:
+GameSessionPaintLabel3,魔力:
+GameSessionPaintLabel4,攻击力:
+GameSessionPaintLabel5,+
+GameSessionPaintLabel6,防御力:
+GameSessionPaintLabel7,经验值:
+GameSessionPaintLabel8,{Attack}键武器伤害:
+GameSessionPaintLabel9,{Digit9}键魔法伤害:
+GameSessionPaintLabel10,存储中……
+GameSessionPaintLabel11,存储成功
+GameSessionPaintLabel12,生命魔力全满
+GameSessionPaintLabel13,击杀时间:
+GameSessionPaintLabel14,记录更新!
+GameSessionPaintLabel15,角色等级提升！
+GameSessionPaintLabel16,-->#2
+GameSessionPaintLabel17,#n#0生命:
+GameSessionPaintLabel18,#n#0魔力:
+GameSessionPaintLabel19,#n#0攻击:
+GameSessionPaintLabel20,#n#0防御:
+GameSessionPaintLabel21,武器等级提升！
+GameSessionPaintLabel22,#1(满级)
+GameSessionPaintLabel23,恭喜！您获得一次武器附魔机会！只有武器升级才可附魔。
+GameSessionPaintLabel24,暂停
+GameSessionPaintLabel25,是否开启声音?
+GameSessionPaintLabel26,{Accept} 开启      {Back} 关闭
+GameSessionHandleScoreInputLabel,1
+GameSessionHandleScoreInputLabel2,2
+GameSessionHandleScoreInputLabel3,3
+GameSessionHandleScoreInputLabel4,4
+GameSessionHandleScoreInputLabel5,5
+GameSessionHandleScoreInputLabel6,6
+GameSessionHandleScoreInputLabel7,7
+GameSessionHandleScoreInputLabel8,8
+GameSessionHandleScoreInputLabel9,9
+GameSessionLoadObjectTablesLabel,"""mapReset();""map is NULL!"
+SessionResourcesSetupLabel,地狱使者弗罗萨悲鸣的喊声响彻整个塞浦路斯岛……随之而来的是乌云散去，晴空万里。曾经如恶魔巢穴一般的城堡也恢复的平静的气息……蒙塔诺·塞浦路斯的身影充满了孤独与寂寞：艾米利亚……你究竟去了哪里？
+DialogueHint,{Accept} 继续
+NarrationHint,{FastForward} 继续 / 长按快进    {Skip} 跳过
+HintAccept,{Accept}
+HintAttack,{Attack} 武器攻击
+HintBack,{Back}
+HintCast,{Digit9} 使用魔法
+HintCrouch,{Down} 下蹲
+HintDodge,攻击时按反向键 {Left} / {Right} 闪避
+HintDoubleJump,空中再按 {Digit1} / {Up} / {Digit3}
+HintDown,{Down}
+HintInteract,{Attack} 互动
+HintJump,{Digit1} / {Up} / {Digit3} 跳跃
+HintLeft,{Left}
+HintMap,{Digit0} 查看地图
+HintRight,{Right}
+HintUp,{Up}
+HintHudBoth,{Hash} 攻略    {Star} 商店
+HintHelpMenu,{Confirm} 暂停菜单    {Back} 装备
+HintHelpStory,{FastForward} 快进    {Skip} 跳过
+HintHelpConfirm,{Accept} 确认    {Back} 返回

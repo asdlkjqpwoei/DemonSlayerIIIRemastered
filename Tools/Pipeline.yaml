@@ -1,0 +1,30 @@
+ConfigurePreset: vs2026
+CppStandard: 20
+SourceRoots:
+- src
+- Game
+ExcludeRoots: []
+VisualStudioEntry: build/DemonSlayerIII.slnx
+Configurations:
+  Debug:
+    BuildPreset: debug
+    TestPreset: debug
+  Release:
+    BuildPreset: release
+    TestPreset: release
+RequiredCTest:
+- NativeRuntime
+- OfflineGame
+- StoryControls
+- ModernRendering
+- DesktopMenus
+- CombatAndTrainer
+- TextAndControlHints
+Package: Manifest
+Name: DemonSlayerIII
+SchemaVersion: 1
+OutputRoot: bin
+RequiredFiles:
+- DemonSlayerIII.exe
+RuntimeGlobs: []
+NativeApp: bin/{config}/DemonSlayerIII.exe

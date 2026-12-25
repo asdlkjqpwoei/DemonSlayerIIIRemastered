@@ -1,0 +1,7 @@
+# 每行依次为当前值、允许的最小值、允许的最大值。修改第一项后重新生成。
+AdvancedEventCount: [2000, 1, 999999]
+EnergyPerLevel: [10, 0, 32767]
+ExperienceBase: [50, 1, 30000]
+ExperienceQuadratic: [12, 1, 200]
+FirstEventCount: [1000, 1, 999999]
+HealthPerLevel: [20, 0, 32767]

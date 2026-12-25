@@ -1,0 +1,57 @@
+{
+	"version": 6,
+	"configurePresets": [
+		{
+			"name": "vs2026",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"toolset": "v145",
+			"binaryDir": "${sourceDir}/build",
+			"cacheVariables": {
+				"CMAKE_VS_NUGET_PACKAGE_RESTORE": "OFF"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "release",
+			"configurePreset": "vs2026",
+			"configuration": "Release",
+			"resolvePackageReferences": "off",
+			"jobs": 2
+		},
+		{
+			"name": "debug",
+			"configurePreset": "vs2026",
+			"configuration": "Debug",
+			"resolvePackageReferences": "off",
+			"jobs": 2
+		}
+	],
+	"testPresets": [
+		{
+			"name": "release",
+			"configurePreset": "vs2026",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true,
+				"outputJUnitFile": "${sourceDir}/build/Test-Release.xml"
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "debug",
+			"configurePreset": "vs2026",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true,
+				"outputJUnitFile": "${sourceDir}/build/Test-Debug.xml"
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		}
+	]
+}

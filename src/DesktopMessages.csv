@@ -1,0 +1,36 @@
+Key,Text
+WindowTitle,斩妖伏魔录3
+InterfaceFont,Microsoft YaHei UI
+DesktopNotice,Controls.yaml 无法读取或配置有误，本次使用默认按键。
+DesktopNotice2,无法播放 MIDI，请检查曲目数据和系统软件合成器。
+DesktopNotice3,游戏遇到异常，请查看存档目录的 Runtime.log。
+DesktopNotice4,Display.yaml 格式有误，使用默认倍速。
+DesktopNotice5,Display.yaml 配置项有误，使用默认倍速。
+DesktopNotice6,Display.yaml 倍速无效，使用默认倍速。
+PauseTitle,游戏已暂停
+ResumeHint,确认或返回可继续
+PauseShortcuts,1 倍速    2 修改器
+DesktopNotice7,无法保存 Display.yaml，本次倍速设置仍然生效。
+EnhancedMode,  ·  高清 60 Hz
+Muted,  ·  静音
+EngineNotice,Missing 
+GraphicsNotice,Invalid image
+GraphicsNotice2,PNG decode failed
+GraphicsNotice3,PNG read failed
+FallbackFont,宋体
+LibraryNotice,Handled 
+LibraryNotice2,Error
+LibraryNotice3,Failed
+TrainerTitle,战斗修改器
+TrainerSubtitle,仅本次运行有效
+TrainerKill,一击必杀
+TrainerDefense,无敌
+TrainerRun,移动速度
+TrainerAttack,武器攻速
+TrainerOn,开启
+TrainerOff,关闭
+TrainerReset,恢复默认
+TrainerClose,返回游戏
+TrainerHint,上下选择    左右调整    Esc 返回
+TrainerBadge,  ·  修改器
+TrainerShortcut,  ·  2 修改器

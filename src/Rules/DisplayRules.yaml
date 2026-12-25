@@ -1,0 +1,5 @@
+# 每行依次为当前值、允许的最小值、允许的最大值。修改第一项后重新生成。
+DoubleSpeedPercent: [200, 10, 400]
+FastSpeedPercent: [150, 10, 400]
+ModerateSpeedPercent: [125, 10, 400]
+NormalSpeedPercent: [100, 10, 400]

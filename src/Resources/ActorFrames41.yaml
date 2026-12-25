@@ -1,0 +1,9 @@
+# ActorFrames41 | 数值按字段顺序排列，行号和列数与资源格式一致。
+FrameRow0: [0, 38, 0, 30, 22]
+FrameRow1: [0, 38, 22, 42, 32]
+PartsRow0Row0: [0, -8, -53, 0]
+PartsRow0Row1: [1, -25, -32, 0]
+PoseBoundsRow0: [0, 0, 0, 0]
+AttackBoundsRow0: [0, 0, 0, 0]
+AnimationRow0Row0: [1, 0]
+AnimationRow0Row1: [0]

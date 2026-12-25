@@ -1,0 +1,4 @@
+MaximumEffectTravel: [64, 1, 240]
+MaximumPartTravel: [6, 0, 24]
+MaximumSpriteTravel: [24, 1, 240]
+TextureCacheMiB: [48, 4, 256]
