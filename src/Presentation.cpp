@@ -289,6 +289,21 @@ void Presentation::Track(const SpriteAnchor& Anchor, const BrushState& Clip, Spr
 	}
 
 	const TrackId Key{Anchor.Actor, Anchor.Widget};
+
+	// An attachment shares its owner's translation, but keeps its own animation out of pose blending.
+	if (Motion == SpriteMotion::Attachment)
+	{
+		const std::map<TrackId, SpritePose>::const_iterator Owner = Current.find(Key);
+
+		if (Owner != Current.end() && Owner->second.Continuous)
+		{
+			DeltaX = Owner->second.DeltaX;
+			DeltaY = Owner->second.DeltaY;
+		}
+
+		return;
+	}
+
 	Actor = &Current[Key];
 	Actor->Origin = Anchor;
 	Actor->Articulated = !Anchor.Widget && Motion == SpriteMotion::Articulated;
@@ -311,14 +326,22 @@ void Presentation::Track(const SpriteAnchor& Anchor, const BrushState& Clip, Spr
 		DY = int64_t(std::remainder(double(DY), 260.0));
 	}
 
-	const int Limit = Motion == SpriteMotion::Effect ? Rendering::MaximumEffectTravel : SpriteAnchor::MaxTravel;
+	// Jump paths travel up to 50 pixels per tick and the camera can scroll 40.
+	// Preserve the hero's position through takeoff, turns and landing, even across a pose change.
+	const bool Hero = Motion == SpriteMotion::Hero && Previous.Motion == SpriteMotion::Hero;
+	const bool Stage = Hero || Motion == SpriteMotion::Scenery || Motion == SpriteMotion::Rigid;
+	const int Limit = Motion == SpriteMotion::Effect ? Rendering::MaximumEffectTravel
+		: Stage                                      ? Rendering::MaximumStageTravel
+													 : SpriteAnchor::MaxTravel;
+	const bool SamePose = Previous.Action == Anchor.Action && Previous.Facing == Anchor.Facing;
 
-	if (Previous.Action == Anchor.Action && Previous.Facing == Anchor.Facing && std::abs(DX) <= Limit &&
-		std::abs(DY) <= Limit)
+	if ((Hero || SamePose) && std::abs(DX) <= Limit && std::abs(DY) <= Limit)
 	{
 		Actor->Continuous = true;
 		DeltaX = int(DX) * Magnification;
 		DeltaY = int(DY) * Magnification;
+		Actor->DeltaX = DeltaX;
+		Actor->DeltaY = DeltaY;
 	}
 }
 

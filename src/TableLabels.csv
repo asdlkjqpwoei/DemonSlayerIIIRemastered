@@ -3,22 +3,22 @@ GameAudioMediaTypesRow0,audio/x-tone-seq
 GameAudioMediaTypesRow1,audio/midi
 GameAudioMediaTypesRow2,audio/x-wav
 SessionResourcesMenuTextRow0Row0Row0Row0,{Attack} 武器攻击#n连续按 {Attack} 可#1连续攻击#0
-SessionResourcesMenuTextRow0Row0Row1Row0,{Digit9} 使用魔法#n按住 {Digit9} 可#1持续施放#0
+SessionResourcesMenuTextRow0Row0Row1Row0,{Magic} 使用魔法#n按住 {Magic} 可#1持续施放#0
 SessionResourcesMenuTextRow0Row0Row2Row0,用 {Attack} 攻击时#n按#1反方向#0可闪避#n向右攻击按 {Left}，向左按 {Right}
-SessionResourcesMenuTextRow0Row0Row3Row0,{Digit0} 查看小地图#n可以查看关卡信息
-SessionResourcesMenuTextRow0Row0Row4Row0,{Digit1} 左斜跳#n{Up} 向上跳跃#n{Digit3} 右斜跳
-SessionResourcesMenuTextRow0Row0Row5Row0,在空中再次按跳跃键#n{Digit1} / {Up} / {Digit3} 可二段跳
+SessionResourcesMenuTextRow0Row0Row3Row0,{ViewMap} 查看小地图#n可以查看关卡信息
+SessionResourcesMenuTextRow0Row0Row4Row0,{JumpLeft} 左斜跳#n{Up} 向上跳跃#n{JumpRight} 右斜跳
+SessionResourcesMenuTextRow0Row0Row5Row0,在空中再次按跳跃键#n{JumpLeft} / {Up} / {JumpRight} 可二段跳
 SessionResourcesMenuTextRow0Row0Row6Row0,{Down} 下蹲#n下蹲可#1躲避#0部分攻击#n#1连按两次#0 {Down} 可向下跳跃
 SessionResourcesMenuTextRow0Row0Row7Row0,处于#1水下#0环境之中：#n跑动#1速度#0会变慢#n跳跃#1高度#0会增加
 SessionResourcesMenuTextRow0Row0Row8Row0,处于#1水下#0环境之中：#n可以#1无限#0连续跳跃
 SessionResourcesMenuTextRow0Row0Row9Row0,必须杀死弗罗萨之眼#n才能#1离开#0当前区域
 SessionResourcesMenuTextRow0Row0Row10Row0,弗罗萨之眼会#1不断召唤#0新的魔物速杀弗罗萨之眼吧！
 SessionResourcesMenuTextRow0Row0Row11Row0,{Attack} 武器攻击
-SessionResourcesMenuTextRow0Row0Row12Row0,{Digit9} 使用魔法
+SessionResourcesMenuTextRow0Row0Row12Row0,{Magic} 使用魔法
 SessionResourcesMenuTextRow0Row0Row13Row0,攻击时按反向键 {Left} / {Right} 闪避
-SessionResourcesMenuTextRow0Row0Row14Row0,{Digit0} 查看地图
-SessionResourcesMenuTextRow0Row0Row15Row0,{Digit1} / {Up} / {Digit3} 跳跃
-SessionResourcesMenuTextRow0Row0Row16Row0,空中再按 {Digit1} / {Up} / {Digit3} 可二段跳
+SessionResourcesMenuTextRow0Row0Row14Row0,{ViewMap} 查看地图
+SessionResourcesMenuTextRow0Row0Row15Row0,{JumpLeft} / {Up} / {JumpRight} 跳跃
+SessionResourcesMenuTextRow0Row0Row16Row0,空中再按 {JumpLeft} / {Up} / {JumpRight} 可二段跳
 SessionResourcesMenuTextRow0Row0Row17Row0,{Down} 下蹲
 SessionResourcesMenuTextRow0Row0Row18Row0,水中：跑得慢跳得高
 SessionResourcesMenuTextRow0Row0Row19Row0,水中：无限连续跳跃
@@ -70,7 +70,7 @@ SessionResourcesMenuTextRow0Row0Row64Row0,#1附魔收集度#0达到75%，关卡�
 SessionResourcesMenuTextRow0Row0Row65Row0,完成【#1最终章：恶魔城顶#0】，关卡【#1头目：地狱使者#0】解锁条件达成！
 SessionResourcesMenuTextRow0Row0Row66Row0,武器已达数量上限，丢弃一些吧。
 SessionResourcesMenuTextRow0Row0Row67Row0,该头目掉落的武器，能解锁下一关卡的传送门。
-SessionResourcesMenuTextRow0Row0Row68Row0,金钱不足！练级关能帮你超快速提升等级！
+SessionResourcesMenuTextRow0Row0Row68Row0,金币不足。
 SessionResourcesMenuTextRow0Row0Row69Row0,小提示：#n蛇怪头顶有一颗召唤#n符那是它的#1弱点
 SessionResourcesMenuTextRow0Row0Row70Row0,小提示：#n浮游雷爆炸和冰魔法#n对死神的伤害#1很可观
 SessionResourcesMenuTextRow0Row0Row71Row0,小提示：#n魔术师的大牌#1可以打回去#0对他造成#1伤害
@@ -165,7 +165,7 @@ SessionResourcesMenuTextRow1Row0Row4Row25,冰雪女王
 SessionResourcesMenuTextRow1Row0Row4Row26,混沌审判者
 SessionResourcesMenuTextRow1Row0Row4Row27,纳希尔圣剑
 SessionResourcesMenuTextRow1Row0Row4Row28,等级上限
-SessionResourcesMenuTextRow1Row0Row5Row0,特殊功能：按 {Star} 可开启#1随身商店#0
+SessionResourcesMenuTextRow1Row0Row5Row0,特殊功能：按 {Shop} 可开启#1随身商店#0
 SessionResourcesMenuTextRow1Row0Row5Row1,特殊功能：商店内所有商品#1价格永久减半#0
 SessionResourcesMenuTextRow1Row0Row5Row2,特殊功能：所有道具的携带#1数量上限#0增至999
 SessionResourcesMenuTextRow1Row0Row5Row3,角色等级直接提升1#n购买后会自动使用
@@ -215,9 +215,9 @@ SessionResourcesMenuTextRow1Row0Row6Row17,究级幸运
 SessionResourcesMenuTextRow1Row0Row7Row0,{Attack} 武器伤害提高30%。
 SessionResourcesMenuTextRow1Row0Row7Row1,{Attack} 武器伤害提高50%。
 SessionResourcesMenuTextRow1Row0Row7Row2,{Attack} 武器伤害提高100%。
-SessionResourcesMenuTextRow1Row0Row7Row3,{Digit9} 魔法伤害提高30%。
-SessionResourcesMenuTextRow1Row0Row7Row4,{Digit9} 魔法伤害提高50%。
-SessionResourcesMenuTextRow1Row0Row7Row5,{Digit9} 魔法伤害提高100%。
+SessionResourcesMenuTextRow1Row0Row7Row3,{Magic} 魔法伤害提高30%。
+SessionResourcesMenuTextRow1Row0Row7Row4,{Magic} 魔法伤害提高50%。
+SessionResourcesMenuTextRow1Row0Row7Row5,{Magic} 魔法伤害提高100%。
 SessionResourcesMenuTextRow1Row0Row7Row6,增加防御力10%，可以降低敌人造成伤害。
 SessionResourcesMenuTextRow1Row0Row7Row7,增加防御力30%，可以有效降低敌人造成伤害。
 SessionResourcesMenuTextRow1Row0Row7Row8,增加防御力50%，可以大量降低敌人造成伤害。
@@ -240,7 +240,6 @@ SessionResourcesMenuTextRow1Row0Row8Row6,击杀血池蛇怪
 SessionResourcesMenuTextRow1Row0Row8Row7,击杀魔界死神
 SessionResourcesMenuTextRow1Row0Row8Row8,击杀魔鬼伯爵
 SessionResourcesMenuTextRow1Row0Row8Row9,击杀地狱使者
-SessionResourcesMenuTextRow1Row0Row8Row10,QQ积分
 SessionResourcesMenuTextRow1Row0Row9Row0,等级达到1
 SessionResourcesMenuTextRow1Row0Row9Row1,攻击力达到500
 SessionResourcesMenuTextRow1Row0Row9Row2,30秒击杀地狱使者
@@ -929,10 +928,10 @@ SessionResourcesMenuTextRow8Row4Row2Row0,0
 SessionResourcesMenuTextRow8Row4Row2Row1,无论世事变迁！即便海枯石烂！我永远不会忘记你我之间的誓言！
 SessionResourcesMenuTextRow8Row4Row3Row0,0
 SessionResourcesMenuTextRow8Row4Row3Row1,事情一结束，我马上就去找你！一定要等着我，艾米利亚！
-SessionResourcesTrainingTextRow0Row0,小提示：小地图提供了很多实用信息，按{Digit0}键查看。
+SessionResourcesTrainingTextRow0Row0,小提示：小地图提供了很多实用信息，按{ViewMap}键查看。
 SessionResourcesTrainingTextRow1Row0,小提示：按住{Attack}键就可以进行连续的武器攻击。
-SessionResourcesTrainingTextRow2Row0,小提示：{Digit1} 左斜跳，{Up} 直跳，{Digit3} 右斜跳。
-SessionResourcesTrainingTextRow3Row0,小提示：按{Digit9}键可以使用魔法攻击，消耗魔力值。
+SessionResourcesTrainingTextRow2Row0,小提示：{JumpLeft} 左斜跳，{Up} 直跳，{JumpRight} 右斜跳。
+SessionResourcesTrainingTextRow3Row0,小提示：按{Magic}键可以使用魔法攻击，消耗魔力值。
 SessionResourcesTrainingTextRow4Row0,小提示：关闭音乐可以有效提高游戏运行速度。
 SessionResourcesTrainingTextRow5Row0,小提示：按{Down}键可以下蹲，能躲避很多攻击。
 SessionResourcesTrainingTextRow6Row0,小提示：角色等级提高，商店出售的道具也会增加。
@@ -940,7 +939,7 @@ SessionResourcesTrainingTextRow7Row0,小提示：双击{Down}键可以向下跳�
 SessionResourcesTrainingTextRow8Row0,小提示：生命值低于30%，系统会自动使用血瓶。
 SessionResourcesTrainingTextRow9Row0,小提示：魔力值低于20%，系统会自动使用魔力剂.
 SessionResourcesTrainingTextRow10Row0,小提示：攻击时按反向键 {Left} / {Right} 闪避。面向右按 {Left}，面向左按 {Right}。
-SessionResourcesTrainingTextRow11Row0,小提示：空中再按 {Digit1} / {Up} / {Digit3} 可二段跳。
+SessionResourcesTrainingTextRow11Row0,小提示：空中再按 {JumpLeft} / {Up} / {JumpRight} 可二段跳。
 SessionResourcesTrainingTextRow12Row0,小提示：武器基础攻击越高，就越值得去提升熟练。
 SessionResourcesTrainingTextRow13Row0,小提示：随时可以使用回城卷轴返回村庄。
 SessionResourcesTrainingTextRow14Row0,小提示：缺钱的时候，就在商店出售一些道具吧。
@@ -955,7 +954,7 @@ SessionResourcesTrainingTextRow22Row0,小提示：装备菜单中的附魔页面
 SessionResourcesTrainingTextRow23Row0,小提示：等级越高的附加魔法，效果会成倍增加！
 SessionResourcesTrainingTextRow24Row0,小提示：武器每次升级都可以获得附加魔法的机会。
 SessionResourcesTrainingTextRow25Row0,小提示：攻击附魔会提升{Attack}键武器攻击造成的伤害。
-SessionResourcesTrainingTextRow26Row0,小提示：魔击附魔会提升{Digit9}键魔法攻击造成的伤害。
+SessionResourcesTrainingTextRow26Row0,小提示：魔击附魔会提升{Magic}键魔法攻击造成的伤害。
 SessionResourcesTrainingTextRow27Row0,小提示：防御附魔增加防御力，能有效降低承受伤害。
 SessionResourcesTrainingTextRow28Row0,小提示：吸血附魔能极大提高生存能力，强烈推荐！
 SessionResourcesTrainingTextRow29Row0,小提示：经验附魔可以让您更迅速的提升等级。

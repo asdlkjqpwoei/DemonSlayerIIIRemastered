@@ -24,7 +24,7 @@ ControllerMapping,Controller mapping
 TriggerChordLeakedAFaceButton,Trigger chord leaked a face button
 MultipleActionsOnOneTriggerHold,Multiple actions on one trigger hold
 CutsceneBindingsLeakedIntoGameplay,Cutscene bindings leaked into gameplay
-LeftShoulderDidNotReturnToDigit7AfterTheCutscene,Left shoulder did not return to digit 7 after the cutscene
+UnexpectedShoulderAction,Story shoulder button triggered a gameplay action
 ControllerChord,Controller chord
 JPadrt,"[J, PadRT]"
 ZPadrt,"[Z, PadRT]"
@@ -83,3 +83,4 @@ MidiInfiniteLoop,MIDI infinite loop
 TruncatedMidiAccepted,Truncated MIDI accepted
 WindowMode,Unexpected window style or placement
 TrainerFailure,Combat trainer regression
+EquipmentSaveLayout,Equipment data would overlap existing checkpoint fields

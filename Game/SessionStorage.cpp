@@ -250,20 +250,9 @@ void GameSessionLogic::ProcessReward(Engine& Runtime, GameValue Self)
 	const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
 	const GameValue Level = Runtime.At(Runtime.Field(Hero, FieldId::BattleActorProgressValues), 0);
 
-	if (RewardIndex == 0 || RewardIndex == 1 || RewardIndex == 2)
+	if (RewardIndex == 0)
 	{
-		GameValue Coins = RewardRules::SmallPurse;
-
-		if (RewardIndex == 1)
-		{
-			Coins =
-				OfflineRequestLogic::RequestState(Runtime) == 0 ? RewardRules::StandardPurse : RewardRules::BonusPurse;
-		}
-		else if (RewardIndex == 2)
-		{
-			Coins = RewardRules::LargePurse;
-		}
-
+		const GameValue Coins = RewardRules::SmallPurse;
 		const GameValue Wallet = Runtime.Field(Hero, FieldId::HeroStatsWallet);
 		Runtime.SetAt(Wallet, 0, IntMath::Add(Runtime.At(Wallet, 0), Coins));
 	}
@@ -555,7 +544,7 @@ void GameSessionLogic::SaveProgress(Engine& Runtime, GameValue Self)
 
 	const int RewardIndex = int(Runtime.Field(Self, FieldId::SessionTablesRewardIndex));
 
-	if (RewardIndex == 0 || RewardIndex == 1 || RewardIndex == 2)
+	if (RewardIndex == 0)
 	{
 		Runtime.SetAt(SaveProgressCells,
 			505,
@@ -627,8 +616,10 @@ void GameSessionLogic::SaveProgress(Engine& Runtime, GameValue Self)
 			Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder)));
 		static_cast<void>(GameSessionLogic::WriteByteRows(
 			Runtime, SaveProgressCells, 22, Runtime.Field(Self, FieldId::SessionTablesUpgradeRows)));
-		static_cast<void>(GameSessionLogic::WriteGroupColumnThree(
-			Runtime, SaveProgressCells, 1714, Runtime.Field(Self, FieldId::SessionTablesEquipmentGroups)));
+		const GameValue Used = GameSessionLogic::WriteGroupColumnThree(
+			Runtime, SaveProgressCells, 1714, Runtime.Field(Self, FieldId::SessionTablesEquipmentGroups));
+		Runtime.WriteEquipmentSave(Self, SaveProgressCells, Used);
+
 		GameValue Index7 = 1638;
 
 		for (GameValue Index8 = 0; Index8 < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataProgressFlags));

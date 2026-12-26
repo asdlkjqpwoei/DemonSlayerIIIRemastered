@@ -1,5 +1,4 @@
 Key,Text
-SlayerAppSetupLabel,QQGameUrl
 SlayerAppSetupLabel2,Tj1Ur1
 SlayerAppSetupLabel3,Tj1Ur2
 SlayerAppSetupLabel4,Tj1Ur3
@@ -8,8 +7,8 @@ GameCanvasDrawBattleHudLabel,倒计时:
 GameCanvasDrawBattleHudLabel2,分
 GameCanvasDrawBattleHudLabel3,秒
 GameCanvasDrawBattleHudLabel4,计时:
-GameCanvasDrawBattleHudLabel5,{Hash} 查看攻略
-GameCanvasDrawBattleHudLabel6,{Star} 随身商店
+GameCanvasDrawBattleHudLabel5,{Guide} 查看攻略
+GameCanvasDrawBattleHudLabel6,{Shop} 随身商店
 GameCanvasDrawBattleHudLabel7,从传送门进入游戏关卡
 GameCanvasFormatTimePartLabel,0
 DataCodecParseHexLabel,Length Not Double Num
@@ -46,7 +45,7 @@ GameCanvasDrawEnchantmentPanelLabel17,熟练:
 GameCanvasDrawEnchantmentPanelLabel18,----
 GameCanvasDrawEnchantmentPanelLabel19,未开启
 GameCanvasDrawEnchantmentPanelLabel20,无附魔
-GameCanvasDrawEnchantmentPanelLabel21,{Digit0} 清空附魔
+GameCanvasDrawEnchantmentPanelLabel21,{ViewMap} 清空附魔
 GameCanvasDrawEnchantmentPanelLabel22,你可以随时去找预
 GameCanvasDrawEnchantmentPanelLabel23,言师来给武器附魔
 GameCanvasDrawEnchantmentPanelLabel24,您对当前武器附加了
@@ -84,7 +83,6 @@ GameCanvasDrawItemPanelLabel7,基础攻击
 GameCanvasDrawItemPanelLabel8,，
 GameCanvasDrawItemPanelLabel9,想把所有道具的数#n量上限升至999吗？
 GameCanvasDrawItemPanelLabel10,您等级即将达到上#n限，提升上限吗？
-GameCanvasDrawItemPanelLabel11,{Digit0} 购买金币
 GameCanvasDrawItemPanelLabel12,您购买了
 GameCanvasDrawItemPanelLabel13,个:
 GameCanvasDrawItemPanelLabel14,总价格:
@@ -166,12 +164,12 @@ GameCanvasDrawControlHelpLabel,{Left} / {Right}  左右跑动
 GameCanvasDrawControlHelpLabel2,{Attack}  武器攻击
 GameCanvasDrawControlHelpLabel3,攻击时按反向键 {Left} / {Right} 闪避
 GameCanvasDrawControlHelpLabel4,{Up}  向上跳跃
-GameCanvasDrawControlHelpLabel5,{Digit1} / {Digit3}  左右斜跳
-GameCanvasDrawControlHelpLabel6,空中再按 {Digit1} / {Up} / {Digit3} 可二段跳
-GameCanvasDrawControlHelpLabel7,{Digit9}  使用魔法
+GameCanvasDrawControlHelpLabel5,{JumpLeft} / {JumpRight}  左右斜跳
+GameCanvasDrawControlHelpLabel6,空中再按 {JumpLeft} / {Up} / {JumpRight} 可二段跳
+GameCanvasDrawControlHelpLabel7,{Magic}  使用魔法
 GameCanvasDrawControlHelpLabel8,{Down}  下蹲
 GameCanvasDrawControlHelpLabel9,连按两次 {Down} 可下跳
-GameCanvasDrawControlHelpLabel10,{Digit0}  查看地图
+GameCanvasDrawControlHelpLabel10,{ViewMap}  查看地图
 GameCanvasDrawControlHelpLabel11,笼罩城堡的浓雾掩盖了多少不为人知的真相。异域小岛上究竟发生了什么骇人听闻的故事。蛇怪，死神，地狱使者。这些传说中的妖魔鬼怪为什么会出现。想要追寻这一切的真相，就和我们的主人公蒙塔诺一起拿起武器战斗吧。
 WindowTitle,斩妖伏魔录3
 GameCanvasDrawCreditsLabel,发行商：腾讯
@@ -189,7 +187,7 @@ GameCanvasDrawEndingLabel4,终会被解开，欲知后事
 GameCanvasDrawEndingLabel5,如何，请继续关注华娱
 GameCanvasDrawEndingLabel6,无线《斩妖伏魔录4》。
 GameCanvasDrawEndingLabel7,{FastForward} 快进    {Skip} 跳过
-GameCanvasDrawExplorationMapLabel,{Digit0} 查看小地图
+GameCanvasDrawExplorationMapLabel,{ViewMap} 查看小地图
 GameCanvasDrawExplorationMapLabel2,BOSS
 GameCanvasDrawExplorationMapLabel3,存档
 GameCanvasDrawExplorationMapLabel4,传送
@@ -211,46 +209,7 @@ GameCanvasDrawPauseMenuLabel6,游戏设置
 GameCanvasDrawPauseMenuLabel7,回主菜单
 GameCanvasDrawPauseMenuLabel8,此功能未开启
 GameCanvasDrawPauseMenuLabel9,需要正版激活
-GameCanvasDrawScoreDialogLabel,免费上传(不含通信费)
-GameCanvasDrawScoreDialogLabel2,QQ游戏积分，挑战QQ手
-GameCanvasDrawScoreDialogLabel3,游PK台，PK英雄榜，
-GameCanvasDrawScoreDialogLabel4,赢取大奖！
-GameCanvasDrawScoreDialogLabel5,QQ游戏积分
-GameCanvasDrawScoreDialogLabel6,累计最高分:
-GameCanvasDrawScoreDialogLabel7,QQ游戏积分:
-GameCanvasDrawScoreDialogLabel8,免费上传
-GameCanvasDrawScoreDialogLabel9,返回游戏
-GameCanvasDrawScoreDialogLabel10,登陆
-GameCanvasDrawScoreDialogLabel11,取消
-GameCanvasDrawScoreDialogLabel12,可登陆QQ手游PK台
-GameCanvasDrawScoreDialogLabel13,查看QQ游戏积分排名。
-GameCanvasDrawScoreDialogLabel14,QQ手游PK台
-GameCanvasDrawScoreDialogLabel15,积分说明：
-GameCanvasDrawScoreDialogLabel16,关卡解锁度得分：
-GameCanvasDrawScoreDialogLabel17,30x关卡解锁度
-GameCanvasDrawScoreDialogLabel18,武器收集度得分：
-GameCanvasDrawScoreDialogLabel19,30x武器收集度
-GameCanvasDrawScoreDialogLabel20,附魔收集度得分：
-GameCanvasDrawScoreDialogLabel21,40x附魔收集度
-GameCanvasDrawScoreDialogLabel22,不足一分时舍掉
-GameCanvasDrawScoreDialogLabel23,总分100分。赶快行动，
-GameCanvasDrawScoreDialogLabel24,上传积分，赢取大奖！
-GameCanvasDrawScoreDialogLabel25,游戏分数与QQ积
-GameCanvasDrawScoreDialogLabel26,分兑换比例为1:1
-GameCanvasDrawScoreDialogLabel27,返回
-GameCanvasDrawScoreDialogLabel28,积分兑换规则
-GameCanvasDrawScoreDialogLabel29,上传积分
-GameCanvasDrawScoreDialogLabel30,请输入您的QQ号参与QQ
-GameCanvasDrawScoreDialogLabel31,游戏积分榜排名。
-GameCanvasDrawScoreDialogLabel32,QQ号:
-GameCanvasDrawScoreDialogLabel33,{Star} 退格
-GameCanvasDrawScoreDialogLabel34,确定
-GameCanvasDrawScoreDialogLabel35,恭喜您
-GameCanvasDrawScoreDialogLabel36,积分已成功上传!
-GameCanvasDrawScoreDialogLabel37,积分上传失败!
-GameCanvasDrawScoreDialogLabel38,{Back} 返回
-GameCanvasDrawScoreDialogLabel39,<<                                    >>
-GameCanvasDrawScoreDialogLabel40,<<                                  >>
+GameCanvasReturnLabel,返回
 GameCanvasDrawTrainingAreasLabel,练级区拥有5倍经验！
 GameCanvasDrawTrainingAreasLabel2,适合15~30等级
 GameCanvasDrawTrainingAreasLabel3,适合45~60等级
@@ -280,7 +239,7 @@ GameSessionPaintLabel5,+
 GameSessionPaintLabel6,防御力:
 GameSessionPaintLabel7,经验值:
 GameSessionPaintLabel8,{Attack}键武器伤害:
-GameSessionPaintLabel9,{Digit9}键魔法伤害:
+GameSessionPaintLabel9,{Magic}键魔法伤害:
 GameSessionPaintLabel10,存储中……
 GameSessionPaintLabel11,存储成功
 GameSessionPaintLabel12,生命魔力全满
@@ -298,15 +257,6 @@ GameSessionPaintLabel23,恭喜！您获得一次武器附魔机会！只有武�
 GameSessionPaintLabel24,暂停
 GameSessionPaintLabel25,是否开启声音?
 GameSessionPaintLabel26,{Accept} 开启      {Back} 关闭
-GameSessionHandleScoreInputLabel,1
-GameSessionHandleScoreInputLabel2,2
-GameSessionHandleScoreInputLabel3,3
-GameSessionHandleScoreInputLabel4,4
-GameSessionHandleScoreInputLabel5,5
-GameSessionHandleScoreInputLabel6,6
-GameSessionHandleScoreInputLabel7,7
-GameSessionHandleScoreInputLabel8,8
-GameSessionHandleScoreInputLabel9,9
 GameSessionLoadObjectTablesLabel,"""mapReset();""map is NULL!"
 SessionResourcesSetupLabel,地狱使者弗罗萨悲鸣的喊声响彻整个塞浦路斯岛……随之而来的是乌云散去，晴空万里。曾经如恶魔巢穴一般的城堡也恢复的平静的气息……蒙塔诺·塞浦路斯的身影充满了孤独与寂寞：艾米利亚……你究竟去了哪里？
 DialogueHint,{Accept} 继续
@@ -314,18 +264,18 @@ NarrationHint,{FastForward} 继续 / 长按快进    {Skip} 跳过
 HintAccept,{Accept}
 HintAttack,{Attack} 武器攻击
 HintBack,{Back}
-HintCast,{Digit9} 使用魔法
+HintCast,{Magic} 使用魔法
 HintCrouch,{Down} 下蹲
 HintDodge,攻击时按反向键 {Left} / {Right} 闪避
-HintDoubleJump,空中再按 {Digit1} / {Up} / {Digit3}
+HintDoubleJump,空中再按 {JumpLeft} / {Up} / {JumpRight}
 HintDown,{Down}
 HintInteract,{Attack} 互动
-HintJump,{Digit1} / {Up} / {Digit3} 跳跃
+HintJump,{JumpLeft} / {Up} / {JumpRight} 跳跃
 HintLeft,{Left}
-HintMap,{Digit0} 查看地图
+HintMap,{ViewMap} 查看地图
 HintRight,{Right}
 HintUp,{Up}
-HintHudBoth,{Hash} 攻略    {Star} 商店
-HintHelpMenu,{Confirm} 暂停菜单    {Back} 装备
+HintHudBoth,{Guide} 攻略    {Shop} 商店
+HintHelpMenu,{PauseMenu} 暂停菜单    {Back} 装备
 HintHelpStory,{FastForward} 快进    {Skip} 跳过
 HintHelpConfirm,{Accept} 确认    {Back} 返回

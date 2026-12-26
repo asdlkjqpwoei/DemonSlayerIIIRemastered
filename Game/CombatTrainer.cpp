@@ -28,10 +28,14 @@ int Engine::HeroFrameTicks(GameValue Hero, GameValue State)
 		State == 11 || State == 12 || State == 16 || State == 18 || State == 19 || State == 20 || State == 21;
 	const int Rate = Running ? Assistance.Movement : Swing ? Assistance.Attack : 100;
 
+	if (Hero != TimedHero)
+	{
+		MovementRemainder = 0;
+	}
+
 	if (Hero != TimedHero || Rate != LastRate)
 	{
 		AnimationRemainder = 0;
-		MovementRemainder = 0;
 		TimedHero = Hero;
 		LastRate = Rate;
 	}

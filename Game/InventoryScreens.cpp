@@ -2108,9 +2108,9 @@ void GameCanvasLogic::DrawEquipmentOptions(Engine& Runtime,
 	}
 	else
 	{
-		if (Index != 1 && Index != 3)
+		if (Index != 3)
 		{
-			if (Index == 2 || Index == 4)
+			if (Index == 4)
 			{
 				const GameValue ImageRow2 = Runtime.At(ImageRows, 27);
 				const GameValue ModelFrameGroupsEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 27), 21);
@@ -3181,18 +3181,6 @@ void GameCanvasLogic::DrawItemPanel(Engine& Runtime,
 					LayoutRules::GameCanvasDrawItemPanelSpritePartsHeight);
 			}
 		}
-
-		const GameValue Text5 = Runtime.Intern(GameMessages::GameCanvasDrawItemPanelLabel11);
-		const GameValue LineHeight =
-			IntMath::Add(IntMath::Subtract(CanvasSize::Height, Runtime.Field(Self, FieldId::GameCanvasLineHeight)), 2);
-		GameCanvasLogic::DrawString(Runtime,
-			Self,
-			Text5,
-			LayoutRules::GameCanvasDrawItemPanelStringLeftStep7,
-			LineHeight,
-			17,
-			RenderColors::RgbFDFFCA,
-			Runtime.At(Runtime.Field(Self, FieldId::GameCanvasFonts), 0));
 	}
 
 	if (ActivePageEntry == 2)

@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
 
@@ -137,14 +138,13 @@ void GameSessionLogic::HandleMap(Engine& Runtime, GameValue Self)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 50) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -1) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -1) != 1)
 	{
-		if (GameSessionLogic::IsHeld(Runtime, Self, 56) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -2) != 1)
+		if (GameSessionLogic::IsHeld(Runtime, Self, -2) != 1)
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, 52) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -3) != 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -3) != 1)
 			{
-				if (GameSessionLogic::IsHeld(Runtime, Self, 54) == 1 ||
-					GameSessionLogic::IsHeld(Runtime, Self, -4) == 1)
+				if (GameSessionLogic::IsHeld(Runtime, Self, -4) == 1)
 				{
 					const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 17);
 					const GameValue MapLocations = Runtime.Field(Self, FieldId::ProgressDataMapLocations);
@@ -188,7 +188,8 @@ void GameSessionLogic::HandleMap(Engine& Runtime, GameValue Self)
 		}
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, -7) != 1 && GameSessionLogic::IsHeld(Runtime, Self, 48) != 1 &&
+	if (GameSessionLogic::IsHeld(Runtime, Self, -7) != 1 &&
+		GameSessionLogic::IsHeld(Runtime, Self, ActionCode::ViewMap) != 1 &&
 		GameSessionLogic::IsHeld(Runtime, Self, -11) != 1)
 	{
 		return;
@@ -2392,8 +2393,8 @@ void GameSessionLogic::UpdateStageObject(Engine& Runtime, GameValue Self, GameVa
 																			0),
 																		0,
 																		int16_t(0));
-																	GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-																	GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+																	GameSessionLogic::SetKeyState(
+																		Runtime, Self, ActionCode::Magic, 0);
 																}
 															}
 

@@ -411,11 +411,7 @@ int Desktop::Run(const Wide& Command)
 					{590, -6},
 					{610, -7},
 					{640, -7},
-					{670, -7},
-					{1160, 103},
-					{1180, -2},
-					{1200, -6},
-					{1220, -5}};
+					{670, -7}};
 
 				for (int I = 0; I < 32; ++I)
 				{
@@ -543,8 +539,8 @@ void Desktop::Wait(int Delay)
 			}
 		}
 
-		const double Phase = std::chrono::duration<double>(Refresh - Start + FrameTime).count() /
-			std::chrono::duration<double>(Interval).count();
+		const double Phase =
+			std::chrono::duration<double>(Refresh - Start).count() / std::chrono::duration<double>(Interval).count();
 		Video.Compose(Phase);
 
 		if (Timing)
@@ -780,7 +776,7 @@ void Desktop::Capture(const Bitmap& CapturedFrame, int Number)
 	File.write(reinterpret_cast<const char*>(CapturedFrame.Pixels.data()), CapturedFrame.Pixels.size() * 4);
 }
 
-void Desktop::CaptureWindow()
+void Desktop::CaptureWindow(int Number)
 {
 	const int Width = 240 * RenderScale;
 	const int Height = 320 * RenderScale;
@@ -808,7 +804,7 @@ void Desktop::CaptureWindow()
 		throw std::runtime_error(Diagnostics::ProfilingDrawFailed);
 	}
 
-	Capture(Snapshot, 0);
+	Capture(Snapshot, Number);
 }
 
 void Desktop::CycleSpeed()
@@ -906,17 +902,9 @@ void Desktop::Input(Engine& Session)
 
 	for (int Code : Current)
 	{
-		if (!Previous.contains(Code))
+		if (Code < 100 && !Previous.contains(Code))
 		{
-			if (Code >= 100 && Code < 200)
-			{
-				Session.Reward(Code - 100);
-				UpdateTitle();
-			}
-			else if (Code < 100)
-			{
-				Session.Key(Code, true);
-			}
+			Session.Key(Code, true);
 		}
 	}
 
@@ -1248,6 +1236,12 @@ void Desktop::Queue(int Source, int Code, bool IsDown)
 		return;
 	}
 
+	// Resolve once on press so releasing the key after a screen change releases the same action.
+	if (Code == PauseMenu)
+	{
+		Code = !Paused && !TrainerOpen && Active && Active->CanOpenPauseMenu() ? Confirm : Back;
+	}
+
 	if (Active && Code && !TrainerOpen && Code != OpenTrainer)
 	{
 		Active->UseController(Source >= 400);
@@ -1393,9 +1387,9 @@ void Desktop::Script(Engine& Session, int Frame)
 			TestTrainer();
 			Session.ExerciseCombat();
 		}
-		else if (CombatTest && !Session.FinishedIntro())
+		else if (CombatTest)
 		{
-			throw std::runtime_error(Diagnostics::IntroDidNotEndCleanlyInGameplay);
+			Session.ExerciseCombatSave();
 		}
 
 		throw Finished{};
@@ -1406,19 +1400,9 @@ void Desktop::Script(Engine& Session, int Frame)
 		Session.Key(Steps.at(Frame - 2), false);
 	}
 
-	if (Steps.contains(Frame))
+	if (Steps.contains(Frame) && Steps.at(Frame) < 100)
 	{
-		int Code = Steps.at(Frame);
-
-		if (Code >= 100)
-		{
-			Session.Reward(Code - 100);
-			UpdateTitle();
-		}
-		else
-		{
-			Session.Key(Code, true);
-		}
+		Session.Key(Steps.at(Frame), true);
 	}
 
 	if (Frame >= MaxFrames)
@@ -1502,19 +1486,29 @@ void Desktop::TestControls()
 		SendMessageW(Window, WM_KEYUP, Key, 0);
 	}
 
-	if (Pulses != std::set<int>{Attack, Confirm, Back, Digit1, Digit3, Digit7, Digit9, Digit0, Star, Hash} || Muted ||
-		Bindings.Lookup('K', false) != Digit9 || Bindings.Lookup('M', false) != Digit0 ||
-		Bindings.Lookup('Q', false) != Digit1 || Bindings.Lookup('E', false) != Digit3 ||
+	if (Pulses != std::set<int>{Attack, Confirm, Back, JumpLeft, JumpRight, Magic, ViewMap, Shop, Guide} || Muted ||
+		Bindings.Lookup('K', false) != Magic || Bindings.Lookup('M', false) != ViewMap ||
+		Bindings.Lookup('Q', false) != JumpLeft || Bindings.Lookup('E', false) != JumpRight ||
 		Bindings.Lookup('W', false) != Up || Bindings.Lookup('S', false) != Down ||
 		Bindings.Lookup('A', false) != Left || Bindings.Lookup('D', false) != Right ||
 		Bindings.Lookup('J', false) != Attack || Bindings.Lookup('1', false) != GameSpeed ||
-		Bindings.Lookup('2', false) != OpenTrainer || Bindings.Lookup('3', false) ||
-		Bindings.Lookup('N', false) != Digit7 || Bindings.Lookup('7', false) || Bindings.Lookup(VK_NUMPAD7, false) ||
-		Bindings.Lookup(VK_NUMPAD1, false) || Bindings.Lookup(VK_NUMPAD3, false) || Paused || !Pressed.empty() ||
-		Bindings.Lookup('J', true) != FastForward || Bindings.Lookup('L', true) != Skip ||
-		Bindings.Lookup('L', false) != Back || Bindings.Lookup(VK_ESCAPE, false) != Back)
+		Bindings.Lookup('2', false) != OpenTrainer || Bindings.Lookup('3', false) || Bindings.Lookup('N', false) ||
+		Bindings.Lookup('U', false) || Bindings.Lookup('I', false) || Bindings.Lookup('7', false) ||
+		Bindings.Lookup(VK_NUMPAD7, false) || Bindings.Lookup(VK_NUMPAD1, false) ||
+		Bindings.Lookup(VK_NUMPAD3, false) || Paused || !Pressed.empty() || Bindings.Lookup('J', true) != FastForward ||
+		Bindings.Lookup('L', true) != Skip || Bindings.Lookup('L', false) != Back ||
+		Bindings.Lookup(VK_ESCAPE, false) != PauseMenu)
 	{
 		throw std::runtime_error(Diagnostics::KeyboardMapping);
+	}
+
+	for (int Digit = 0; Digit <= 9; ++Digit)
+	{
+		if (Bindings.Lookup(VK_NUMPAD0 + Digit, false) ||
+			(Digit != 1 && Digit != 2 && Bindings.Lookup('0' + Digit, false)))
+		{
+			throw std::runtime_error(Diagnostics::KeyboardMapping);
+		}
 	}
 
 	Pulses.clear();
@@ -1526,14 +1520,14 @@ void Desktop::TestControls()
 	ApplyController(Pad);
 	ApplyController({});
 
-	if (Pulses != std::set<int>{Attack, Confirm, Back, Digit1, Digit3, Digit7} || !Pressed.empty())
+	if (Pulses != std::set<int>{Attack, Confirm, Back, JumpLeft, JumpRight} || !Pressed.empty())
 	{
 		throw std::runtime_error(Diagnostics::ControllerMapping);
 	}
 
 	Pulses.clear();
 	constexpr WORD Faces[] = {XINPUT_GAMEPAD_X, XINPUT_GAMEPAD_Y, XINPUT_GAMEPAD_A, XINPUT_GAMEPAD_B};
-	constexpr int Actions[] = {Digit9, Digit0, Star, Hash};
+	constexpr int Actions[] = {Magic, ViewMap, Shop, Guide};
 
 	for (int Index = 0; Index < 4; ++Index)
 	{
@@ -1564,7 +1558,7 @@ void Desktop::TestControls()
 	ApplyController(Pad);
 	ApplyController({});
 
-	if (Pulses != std::set<int>{Star, Hash} || !Pressed.empty())
+	if (Pulses != std::set<int>{Shop, Guide} || !Pressed.empty())
 	{
 		throw std::runtime_error(Diagnostics::MultipleActionsOnOneTriggerHold);
 	}
@@ -1591,9 +1585,9 @@ void Desktop::TestControls()
 	ApplyController(Pad);
 	ApplyController({});
 
-	if (Pulses != std::set<int>{Digit7} || Bindings.Lookup(405, false) || !Pressed.empty())
+	if (!Pulses.empty() || Bindings.Lookup(405, false) || !Pressed.empty())
 	{
-		throw std::runtime_error(Diagnostics::LeftShoulderDidNotReturnToDigit7AfterTheCutscene);
+		throw std::runtime_error(Diagnostics::UnexpectedShoulderAction);
 	}
 
 	Pulses.clear();
@@ -1602,7 +1596,7 @@ void Desktop::TestControls()
 	ApplyController(Pad);
 	ApplyController({});
 
-	if (Pulses != std::set<int>{Reward1})
+	if (!Pulses.empty() || !Pressed.empty())
 	{
 		throw std::runtime_error(Diagnostics::ControllerChord);
 	}
@@ -1656,7 +1650,7 @@ void Desktop::TestControls()
 void Desktop::TestDisplay()
 {
 	if (Bindings.Lookup(VK_F2, false) || Bindings.Lookup(VK_F2, true) || Bindings.Lookup(VK_F3, false) != GameSpeed ||
-		Bindings.Lookup(VK_F11, false) || Bindings.Lookup('2', false) != OpenTrainer)
+		Bindings.Lookup(VK_F5, false) || Bindings.Lookup(VK_F11, false) || Bindings.Lookup('2', false) != OpenTrainer)
 	{
 		throw std::runtime_error(Diagnostics::UnexpectedShortcut);
 	}
@@ -1667,19 +1661,25 @@ void Desktop::TestDisplay()
 	Contents << Defaults.rdbuf();
 	const std::string Document = Contents.str();
 	const std::string Existing = Document.substr(0, Document.find("GameSpeed:"));
-	std::string OldLayout = Existing;
-	OldLayout.replace(OldLayout.find("Q, PadX"), 1, "K");
-	OldLayout.replace(OldLayout.find("E, PadY"), 1, "M");
-	OldLayout.insert(OldLayout.find("Num2,"), "2, ");
-	OldLayout.erase(OldLayout.find("K, U,"), 3);
-	OldLayout.erase(OldLayout.find("M, I,"), 3);
+	const std::string OldLayout = Existing.substr(0, Existing.find("Back:")) + "Back: [L, Esc, PadB]\n" +
+		Existing.substr(Existing.find("FastForward:"), Existing.find("JumpLeft:") - Existing.find("FastForward:")) +
+		"Digit1: [Q, PadX]\nDigit2: [2, Num2, PadRightUp]\nDigit3: [E, PadY]\nDigit4: [4, Num4]\n"
+		"Digit5: [5, Num5, PadLS]\nDigit6: [6, Num6]\nDigit7: [N, PadLB]\nDigit8: [8, Num8]\n"
+		"Digit9: [K, U, PadLT+X]\nDigit0: [M, I, PadLT+Y]\nStar: [O, PadLT+A]\nHash: [P, PadLT+B]\n"
+		"Reward1: [F5, PadBack+A]\nReward2: [F6, PadBack+B]\nReward3: [F7, PadBack+X]\nReward4: [F8, PadBack+Y]\n" +
+		Existing.substr(Existing.find("Pause:"));
 	Legacy.Parse(OldLayout + "GameSpeed: [F3]\nFullscreen: [F11]\n");
 
-	if (Legacy.Lookup(VK_F2, false) || Legacy.Lookup(VK_F11, true) || Legacy.Lookup('2', false) != OpenTrainer ||
-		Legacy.Lookup('1', false) != GameSpeed || Legacy.Lookup('K', false) != Digit9 ||
-		Legacy.Lookup('M', false) != Digit0 || Legacy.Lookup('Q', false) != Digit1 ||
-		Legacy.Lookup('E', false) != Digit3 ||
-		Legacy.Expand(L"{Digit1} {Digit3} {Digit9} {Digit0}", false) != L"Q E K M" ||
+	for (int Source = 0; Source <= 447; ++Source)
+	{
+		if (Legacy.Lookup(Source, false) != Bindings.Lookup(Source, false) ||
+			Legacy.Lookup(Source, true) != Bindings.Lookup(Source, true))
+		{
+			throw std::runtime_error(Diagnostics::LegacyControlProfileLostDefaults);
+		}
+	}
+
+	if (Legacy.Expand(L"{JumpLeft} {JumpRight} {Magic} {ViewMap}", false) != L"Q E K M" ||
 		Legacy.Expand(L"{FastForward} {Skip}", true) != L"LB RB")
 	{
 		throw std::runtime_error(Diagnostics::LegacyControlProfileLostDefaults);
@@ -1744,6 +1744,46 @@ void Desktop::TestDisplay()
 	if (Sample.HasMotion())
 	{
 		throw std::runtime_error(Diagnostics::ChangedActionMustResetMotion);
+	}
+
+	// A fast fall may change direction and action before landing. Verify all intermediate positions.
+	for (int Scale : {2, 4})
+	{
+		Presentation Fall;
+
+		for (int Y : {70, 120})
+		{
+			Fall.Begin(Canvas, Scale, 1);
+			Fall.Track({6, Y == 70 ? 9 : 10, Y == 70 ? 1 : 2, 100, Y, false, SpriteMotion::Hero},
+				{0, 30, 240, 290},
+				SpriteMotion::Hero);
+			Fall.DrawSpriteRegion(100, Y, 2, 2, Sheet);
+			Fall.Track({7, 1, 0, 10, Y - Y / 5, true, SpriteMotion::Scenery}, {0, 30, 240, 290}, SpriteMotion::Scenery);
+			Fall.DrawSpriteRegion(10, Y - Y / 5, 2, 2, Sheet);
+			Fall.End(Canvas);
+		}
+
+		for (int Step = 0; Step <= 5; ++Step)
+		{
+			Fall.Compose(Step / 5.0);
+			const Bitmap& Image = Fall.FrameImage();
+
+			if (Image.Pixels[((70 + Step * 10) * Image.Width + 100) * Scale] != Sheet[0] ||
+				Image.Pixels[((56 + Step * 8) * Image.Width + 10) * Scale] != Sheet[0])
+			{
+				throw std::runtime_error("jump or camera skipped an intermediate position");
+			}
+		}
+
+		Fall.Begin(Canvas, Scale, 2);
+		Fall.Track({6, 10, 2, 100, 140, false, SpriteMotion::Hero}, {0, 30, 240, 290}, SpriteMotion::Hero);
+		Fall.DrawSpriteRegion(100, 140, 2, 2, Sheet);
+		Fall.End(Canvas);
+
+		if (Fall.HasMotion())
+		{
+			throw std::runtime_error("jump crossed scene boundary");
+		}
 	}
 
 	Sample.Forget(5);
@@ -1970,73 +2010,211 @@ void Desktop::UpdateTitle()
 
 void Desktop::AdjustTrainer(int Change)
 {
-	CombatSettings Next = Active->Combat();
+	const TrainerEntry& Entry = Sheet.Entries[TrainerRow];
+	TrainerNotice.clear();
 
-	if (TrainerRow == 0)
+	if (Entry.Control == TrainerControl::Disabled || (Change && Entry.Control == TrainerControl::Button))
 	{
-		Next.OneHit = Change ? Change > 0 : !Next.OneHit;
+		return;
 	}
-	else if (TrainerRow == 1)
-	{
-		Next.Invincible = Change ? Change > 0 : !Next.Invincible;
-	}
-	else if (TrainerRow == 2 || TrainerRow == 3)
-	{
-		int& Percent = TrainerRow == 2 ? Next.Movement : Next.Attack;
-		Percent = Change
-			? std::clamp(
-				  Percent + Change * CombatRules::TrainerStep, CombatRules::TrainerMinimum, CombatRules::TrainerMaximum)
-			: 100;
-	}
-	else if (TrainerRow == 4)
-	{
-		Next = {};
-	}
-	else
+
+	if (Entry.Field == TrainerField::Close)
 	{
 		ToggleTrainer();
 		return;
 	}
 
-	Active->ApplyCombat(Next);
-	UpdateTitle();
-	InvalidateRect(Window, nullptr, FALSE);
+	if (Selection.Page == TrainerPage::Combat)
+	{
+		CombatSettings Next = Active->Combat();
+		const bool Enabled = Change ? Change > 0 : !Entry.Value;
+
+		switch (Entry.Field)
+		{
+			case TrainerField::Kill:
+			{
+				Next.OneHit = Enabled;
+				break;
+			}
+			case TrainerField::Defense:
+			{
+				Next.Invincible = Enabled;
+				break;
+			}
+			case TrainerField::FreeMagic:
+			{
+				Next.FreeMagic = Enabled;
+				break;
+			}
+			case TrainerField::Reset:
+			{
+				Next = {};
+				break;
+			}
+			default:
+			{
+				const bool Movement = Entry.Field == TrainerField::Movement;
+				int& Rate = Movement ? Next.Movement : Next.Attack;
+				Rate = Change  ? std::clamp(Rate + Change * CombatRules::TrainerStep,
+									 CombatRules::TrainerMinimum,
+									 CombatRules::TrainerMaximum)
+					: Movement ? CombatRules::DefaultMovementPercent
+							   : 100;
+				break;
+			}
+		}
+
+		Active->ApplyCombat(Next);
+		UpdateTitle();
+		RefreshTrainer();
+		return;
+	}
+
+	if (Entry.Control == TrainerControl::Number && !Change)
+	{
+		EditingNumber = true;
+		NumberInput.clear();
+		return;
+	}
+
+	int Value = Entry.Value + (Change ? Change : 1);
+
+	if (Entry.Control == TrainerControl::Choice)
+	{
+		Value = Value > Entry.Maximum ? Entry.Minimum : Value < Entry.Minimum ? Entry.Maximum : Value;
+
+		if (Entry.Field == TrainerField::Item && Value >= 9 && Value <= 11)
+		{
+			Value = Change < 0 ? 8 : 12;
+		}
+	}
+
+	CommitTrainer(std::clamp(Value, Entry.Minimum, Entry.Maximum));
+}
+
+void Desktop::ChangeTrainerPage(int Page)
+{
+	constexpr int Count = int(TrainerPage::Count);
+	Selection.Page = TrainerPage((Page + Count) % Count);
+	TrainerRow = 0;
+	TrainerNotice.clear();
+	RefreshTrainer();
 }
 
 void Desktop::ClickTrainer(int X, int Y)
 {
-	const RECT Box = TrainerBounds();
+	const TrainerLayout Layout = TrainerBounds();
+	const RECT& Box = Layout.Box;
 
 	if (!PtInRect(&Box, {X, Y}))
 	{
 		return;
 	}
 
-	const int Step = (Box.bottom - Box.top - 106) / 5;
-	const int Offset = Y - Box.top - 68;
+	if (X >= Box.right - 40 && Y < Layout.Tabs)
+	{
+		ToggleTrainer();
+		return;
+	}
 
-	if (Step <= 0 || Offset < 0 || Offset >= 5 * Step)
+	const int Width = Box.right - Box.left;
+
+	if (Y >= Layout.Tabs && Y < Layout.Rows - 24)
+	{
+		ChangeTrainerPage((X - Box.left) * int(TrainerPage::Count) / Width);
+		return;
+	}
+
+	const int Offset = Y - Layout.Rows;
+
+	if (Offset < 0 || Offset >= Layout.Step * int(Sheet.Entries.size()))
 	{
 		return;
 	}
 
-	TrainerRow = Offset / Step;
+	const int Row = Offset / Layout.Step;
 
-	if (TrainerRow == 4)
+	if (EditingNumber && Row == TrainerRow)
 	{
-		TrainerRow += X >= (Box.left + Box.right) / 2;
+		HandleTrainer(VK_RETURN, Confirm);
+		return;
 	}
-	else if (TrainerRow >= 2)
+
+	EditingNumber = false;
+	TrainerRow = Row;
+	TrainerNotice.clear();
+	const TrainerControl Control = Sheet.Entries[TrainerRow].Control;
+
+	if (Control == TrainerControl::Choice || Control == TrainerControl::Rate || Control == TrainerControl::Number)
 	{
-		if (X >= Box.right - 46 || (X >= Box.right - 151 && X < Box.right - 105))
+		const int Button = Width < 350 ? 24 : 36;
+
+		if (X < Box.right - Layout.ValueWidth)
 		{
-			AdjustTrainer(X >= Box.right - 46 ? 1 : -1);
+			return;
 		}
 
-		return;
+		if (X >= Box.right - Button || X < Box.right - Layout.ValueWidth + Button)
+		{
+			AdjustTrainer(X >= Box.right - Button ? 1 : -1);
+			return;
+		}
 	}
 
 	AdjustTrainer(0);
+}
+
+void Desktop::CommitTrainer(int Value)
+{
+	const TrainerEntry& Entry = Sheet.Entries[TrainerRow];
+
+	switch (Entry.Field)
+	{
+		case TrainerField::Weapon:
+		{
+			Selection.Weapon = Value;
+			break;
+		}
+		case TrainerField::Category:
+		{
+			Selection.Item = Value ? 18 : 12;
+			Selection.Quantity = 1;
+			break;
+		}
+		case TrainerField::Item:
+		{
+			Selection.Item = Value;
+			Selection.Quantity = 1;
+			break;
+		}
+		case TrainerField::Quantity:
+		{
+			Selection.Quantity = Value;
+			break;
+		}
+		case TrainerField::Grant:
+		{
+			const bool Granted = Active->GrantItem(Selection.Item, Selection.Quantity);
+			TrainerNotice = Granted ? Wide(DesktopMessages::TrainerReceived) + L"  " + Sheet.Entries[1].Text + L" × " +
+					std::to_wstring(Selection.Quantity)
+									: DesktopMessages::TrainerFull;
+			Selection.Weapon = -1;
+			Selection.Quantity = 1;
+			break;
+		}
+		default:
+		{
+			if (!Active->EditEquipment(Entry.Field, Sheet.Entries.front().Index, Entry.Index, Value))
+			{
+				TrainerNotice = Entry.Field == TrainerField::Spell ? DesktopMessages::TrainerBusy
+																   : DesktopMessages::TrainerUnavailable;
+			}
+
+			break;
+		}
+	}
+
+	RefreshTrainer();
 }
 
 void Desktop::DrawTrainer(HDC Context)
@@ -2048,116 +2226,222 @@ void Desktop::DrawTrainer(HDC Context)
 	constexpr COLORREF Dim = RGB(180, 185, 197);
 	constexpr COLORREF Focus = RGB(68, 49, 43);
 	constexpr COLORREF Tile = RGB(34, 38, 51);
-	const RECT Box = TrainerBounds();
+	constexpr const wchar_t* Tabs[] = {DesktopMessages::TrainerCombat,
+		DesktopMessages::TrainerWeapon,
+		DesktopMessages::TrainerSockets,
+		DesktopMessages::TrainerGrant};
+	static_assert(std::size(Tabs) == int(TrainerPage::Count));
+	const TrainerLayout Layout = TrainerBounds();
+	const RECT& Box = Layout.Box;
 	const int LeftEdge = Box.left;
 	const int RightEdge = Box.right;
-	const int TopEdge = Box.top;
 	const int Width = RightEdge - LeftEdge;
-	const int Step = (Box.bottom - Box.top - 106) / 5;
-	const CombatSettings& Values = Active->Combat();
-	const wchar_t* Names[] = {DesktopMessages::TrainerKill,
-		DesktopMessages::TrainerDefense,
-		DesktopMessages::TrainerRun,
-		DesktopMessages::TrainerAttack};
+	const bool Compact = Width < 350;
+	const int Button = Compact ? 24 : 36;
+	const int ValueStart = RightEdge - Layout.ValueWidth;
 	const int Saved = SaveDC(Context);
 	SetBkMode(Context, TRANSPARENT);
 	PanelFill(Context, Box, Ink);
-	PanelFill(Context, {LeftEdge, TopEdge, RightEdge, TopEdge + 3}, Gold);
+	PanelFill(Context, {LeftEdge, Box.top, RightEdge, Box.top + 3}, Gold);
 	PanelText(Context,
-		{LeftEdge + 14, TopEdge + 6, RightEdge, TopEdge + 41},
+		{LeftEdge + 12, Box.top + 3, RightEdge, Layout.Tabs},
 		DesktopMessages::TrainerTitle,
 		Heading,
 		Gold,
 		DT_LEFT);
-	PanelText(Context,
-		{LeftEdge + 14, TopEdge + 39, RightEdge, TopEdge + 59},
-		DesktopMessages::TrainerSubtitle,
-		Normal,
-		Dim,
-		DT_LEFT);
+	PanelText(Context, {RightEdge - 40, Box.top, RightEdge, Layout.Tabs}, L"×", Heading, Paper);
 
-	for (int Index = 0; Index < 4; ++Index)
+	for (int Index = 0; Index < int(std::size(Tabs)); ++Index)
 	{
-		const int Y = TopEdge + 68 + Step * Index;
-		const int BottomEdge = Y + Step - 5;
+		const bool Selected = Index == int(Selection.Page);
+		const RECT Tab{LeftEdge + Index * Width / int(std::size(Tabs)) + 2,
+			Layout.Tabs,
+			LeftEdge + (Index + 1) * Width / int(std::size(Tabs)) - 2,
+			Layout.Rows - 24};
+		PanelFill(Context, Tab, Selected ? Gold : Tile);
+		PanelText(Context, Tab, Tabs[Index], Normal, Selected ? Ink : Paper);
+	}
+
+	const TrainerEntry& Current = Sheet.Entries[TrainerRow];
+	Wide Caption = Sheet.Caption;
+
+	if (Current.Field == TrainerField::Speed || Current.Field == TrainerField::Spell ||
+		Current.Field == TrainerField::Critical || Current.Field == TrainerField::Multiplier)
+	{
+		Caption = DesktopMessages::TrainerShared;
+	}
+	else if (Current.Field == TrainerField::Strength)
+	{
+		Caption = DesktopMessages::TrainerSocketHint;
+	}
+
+	if (EditingNumber)
+	{
+		Caption = Wide(DesktopMessages::TrainerRange) + L"  " + std::to_wstring(Current.Minimum) + L" – " +
+			std::to_wstring(Current.Maximum);
+	}
+	else if (!TrainerNotice.empty())
+	{
+		Caption = TrainerNotice;
+	}
+
+	PanelText(Context,
+		{LeftEdge + 4, Layout.Rows - 24, RightEdge - 4, Layout.Rows},
+		Caption.c_str(),
+		Normal,
+		TrainerNotice.empty() ? Dim : Jade,
+		DT_CENTER | DT_END_ELLIPSIS);
+
+	for (int Index = 0; Index < int(Sheet.Entries.size()); ++Index)
+	{
+		const TrainerEntry& Entry = Sheet.Entries[Index];
+		const int Y = Layout.Rows + Layout.Step * Index;
+		const int BottomEdge = Y + Layout.Step - (Compact ? 2 : 4);
 		const bool Selected = Index == TrainerRow;
-		PanelFill(Context, {LeftEdge + 8, Y, RightEdge - 8, BottomEdge}, Selected ? Focus : Tile);
+		const bool Disabled = Entry.Control == TrainerControl::Disabled;
+		const bool Action = Entry.Control == TrainerControl::Button;
+		const RECT Row{LeftEdge + 5, Y, RightEdge - 5, BottomEdge};
+		PanelFill(Context, Row, Selected ? (Action ? Gold : Focus) : Tile);
 
 		if (Selected)
 		{
-			PanelFill(Context, {LeftEdge + 8, Y, LeftEdge + 11, BottomEdge}, Gold);
+			PanelFill(Context, {LeftEdge + 5, Y, LeftEdge + 8, BottomEdge}, Gold);
 		}
 
-		PanelText(Context, {LeftEdge + 16, Y, RightEdge, BottomEdge}, Names[Index], Normal, Paper, DT_LEFT);
-
-		if (Index < 2)
+		if (Action || Entry.Field == TrainerField::Grant)
 		{
-			const bool Enabled = Index ? Values.Invincible : Values.OneHit;
-			PanelText(Context,
-				{RightEdge - 86, Y, RightEdge - 13, BottomEdge},
-				Enabled ? DesktopMessages::TrainerOn : DesktopMessages::TrainerOff,
-				Normal,
-				Enabled ? Jade : Dim);
+			PanelText(Context, Row, Entry.Name.c_str(), Normal, Disabled ? Dim : Selected ? Ink : Gold);
+			continue;
 		}
-		else
-		{
-			const int Percent = Index == 2 ? Values.Movement : Values.Attack;
-			const Wide Value = std::to_wstring(Percent) + L"%";
-			PanelText(Context, {RightEdge - 151, Y, RightEdge - 105, BottomEdge}, L"−", Heading, Gold);
-			PanelText(Context,
-				{RightEdge - 105, Y, RightEdge - 46, BottomEdge},
-				Value.c_str(),
-				Normal,
-				Percent == 100 ? Paper : Jade);
-			PanelText(Context, {RightEdge - 46, Y, RightEdge - 8, BottomEdge}, L"+", Heading, Gold);
-		}
-	}
 
-	const int Buttons = TopEdge + 68 + 4 * Step;
-
-	for (int Index = 0; Index < 2; ++Index)
-	{
-		const bool Selected = TrainerRow == 4 + Index;
-		const RECT Button{
-			LeftEdge + 8 + Index * Width / 2, Buttons, LeftEdge + (Index + 1) * Width / 2 - 8, Buttons + Step - 3};
-		PanelFill(Context, Button, Selected ? Gold : Tile);
+		const bool Toggle = Entry.Control == TrainerControl::Toggle;
+		const int LabelEnd = Toggle || Disabled ? RightEdge - 74 : ValueStart;
 		PanelText(Context,
-			Button,
-			Index ? DesktopMessages::TrainerClose : DesktopMessages::TrainerReset,
+			{LeftEdge + 12, Y, LabelEnd, BottomEdge},
+			Entry.Name.c_str(),
 			Normal,
-			Selected ? Ink : Paper);
+			Disabled ? Dim : Paper,
+			DT_LEFT | DT_END_ELLIPSIS);
+
+		if (Toggle)
+		{
+			PanelText(Context,
+				{RightEdge - 72, Y, RightEdge - 8, BottomEdge},
+				Entry.Value ? DesktopMessages::TrainerOn : DesktopMessages::TrainerOff,
+				Normal,
+				Entry.Value ? Jade : Dim);
+			continue;
+		}
+
+		if (Selected && EditingNumber)
+		{
+			PanelText(Context, {ValueStart, Y, RightEdge - 8, BottomEdge}, (NumberInput + L"_").c_str(), Heading, Jade);
+			continue;
+		}
+
+		if (!Disabled)
+		{
+			const bool Choice = Entry.Control == TrainerControl::Choice;
+			PanelText(Context, {ValueStart, Y, ValueStart + Button, BottomEdge}, Choice ? L"‹" : L"−", Heading, Gold);
+			PanelText(Context, {RightEdge - Button, Y, RightEdge - 5, BottomEdge}, Choice ? L"›" : L"+", Heading, Gold);
+		}
+
+		const Wide Display = Entry.Control == TrainerControl::Rate ? std::to_wstring(Entry.Value) + L"%" : Entry.Text;
+		PanelText(Context,
+			{ValueStart + Button, Y, RightEdge - Button, BottomEdge},
+			Display.c_str(),
+			Normal,
+			Disabled       ? Dim
+				: Selected ? Jade
+						   : Paper,
+			DT_CENTER | DT_END_ELLIPSIS);
 	}
 
-	PanelText(
-		Context, {LeftEdge, Box.bottom - 36, RightEdge, Box.bottom - 3}, DesktopMessages::TrainerHint, Normal, Dim);
+	const wchar_t* Hint = EditingNumber ? DesktopMessages::TrainerEditHint
+		: Compact                       ? DesktopMessages::TrainerSmallHint
+										: DesktopMessages::TrainerHint;
+	PanelText(Context,
+		{LeftEdge, Box.bottom - (Compact ? 25 : 35), RightEdge, Box.bottom},
+		Bindings.Expand(Hint, false).c_str(),
+		Normal,
+		Dim,
+		DT_CENTER | DT_END_ELLIPSIS);
 	RestoreDC(Context, Saved);
 }
 
 void Desktop::HandleTrainer(int Source, int Code)
 {
-	if (Code == OpenTrainer || Source == VK_ESCAPE || Code == Back || Code == Pause)
+	const bool Accept = Code == Confirm || Code == Attack || Source == VK_SPACE || Source == VK_RETURN;
+	const bool Cancel = Source == VK_ESCAPE || Code == Back || Code == Pause;
+
+	if (EditingNumber)
+	{
+		const int Digit = Source >= VK_NUMPAD0 && Source <= VK_NUMPAD9 ? Source - VK_NUMPAD0 : Source - '0';
+
+		if (Digit >= 0 && Digit <= 9)
+		{
+			if (NumberInput.size() < 6)
+			{
+				NumberInput += wchar_t(L'0' + Digit);
+			}
+		}
+		else if (Source == VK_BACK && !NumberInput.empty())
+		{
+			NumberInput.pop_back();
+		}
+		else if (Cancel || Code == OpenTrainer)
+		{
+			EditingNumber = false;
+		}
+		else if (Accept)
+		{
+			const TrainerEntry& Entry = Sheet.Entries[TrainerRow];
+			const int Value = NumberInput.empty() ? Entry.Value : std::stoi(NumberInput);
+
+			if (Value >= Entry.Minimum && Value <= Entry.Maximum)
+			{
+				CommitTrainer(Value);
+			}
+			else
+			{
+				NumberInput.clear();
+			}
+		}
+
+		return;
+	}
+
+	if (Code == OpenTrainer || Cancel)
 	{
 		ToggleTrainer();
 	}
+	else if (Code == JumpLeft || Code == JumpRight || Source == VK_TAB || Source == VK_PRIOR || Source == VK_NEXT)
+	{
+		ChangeTrainerPage(int(Selection.Page) + (Code == JumpLeft || Source == VK_PRIOR ? -1 : 1));
+	}
 	else if (Code == Up || Code == Down)
 	{
-		TrainerRow = (TrainerRow + (Code == Up ? 5 : 1)) % 6;
+		const int Count = int(Sheet.Entries.size());
+		TrainerRow = (TrainerRow + (Code == Up ? Count - 1 : 1)) % Count;
+		TrainerNotice.clear();
 	}
 	else if (Code == Left || Code == Right)
 	{
-		if (TrainerRow >= 4)
-		{
-			TrainerRow = Code == Left ? 4 : 5;
-		}
-		else
-		{
-			AdjustTrainer(Code == Left ? -1 : 1);
-		}
+		AdjustTrainer(Code == Left ? -1 : 1);
 	}
-	else if (Code == Confirm || Code == Attack || Source == VK_SPACE)
+	else if (Accept)
 	{
 		AdjustTrainer(0);
 	}
+}
+
+void Desktop::RefreshTrainer()
+{
+	Sheet = Active->InspectTrainer(Selection);
+	TrainerRow = std::clamp(TrainerRow, 0, int(Sheet.Entries.size()) - 1);
+	EditingNumber = false;
+	NumberInput.clear();
+	InvalidateRect(Window, nullptr, FALSE);
 }
 
 void Desktop::ToggleTrainer()
@@ -2165,7 +2449,8 @@ void Desktop::ToggleTrainer()
 	if (!TrainerOpen)
 	{
 		WasPaused = Paused;
-		TrainerRow = 0;
+		Selection = {};
+		ChangeTrainerPage(0);
 	}
 
 	TrainerOpen = !TrainerOpen;
@@ -2186,13 +2471,17 @@ void Desktop::ToggleTrainer()
 	InvalidateRect(Window, nullptr, FALSE);
 }
 
-RECT Desktop::TrainerBounds() const
+TrainerLayout Desktop::TrainerBounds() const
 {
-	const int Width = std::min(428, int(Area.right - Area.left) - 8);
-	const int Height = std::min(432, int(Area.bottom - Area.top) - 12);
+	const int Width = std::min(448, int(Area.right - Area.left) - 8);
+	const bool Compact = Width < 350;
+	const int Count = std::max(4, int(Sheet.Entries.size()));
+	const int Fixed = Compact ? 104 : 134;
+	const int Step = std::max(1, std::min(52, (int(Area.bottom - Area.top) - 12 - Fixed) / Count));
+	const int Height = Fixed + Step * Count;
 	const int X = (Area.left + Area.right - Width) / 2;
 	const int Y = (Area.top + Area.bottom - Height) / 2;
-	return {X, Y, X + Width, Y + Height};
+	return {{X, Y, X + Width, Y + Height}, Y + (Compact ? 28 : 40), Y + (Compact ? 79 : 99), Step, Compact ? 132 : 190};
 }
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR Arguments, int)

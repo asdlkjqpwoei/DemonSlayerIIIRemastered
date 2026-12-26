@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
 
@@ -144,8 +145,11 @@ bool GameSessionLogic::CheckActorMovement(
 		CheckActorMovementStep = DeltaX;
 	}
 
-	const GameValue Quotient =
-		Runtime.Divide(IntMath::Multiply(GameSessionLogic::HeroMotionValue(Runtime, Self), 3), 2);
+	const GameValue Pace = GameSessionLogic::HeroMotionValue(Runtime, Self);
+	// Keep the camera ahead of accelerated running without speeding up scripted pans.
+	const GameValue Quotient = BattleActor && !Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 93)
+		? std::max(Pace * 3 / 2, (Pace * Runtime.Combat().Movement + 99) / 100)
+		: Pace * 3 / 2;
 	GameValue Index = 0;
 
 	if (BattleActor != 0)
@@ -1860,8 +1864,7 @@ GameValue GameSessionLogic::ResolveVerticalMotion(Engine& Runtime, GameValue Sel
 										  0),
 							0,
 							int16_t(0));
-						GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-						GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+						GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 					}
 				}
 			}
@@ -3968,8 +3971,7 @@ void GameSessionLogic::UpdateBattleMotion(Engine& Runtime, GameValue Self, GameV
 						{
 							if (Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Index),
 									4) == 2 &&
-								GameSessionLogic::IsHeld(Runtime, Self, 57) != 1 &&
-								GameSessionLogic::IsHeld(Runtime, Self, 55) != 1)
+								GameSessionLogic::IsHeld(Runtime, Self, ActionCode::Magic) != 1)
 							{
 								const GameValue Hero3 = Runtime.Field(
 									Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorActionValues);

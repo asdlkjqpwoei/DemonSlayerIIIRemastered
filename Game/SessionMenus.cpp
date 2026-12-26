@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
 
@@ -47,16 +48,13 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 		if (Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage)) == 1 &&
 			Runtime.Field(Self, FieldId::GameSessionDialogState) == 0)
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, -3) != 1 && GameSessionLogic::IsHeld(Runtime, Self, 52) != 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -3) != 1)
 			{
-				if (GameSessionLogic::IsHeld(Runtime, Self, -4) != 1 &&
-					GameSessionLogic::IsHeld(Runtime, Self, 54) != 1)
+				if (GameSessionLogic::IsHeld(Runtime, Self, -4) != 1)
 				{
-					if (GameSessionLogic::IsHeld(Runtime, Self, -1) != 1 &&
-						GameSessionLogic::IsHeld(Runtime, Self, 50) != 1)
+					if (GameSessionLogic::IsHeld(Runtime, Self, -1) != 1)
 					{
-						if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1 ||
-							GameSessionLogic::IsHeld(Runtime, Self, 56) == 1)
+						if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1)
 						{
 							GameSessionLogic::ClearKeys(Runtime, Self);
 
@@ -197,16 +195,13 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 		if (Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage)) == 1 &&
 			Runtime.Field(Self, FieldId::GameSessionDialogState) == 0)
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, -3) != 1 && GameSessionLogic::IsHeld(Runtime, Self, 52) != 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -3) != 1)
 			{
-				if (GameSessionLogic::IsHeld(Runtime, Self, -4) != 1 &&
-					GameSessionLogic::IsHeld(Runtime, Self, 54) != 1)
+				if (GameSessionLogic::IsHeld(Runtime, Self, -4) != 1)
 				{
-					if (GameSessionLogic::IsHeld(Runtime, Self, -1) != 1 &&
-						GameSessionLogic::IsHeld(Runtime, Self, 50) != 1)
+					if (GameSessionLogic::IsHeld(Runtime, Self, -1) != 1)
 					{
-						if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1 ||
-							GameSessionLogic::IsHeld(Runtime, Self, 56) == 1)
+						if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1)
 						{
 							GameSessionLogic::ClearKeys(Runtime, Self);
 
@@ -284,8 +279,7 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 		}
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1 &&
-		GameSessionLogic::IsHeld(Runtime, Self, 53) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
 	{
 		if (GameSessionLogic::IsHeld(Runtime, Self, -7) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -11) == 1)
 		{
@@ -394,48 +388,7 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 											Runtime.Field(Self, FieldId::GameSessionActivePage),
 											int8_t(3));
 										Runtime.SetField(Self, FieldId::GameSessionDialogState, 4);
-
-										if (GameSessionLogic::IsHeld(Runtime, Self, 48) != 1)
-										{
-											return;
-										}
-
-										GameSessionLogic::SetKeyState(Runtime, Self, 48, 0);
-										const GameValue MenuLayers3 =
-											Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-
-										switch (int(Runtime.At(
-											MenuLayers3, Runtime.Field(Self, FieldId::GameSessionActivePage))))
-										{
-											case 0:
-											{
-												if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
-												{
-													return;
-												}
-
-												const GameValue InventoryChoices3 =
-													Runtime.Field(Self, FieldId::SessionTablesInventoryChoices);
-
-												if (Runtime.At(InventoryChoices3,
-														Runtime.Field(Self, FieldId::GameSessionActivePage)) != 27)
-												{
-													return;
-												}
-
-												if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
-												{
-													return;
-												}
-
-												GameSessionLogic::GrantBonus(Runtime, Self, 1);
-												return;
-											}
-											default:
-											{
-												return;
-											}
-										}
+										return;
 									}
 								}
 							}
@@ -922,11 +875,6 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 					}
 					case 3:
 					{
-						if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 1)
-						{
-							GameSessionLogic::GrantBonus(Runtime, Self, 1);
-						}
-
 						Runtime.SetField(Self, FieldId::GameSessionDialogState, 0);
 						const GameValue MenuLayers2 = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
 						Runtime.SetAt(MenuLayers2, Runtime.Field(Self, FieldId::GameSessionActivePage), int8_t(0));
@@ -1238,44 +1186,6 @@ void GameSessionLogic::HandleMenuKeys(Engine& Runtime, GameValue Self)
 			}
 		}
 	}
-
-	if (GameSessionLogic::IsHeld(Runtime, Self, 48) != 1)
-	{
-		return;
-	}
-
-	GameSessionLogic::SetKeyState(Runtime, Self, 48, 0);
-	const GameValue MenuLayers4 = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-
-	switch (int(Runtime.At(MenuLayers4, Runtime.Field(Self, FieldId::GameSessionActivePage))))
-	{
-		case 0:
-		{
-			if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
-			{
-				return;
-			}
-
-			const GameValue InventoryChoices4 = Runtime.Field(Self, FieldId::SessionTablesInventoryChoices);
-
-			if (Runtime.At(InventoryChoices4, Runtime.Field(Self, FieldId::GameSessionActivePage)) != 27)
-			{
-				return;
-			}
-
-			if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
-			{
-				return;
-			}
-
-			GameSessionLogic::GrantBonus(Runtime, Self, 1);
-			return;
-		}
-		default:
-		{
-			return;
-		}
-	}
 }
 
 void GameSessionLogic::HandleStageInput(Engine& Runtime, GameValue Self)
@@ -1287,15 +1197,14 @@ void GameSessionLogic::HandleStageInput(Engine& Runtime, GameValue Self)
 		return;
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 53) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 ||
-		GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -5) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -6) == 1 ||
+		GameSessionLogic::IsHeld(Runtime, Self, -7) == 1)
 	{
 		const GameValue MapObjects6 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
 
 		if (Runtime.At(Runtime.At(MapObjects6, Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0)),
 				1) != 9)
 		{
-			GameSessionLogic::SetKeyState(Runtime, Self, 53, 0);
 			GameSessionLogic::SetKeyState(Runtime, Self, -5, 0);
 			GameSessionLogic::SetKeyState(Runtime, Self, -6, 0);
 			GameSessionLogic::SetKeyState(Runtime, Self, -7, 0);
@@ -1568,11 +1477,6 @@ void GameSessionLogic::HandleStageInput(Engine& Runtime, GameValue Self)
 									Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0), 11));
 						}
 
-						if (Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0) == 161)
-						{
-							GameSessionLogic::GrantBonus(Runtime, Self, 1);
-						}
-
 						Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0, 0);
 						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 43, int16_t(0));
 						Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 44, int16_t(0));
@@ -1651,8 +1555,7 @@ void GameSessionLogic::HandleStageInput(Engine& Runtime, GameValue Self)
 		}
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1 &&
-		GameSessionLogic::IsHeld(Runtime, Self, 53) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
 	{
 		if (GameSessionLogic::IsHeld(Runtime, Self, -7) != 1)
 		{
@@ -1684,7 +1587,6 @@ void GameSessionLogic::HandleStageInput(Engine& Runtime, GameValue Self)
 	{
 		GameSessionLogic::SetKeyState(Runtime, Self, -6, 0);
 		GameSessionLogic::SetKeyState(Runtime, Self, -5, 0);
-		GameSessionLogic::SetKeyState(Runtime, Self, 53, 0);
 	}
 
 	const GameValue MapObjects5 = Runtime.Field(Self, FieldId::ProgressDataMapObjects);
@@ -1974,7 +1876,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 		if ((NavigateMenuSelection3 == 0 || NavigateMenuSelection3 == 2) && Runtime.Length(NavigateMenuSelection) > 0 &&
 			(NavigateMenuSelection != 0))
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, -1) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 50) == 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -1) == 1)
 			{
 				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
 				const GameValue MenuSelection =
@@ -2078,7 +1980,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 				GameCanvasLogic::LayoutMenuText(Runtime, Runtime.Field(Self, FieldId::GameSessionCanvas));
 			}
 
-			if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 56) == 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1)
 			{
 				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
 				const GameValue MenuSelection =
@@ -2171,8 +2073,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 
 			if (Index != 0)
 			{
-				if (GameSessionLogic::IsHeld(Runtime, Self, -3) == 1 ||
-					GameSessionLogic::IsHeld(Runtime, Self, 52) == 1)
+				if (GameSessionLogic::IsHeld(Runtime, Self, -3) == 1)
 				{
 					if (Runtime.Field(Self, FieldId::GameSessionActivePage) > 0)
 					{
@@ -2343,8 +2244,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 					GameCanvasLogic::LayoutMenuText(Runtime, Runtime.Field(Self, FieldId::GameSessionCanvas));
 				}
 
-				if (GameSessionLogic::IsHeld(Runtime, Self, -4) == 1 ||
-					GameSessionLogic::IsHeld(Runtime, Self, 54) == 1)
+				if (GameSessionLogic::IsHeld(Runtime, Self, -4) == 1)
 				{
 					const GameValue ActivePage = Runtime.Field(Self, FieldId::GameSessionActivePage);
 
@@ -2520,8 +2420,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 
 		if (NavigateMenuSelection3 == 3 && Runtime.Length(NavigateMenuSelection2) > 0 && (NavigateMenuSelection2 != 0))
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, -1) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 50) == 1 ||
-				GameSessionLogic::IsHeld(Runtime, Self, -3) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 52) == 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -1) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -3) == 1)
 			{
 				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
 				const GameValue MenuSelection =
@@ -2555,8 +2454,7 @@ void GameSessionLogic::NavigateMenu(Engine& Runtime, GameValue Self)
 				}
 			}
 
-			if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 56) == 1 ||
-				GameSessionLogic::IsHeld(Runtime, Self, -4) == 1 || GameSessionLogic::IsHeld(Runtime, Self, 54) == 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -4) == 1)
 			{
 				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
 				const GameValue MenuSelection =
@@ -2701,17 +2599,16 @@ void GameSessionLogic::ProcessMenuSelection(Engine& Runtime, GameValue Self)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 53) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 &&
-		GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
 	{
 		if (GameSessionLogic::IsHeld(Runtime, Self, -7) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -11) != 1)
 		{
-			if (GameSessionLogic::IsHeld(Runtime, Self, 48) != 1)
+			if (GameSessionLogic::IsHeld(Runtime, Self, ActionCode::ViewMap) != 1)
 			{
 				return;
 			}
 
-			GameSessionLogic::SetKeyState(Runtime, Self, 48, 0);
+			GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::ViewMap, 0);
 			const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
 
 			switch (int(Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage))))
@@ -2818,7 +2715,6 @@ void GameSessionLogic::ProcessMenuSelection(Engine& Runtime, GameValue Self)
 		}
 	}
 
-	GameSessionLogic::SetKeyState(Runtime, Self, 53, 0);
 	GameSessionLogic::SetKeyState(Runtime, Self, -6, 0);
 	GameSessionLogic::SetKeyState(Runtime, Self, -5, 0);
 	const GameValue MenuLayers4 = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
@@ -3011,6 +2907,8 @@ void GameSessionLogic::ProcessMenuSelection(Engine& Runtime, GameValue Self)
 					}
 				}
 
+				Runtime.ClearWeaponEdits(
+					Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
 				const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
 				Runtime.SetAt(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage), int8_t(3));
 				Runtime.SetField(Self, FieldId::GameSessionDialogState, 2);
@@ -3066,11 +2964,6 @@ void GameSessionLogic::ProcessMenuSelection(Engine& Runtime, GameValue Self)
 		{
 			if (Runtime.Field(Self, FieldId::GameSessionDialogState) != 0)
 			{
-				if (Runtime.Field(Self, FieldId::GameSessionDialogState) == 1)
-				{
-					GameSessionLogic::GrantBonus(Runtime, Self, 1);
-				}
-
 				if (Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 32) == 0)
 				{
 					const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);

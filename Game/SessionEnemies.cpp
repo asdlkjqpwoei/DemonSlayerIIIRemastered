@@ -1934,315 +1934,7 @@ void GameSessionLogic::UpdateEnemyAction(Engine& Runtime, GameValue Self, GameVa
 		}
 	}
 
-	if (Runtime.Field(Enemy, FieldId::BattleActorBattleActors) != 0)
-	{
-		for (GameValue RowIndex = 0; RowIndex < Runtime.Length(Runtime.Field(Enemy, FieldId::BattleActorBattleActors));
-			RowIndex = IntMath::Add(RowIndex, 1))
-		{
-			if (Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex) != 0)
-			{
-				for (GameValue RowIndex2 = 0; RowIndex2 <
-					Runtime.Length(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex));
-					RowIndex2 = IntMath::Add(RowIndex2, 1))
-				{
-					if (Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-							RowIndex2) != 0)
-					{
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-
-						if (AnimationLibraryLogic::ProbeActorCollision(Runtime,
-								Self,
-								Hero,
-								Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-									RowIndex2),
-								2,
-								0,
-								0) >= 3000)
-						{
-							if (Runtime.At(Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																				   FieldId::BattleActorBattleActors),
-																		RowIndex),
-															 RowIndex2),
-											   FieldId::BattleActorFlags),
-									17) != 0)
-							{
-								Runtime.SetAt(
-									Runtime.Field(
-										Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors),
-													   RowIndex),
-											RowIndex2),
-										FieldId::BattleActorFlags),
-									17,
-									int8_t(0));
-							}
-						}
-						else
-						{
-							if (Runtime.Field(
-									Runtime.At(
-										Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-										RowIndex2),
-									FieldId::StageDataModelParameter) >= 18 &&
-								Runtime.Field(
-									Runtime.At(
-										Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-										RowIndex2),
-									FieldId::StageDataModelParameter) <= 27)
-							{
-								const GameValue Count =
-									Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder));
-
-								if (Count >= Runtime.Field(Self, FieldId::SessionTablesUpgradeRowCount))
-								{
-									if (Runtime.At(
-											Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																					FieldId::BattleActorBattleActors),
-																		 RowIndex),
-															  RowIndex2),
-												FieldId::BattleActorFlags),
-											17) == 0)
-									{
-										GameSessionLogic::TriggerEvent(Runtime, Self, 126);
-									}
-
-									Runtime.SetAt(
-										Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																				FieldId::BattleActorBattleActors),
-																	 RowIndex),
-														  RowIndex2),
-											FieldId::BattleActorFlags),
-										17,
-										int8_t(1));
-								}
-								else
-								{
-									const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-									const GameValue InventoryEntry = Runtime.At(Inventory,
-										Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																				FieldId::BattleActorBattleActors),
-																	 RowIndex),
-														  RowIndex2),
-											FieldId::StageDataModelParameter));
-									const GameValue InventoryEntry2 =
-										Runtime.At(Runtime.Field(Self, FieldId::SessionTablesInventory), 2) == 1 ? 999
-																												 : 10;
-
-									if (InventoryEntry < InventoryEntry2)
-									{
-										GameSessionLogic::TriggerItemEvent(Runtime,
-											Self,
-											Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																					FieldId::BattleActorBattleActors),
-																		 RowIndex),
-															  RowIndex2),
-												FieldId::StageDataModelParameter));
-										const GameValue CombatValues =
-											Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-												FieldId::BattleActorCombatValues);
-										Runtime.SetAt(CombatValues,
-											5,
-											int16_t(GameSessionLogic::ClampShort(Runtime,
-												Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-															   FieldId::BattleActorCombatValues),
-													5),
-												1,
-												1,
-												3)));
-										const GameValue Hero2 = Runtime.Field(Self, FieldId::GameSessionHero);
-										const GameValue HeroEntry =
-											Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-														   FieldId::BattleActorCombatValues),
-												5);
-										const GameValue WorldX = Runtime.Field(
-											Runtime.At(
-												Runtime.At(
-													Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-												RowIndex2),
-											FieldId::StageDataWorldX);
-										const GameValue WorldY = Runtime.Field(
-											Runtime.At(
-												Runtime.At(
-													Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-												RowIndex2),
-											FieldId::StageDataWorldY);
-										GameSessionLogic::ConfigureStageObject(Runtime,
-											Self,
-											Hero2,
-											HeroEntry,
-											59,
-											WorldX,
-											WorldY,
-											Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-												FieldId::StageDataFacing),
-											26,
-											1,
-											1,
-											-1,
-											0,
-											1);
-										Runtime.SetAt(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors),
-														  RowIndex),
-											RowIndex2,
-											0);
-									}
-									else
-									{
-										if (Runtime.At(Runtime.Field(
-														   Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																					 FieldId::BattleActorBattleActors),
-																		  RowIndex),
-															   RowIndex2),
-														   FieldId::BattleActorFlags),
-												17) == 0)
-										{
-											Runtime.SetAt(
-												Runtime.Field(
-													Runtime.At(Runtime.At(Runtime.Field(
-																			  Enemy, FieldId::BattleActorBattleActors),
-																   RowIndex),
-														RowIndex2),
-													FieldId::BattleActorFlags),
-												17,
-												int8_t(1));
-											Runtime.SetField(Self,
-												FieldId::GameSessionModelPlacement,
-												AnimationLibraryLogic::ReadPoseBounds(
-													Runtime, Self, Runtime.Field(Self, FieldId::GameSessionHero)));
-											const GameValue Hero2 = Runtime.Field(Self, FieldId::GameSessionHero);
-											const GameValue ModelPlacementEntry =
-												Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-											const GameValue ModelPlacementEntry2 = IntMath::Add(ModelPlacementEntry,
-												IntMath::ShiftRight(
-													Runtime.At(
-														Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2),
-													1));
-											GameSessionLogic::SpawnActorTrail(Runtime,
-												Self,
-												Hero2,
-												18,
-												ModelPlacementEntry2,
-												IntMath::Add(
-													Runtime.At(
-														Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1),
-													10));
-										}
-									}
-								}
-							}
-							else
-							{
-								const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-								const GameValue InventoryEntry = Runtime.At(Inventory,
-									Runtime.Field(
-										Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors),
-													   RowIndex),
-											RowIndex2),
-										FieldId::StageDataModelParameter));
-								const GameValue InventoryEntry2 =
-									Runtime.At(Runtime.Field(Self, FieldId::SessionTablesInventory), 2) == 1 ? 999 : 10;
-
-								if (InventoryEntry < InventoryEntry2)
-								{
-									GameSessionLogic::TriggerItemEvent(Runtime,
-										Self,
-										Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																				FieldId::BattleActorBattleActors),
-																	 RowIndex),
-														  RowIndex2),
-											FieldId::StageDataModelParameter));
-									const GameValue CombatValues =
-										Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-											FieldId::BattleActorCombatValues);
-									Runtime.SetAt(CombatValues,
-										5,
-										int16_t(GameSessionLogic::ClampShort(Runtime,
-											Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-														   FieldId::BattleActorCombatValues),
-												5),
-											1,
-											1,
-											3)));
-									const GameValue Hero2 = Runtime.Field(Self, FieldId::GameSessionHero);
-									const GameValue HeroEntry =
-										Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero),
-													   FieldId::BattleActorCombatValues),
-											5);
-									const GameValue WorldX = Runtime.Field(
-										Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors),
-													   RowIndex),
-											RowIndex2),
-										FieldId::StageDataWorldX);
-									const GameValue WorldY = Runtime.Field(
-										Runtime.At(Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors),
-													   RowIndex),
-											RowIndex2),
-										FieldId::StageDataWorldY);
-									GameSessionLogic::ConfigureStageObject(Runtime,
-										Self,
-										Hero2,
-										HeroEntry,
-										59,
-										WorldX,
-										WorldY,
-										Runtime.Field(
-											Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing),
-										26,
-										1,
-										1,
-										-1,
-										0,
-										1);
-									Runtime.SetAt(
-										Runtime.At(Runtime.Field(Enemy, FieldId::BattleActorBattleActors), RowIndex),
-										RowIndex2,
-										0);
-								}
-								else
-								{
-									if (Runtime.At(
-											Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																					FieldId::BattleActorBattleActors),
-																		 RowIndex),
-															  RowIndex2),
-												FieldId::BattleActorFlags),
-											17) == 0)
-									{
-										Runtime.SetAt(
-											Runtime.Field(Runtime.At(Runtime.At(Runtime.Field(Enemy,
-																					FieldId::BattleActorBattleActors),
-																		 RowIndex),
-															  RowIndex2),
-												FieldId::BattleActorFlags),
-											17,
-											int8_t(1));
-										Runtime.SetField(Self,
-											FieldId::GameSessionModelPlacement,
-											AnimationLibraryLogic::ReadPoseBounds(
-												Runtime, Self, Runtime.Field(Self, FieldId::GameSessionHero)));
-										const GameValue Hero2 = Runtime.Field(Self, FieldId::GameSessionHero);
-										const GameValue ModelPlacementEntry =
-											Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 0);
-										const GameValue ModelPlacementEntry2 = IntMath::Add(ModelPlacementEntry,
-											IntMath::ShiftRight(
-												Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 2),
-												1));
-										GameSessionLogic::SpawnActorTrail(Runtime,
-											Self,
-											Hero2,
-											18,
-											ModelPlacementEntry2,
-											IntMath::Add(
-												Runtime.At(Runtime.Field(Self, FieldId::GameSessionModelPlacement), 1),
-												10));
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+	CollectDrops(Runtime, Self, Enemy);
 
 	if (Runtime.Field(Enemy, FieldId::EnemyActorEnemyActors) == 0)
 	{
@@ -2406,6 +2098,93 @@ void GameSessionLogic::UpdateEnemyGroup(Engine& Runtime, GameValue Self, GameVal
 				-1,
 				0,
 				1);
+		}
+	}
+}
+
+// Only actors attached by the drop generator are collectible at a distance.
+// Placed items, stage triggers and special equipment remain collision-driven in TickActiveStage.
+void GameSessionLogic::CollectDrops(Engine& Runtime, GameValue Self, GameValue Enemy)
+{
+	const GameValue Groups = Runtime.Field(Enemy, FieldId::BattleActorBattleActors);
+
+	if (!Groups || Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) != 0)
+	{
+		return;
+	}
+
+	const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+
+	for (GameValue Group = 0; Group < Runtime.Length(Groups); ++Group)
+	{
+		const GameValue Drops = Runtime.At(Groups, Group);
+
+		if (!Drops)
+		{
+			continue;
+		}
+
+		for (GameValue Index = 0; Index < Runtime.Length(Drops); ++Index)
+		{
+			const GameValue Drop = Runtime.At(Drops, Index);
+
+			if (!Drop)
+			{
+				continue;
+			}
+
+			const GameValue Item = Runtime.Field(Drop, FieldId::StageDataModelParameter);
+
+			if (!ItemCapacity(Runtime, Self, Item))
+			{
+				const GameValue Flags = Runtime.Field(Drop, FieldId::BattleActorFlags);
+
+				if (Runtime.At(Flags, 17))
+				{
+					continue;
+				}
+
+				Runtime.SetAt(Flags, 17, 1);
+
+				if (Item >= 18 &&
+					Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder)) >=
+						Runtime.Field(Self, FieldId::SessionTablesUpgradeRowCount))
+				{
+					TriggerEvent(Runtime, Self, 126);
+				}
+				else
+				{
+					const GameValue Bounds = AnimationLibraryLogic::ReadPoseBounds(Runtime, Self, Hero);
+					SpawnActorTrail(Runtime,
+						Self,
+						Hero,
+						18,
+						Runtime.At(Bounds, 0) + Runtime.At(Bounds, 2) / 2,
+						Runtime.At(Bounds, 1) + 10);
+				}
+
+				continue;
+			}
+
+			TriggerItemEvent(Runtime, Self, Item);
+			const GameValue Effects = Runtime.Field(Hero, FieldId::BattleActorCombatValues);
+			const GameValue Slot = ClampShort(Runtime, Runtime.At(Effects, 5), 1, 1, 3);
+			Runtime.SetAt(Effects, 5, Slot);
+			ConfigureStageObject(Runtime,
+				Self,
+				Hero,
+				Slot,
+				59,
+				Runtime.Field(Drop, FieldId::StageDataWorldX),
+				Runtime.Field(Drop, FieldId::StageDataWorldY),
+				Runtime.Field(Hero, FieldId::StageDataFacing),
+				26,
+				1,
+				1,
+				-1,
+				0,
+				1);
+			Runtime.SetAt(Drops, Index, 0);
 		}
 	}
 }

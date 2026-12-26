@@ -1,10 +1,11 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "SessionInput.h"
 #include "IntegerMath.h"
 
 void SessionInput::AdjustPage()
 {
-	if (Held('4') || Held(-3))
+	if (Held(-3))
 	{
 		ClearKeys();
 		SetCounter(66, Counter(66) - 1);
@@ -14,7 +15,7 @@ void SessionInput::AdjustPage()
 			SetCounter(66, Counter(67) - 1);
 		}
 	}
-	else if (Held(-4) || Held('6'))
+	else if (Held(-4))
 	{
 		ClearKeys();
 		SetCounter(66, Counter(66) + 1);
@@ -190,125 +191,108 @@ void SessionInput::HandleMenu()
 
 	const GameValue ActiveScreen = Runtime.At(Field(FieldId::GameSessionScreen), 0);
 
-	if (ActiveScreen == 33 || ActiveScreen == 34)
+	switch (ActiveScreen)
 	{
-		OrderedCall(GameSessionLogic::HandleRewardInput,
-			Runtime,
-			{Session, Field(FieldId::GameSessionMenuActions), Field(FieldId::GameSessionLastKey)});
-		GameValue Command = Runtime.At(Field(FieldId::GameSessionDialogSelection), 0);
-
-		if (Command >= 40 && Command <= 46)
+		case 1:
 		{
-			OrderedCall(GameSessionLogic::HandleScoreInput,
-				Runtime,
-				{Session, Field(FieldId::GameSessionLastKey), Field(FieldId::GameSessionMenuState), Command});
+			if (Counter(73) == 1)
+			{
+				GameValue Entries =
+					Field(Counter(34) > 0 ? FieldId::SessionTablesMainChoices : FieldId::SessionTablesMenuChoices);
+				GameSessionLogic::HandleDialogInput(Runtime, Session, Entries);
+			}
+
+			break;
 		}
-	}
-	else
-	{
-		switch (ActiveScreen)
+		case 3:
 		{
-			case 1:
+			if (HeldAny({-3, -4}))
 			{
-				if (Counter(73) == 1)
-				{
-					GameValue Entries =
-						Field(Counter(34) > 0 ? FieldId::SessionTablesMainChoices : FieldId::SessionTablesMenuChoices);
-					GameSessionLogic::HandleDialogInput(Runtime, Session, Entries);
-				}
+				bool Increase = !Held(-3);
+				GameAudioLogic::SetTrackEnabled(Runtime, 1, Increase);
+				GameAudioLogic::SaveOptions(Runtime);
+				ClearKeys();
+			}
 
-				break;
-			}
-			case 3:
+			if (Back())
 			{
-				if (HeldAny({-3, '4', -4, '6'}))
-				{
-					bool Increase = !Held(-3) && !Held('4');
-					GameAudioLogic::SetTrackEnabled(Runtime, 1, Increase);
-					GameAudioLogic::SaveOptions(Runtime);
-					ClearKeys();
-				}
+				RestoreMenu();
+			}
 
-				if (Back())
-				{
-					RestoreMenu();
-				}
+			break;
+		}
+		case 4:
+		{
+			AdjustPage();
 
-				break;
-			}
-			case 4:
+			if (Back())
 			{
-				AdjustPage();
+				RestoreMenu();
+			}
 
-				if (Back())
-				{
-					RestoreMenu();
-				}
+			break;
+		}
+		case 5:
+		{
+			if (Field(FieldId::GameSessionLastKey) == -7)
+			{
+				RestoreMenu();
+			}
 
-				break;
-			}
-			case 5:
+			break;
+		}
+		case 11:
+		{
+			HandleInventory();
+			break;
+		}
+		case 12:
+		{
+			GameSessionLogic::HandleMenuKeys(Runtime, Session);
+			break;
+		}
+		case 13:
+		{
+			GameSessionLogic::HandleMap(Runtime, Session);
+			break;
+		}
+		case 21:
+		{
+			if (Held(ActionCode::ViewMap))
 			{
-				if (Field(FieldId::GameSessionLastKey) == -7)
-				{
-					RestoreMenu();
-				}
+				Release(ActionCode::ViewMap);
+				ChangeMode(4);
+				ChangeScreen(30);
+				SetCounter(39, 40);
+			}
 
-				break;
-			}
-			case 11:
+			break;
+		}
+		case 28:
+		{
+			GameSessionLogic::ProcessMenuSelection(Runtime, Session);
+			break;
+		}
+		case 30:
+		{
+			if (!Counter(39) && Held(ActionCode::ViewMap))
 			{
-				HandleInventory();
-				break;
+				Release(ActionCode::ViewMap);
+				ResumePlay();
+				GameSessionLogic::ResumeMusic(Runtime, Session);
 			}
-			case 12:
-			{
-				GameSessionLogic::HandleMenuKeys(Runtime, Session);
-				break;
-			}
-			case 13:
-			{
-				GameSessionLogic::HandleMap(Runtime, Session);
-				break;
-			}
-			case 21:
-			{
-				if (Held('0'))
-				{
-					Release('0');
-					ChangeMode(4);
-					ChangeScreen(30);
-					SetCounter(39, 40);
-				}
 
-				break;
-			}
-			case 28:
-			{
-				GameSessionLogic::ProcessMenuSelection(Runtime, Session);
-				break;
-			}
-			case 30:
-			{
-				if (!Counter(39) && Held('0'))
-				{
-					Release('0');
-					ResumePlay();
-					GameSessionLogic::ResumeMusic(Runtime, Session);
-				}
-
-				break;
-			}
-			case 31:
-			{
-				GameSessionLogic::ApplyReward(Runtime, Session);
-				break;
-			}
-			case 32:
-			{
-				HandleCollection();
-				break;
-			}
+			break;
+		}
+		case 31:
+		{
+			GameSessionLogic::ApplyReward(Runtime, Session);
+			break;
+		}
+		case 32:
+		{
+			HandleCollection();
+			break;
 		}
 	}
 }

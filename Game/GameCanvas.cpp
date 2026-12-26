@@ -51,7 +51,9 @@ void GameCanvasLogic::DrawActorPose(Engine& Runtime,
 		Runtime.Field(Actor, FieldId::StageDataWorldX) - CameraX,
 		290 + CameraY - Runtime.Field(Actor, FieldId::StageDataWorldY),
 		false,
-		Model >= 26 ? SpriteMotion::Effect : SpriteMotion::Rigid});
+		Model == 0        ? SpriteMotion::Hero
+			: Model >= 26 ? SpriteMotion::Effect
+						  : SpriteMotion::Rigid});
 	OrderedCall(GameCanvasLogic::DrawSpriteParts,
 		Runtime,
 		{Canvas,
@@ -188,7 +190,6 @@ void GameCanvasLogic::InitializeGameCanvas(Engine& Runtime, GameValue Self, Game
 	Runtime.SetField(Self, FieldId::GameCanvasClipOrigin, Runtime.LoadTable(GameTables::GameCanvasClipOrigin));
 	Runtime.SetField(Self, FieldId::GameCanvasClipSize, Runtime.LoadTable(GameTables::GameCanvasClipSize));
 	Runtime.SetField(Self, FieldId::GameCanvasInitialFrame, 0);
-	Runtime.SetField(Self, FieldId::GameCanvasScoreCursor, 0);
 	Runtime.SetField(Self, FieldId::GameCanvasApplication, SlayerApp);
 	const GameValue GameSession = Runtime.New(Kind::GameSession);
 	GameSessionLogic::InitializeGameSession(Runtime, GameSession, Self);

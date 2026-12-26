@@ -6,6 +6,15 @@
 #include <set>
 #include <xinput.h>
 
+struct TrainerLayout
+{
+	RECT Box;
+	int Tabs;
+	int Rows;
+	int Step;
+	int ValueWidth;
+};
+
 struct PadModifier
 {
 	bool Held = false;
@@ -33,7 +42,7 @@ class Desktop
 
 		void ApplyController(const XINPUT_GAMEPAD& Pad);
 		void Capture(const Bitmap& CapturedFrame, int Number);
-		void CaptureWindow();
+		void CaptureWindow(int Number = 0);
 		void CycleSpeed();
 		void Draw(HDC Context);
 		void HandleModifier(PadModifier& State, int Source, bool Held, bool FaceDown);
@@ -63,11 +72,14 @@ class Desktop
 		void UpdateTitle();
 
 		void AdjustTrainer(int Change);
+		void ChangeTrainerPage(int Page);
 		void ClickTrainer(int X, int Y);
+		void CommitTrainer(int Value);
 		void DrawTrainer(HDC Context);
 		void HandleTrainer(int Source, int Code);
+		void RefreshTrainer();
 		void ToggleTrainer();
-		RECT TrainerBounds() const;
+		TrainerLayout TrainerBounds() const;
 
 	private:
 		friend class Engine;
@@ -109,6 +121,11 @@ class Desktop
 		bool TrainerOpen = false;
 		bool WasPaused = false;
 		int TrainerRow = 0;
+		TrainerSelection Selection;
+		TrainerSheet Sheet;
+		Wide TrainerNotice;
+		Wide NumberInput;
+		bool EditingNumber = false;
 		bool Closed = false;
 		bool Muted = false;
 		bool Dump = false;

@@ -363,16 +363,6 @@ class GameCanvasLogic
 			GameValue Color);
 		static void DrawRectangle(
 			Engine& Runtime, GameValue X, GameValue Y, GameValue Width, GameValue Height, GameValue Color);
-		static void DrawScoreDialog(Engine& Runtime,
-			GameValue Self,
-			GameValue Score,
-			GameValue Configuration,
-			GameValue Text,
-			GameValue Enabled,
-			GameValue Font,
-			GameValue ImageRows,
-			GameValue ModelFrames,
-			GameValue ModelFrameGroups);
 		static void DrawScreenOverlay(Engine& Runtime,
 			GameValue Color,
 			GameValue Alpha,
@@ -590,10 +580,6 @@ class GameSessionLogic
 		static void HandleDialogInput(Engine& Runtime, GameValue Self, GameValue HandleDialogInputData);
 		static void HandleMap(Engine& Runtime, GameValue Self);
 		static void HandleMenuKeys(Engine& Runtime, GameValue Self);
-		static void HandleRewardInput(
-			Engine& Runtime, GameValue Self, GameValue HandleRewardInputData, GameValue KeyCode);
-		static void HandleScoreInput(
-			Engine& Runtime, GameValue Self, GameValue KeyCode, GameValue HandleScoreInputCode, GameValue Selection);
 		static void HandleStageInput(Engine& Runtime, GameValue Self);
 		static GameValue HeroMotionValue(Engine& Runtime, GameValue Self);
 		static void Initialize(Engine& Runtime);
@@ -624,6 +610,8 @@ class GameSessionLogic
 		static GameValue IsEnemyInRange(
 			Engine& Runtime, GameValue BattleActor, GameValue EnemyActor, GameValue EnemySetup, GameValue);
 		static GameValue IsHeld(Engine& Runtime, GameValue Self, GameValue KeyCode);
+		static GameValue ItemCapacity(Engine& Runtime, GameValue Self, GameValue Item);
+		static GameValue ItemCount(Engine& Runtime, GameValue Self, GameValue Item);
 		static GameValue ItemValue(
 			Engine& Runtime, GameValue Self, GameValue InDrawItemPanelDataEntry, GameValue Index);
 		static GameValue KeyIndex(Engine& Runtime, GameValue KeyCode);
@@ -763,6 +751,7 @@ class GameSessionLogic
 		static GameValue TierPercent(Engine& Runtime, GameValue Index);
 		static void TriggerEvent(Engine& Runtime, GameValue Self, GameValue Index);
 		static void TriggerItemEvent(Engine& Runtime, GameValue Self, GameValue ItemIndex);
+		static bool TryCastMagic(Engine& Runtime, GameValue Self);
 		static GameValue UnlockPercentage(Engine& Runtime, GameValue Self);
 		static void UpdateActorAnimation(Engine& Runtime, GameValue Self, GameValue Actor);
 		static void UpdateActorCounters(Engine& Runtime, GameValue Self, GameValue BattleActor, GameValue ElapsedTicks);
@@ -820,6 +809,7 @@ class GameSessionLogic
 
 		// Session modes run inside the current update or paint frame.
 		static void AdvanceHeroPose(Engine& Runtime, GameValue Self);
+		static void CollectDrops(Engine& Runtime, GameValue Self, GameValue Enemy);
 		static void LoadMenuActors(Engine& Runtime, GameValue Self);
 		static void LoadStageActors(Engine& Runtime, GameValue Self);
 		static void PaintActiveStage(Engine& Runtime, GameValue Self);

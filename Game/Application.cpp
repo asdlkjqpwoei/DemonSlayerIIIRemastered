@@ -281,8 +281,6 @@ void SlayerAppLogic::Initialize(Engine& Runtime)
 	Frame Scope(Runtime, Kind::SlayerApp, __FUNCTION__);
 
 	Runtime.SetStatic(
-		Kind::SlayerApp, Shared::SlayerAppStringQQGameUrl, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
-	Runtime.SetStatic(
 		Kind::SlayerApp, Shared::SlayerAppStringTj1Url, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
 	Runtime.SetStatic(
 		Kind::SlayerApp, Shared::SlayerAppStringTj2Url, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
@@ -294,9 +292,6 @@ void SlayerAppLogic::InitializeSlayerApp(Engine& Runtime, GameValue Self)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	Runtime.SetStatic(Kind::SlayerApp,
-		Shared::SlayerAppStringQQGameUrl,
-		Runtime.ApplicationProperty(Self, Runtime.Intern(GameMessages::SlayerAppSetupLabel)));
 	Runtime.SetStatic(Kind::SlayerApp,
 		Shared::SlayerAppStringTj1Url,
 		Runtime.ApplicationProperty(Self, Runtime.Intern(GameMessages::SlayerAppSetupLabel2)));

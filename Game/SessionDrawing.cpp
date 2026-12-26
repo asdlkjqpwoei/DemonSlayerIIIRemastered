@@ -26,28 +26,30 @@ void GameSessionLogic::DrawBattleActor(Engine& Runtime, GameValue Self, GameValu
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	if (Runtime.Field(BattleActor, FieldId::BattleActorActionValues) == 0)
+	const GameValue Actions = Runtime.Field(BattleActor, FieldId::BattleActorActionValues);
+
+	if (!Actions)
 	{
 		return;
 	}
 
-	if (Runtime.Length(Runtime.Field(BattleActor, FieldId::BattleActorActionValues)) <= 0)
-	{
-		return;
-	}
+	const bool Hero = BattleActor == Runtime.Field(Self, FieldId::GameSessionHero);
 
-	for (GameValue Index = 0; Index < Runtime.Length(Runtime.Field(BattleActor, FieldId::BattleActorActionValues));
-		Index = IntMath::Add(Index, 1))
+	for (GameValue Index = 0; Index < Runtime.Length(Actions); ++Index)
 	{
-		for (GameValue Index2 = 0;
-			Index2 < Runtime.Length(Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index));
-			Index2 = IntMath::Add(Index2, 1))
+		const GameValue Pool = Runtime.At(Actions, Index);
+
+		for (GameValue Index2 = 0; Index2 < Runtime.Length(Pool); ++Index2)
 		{
-			const GameValue ActionValueEntry =
-				Runtime.At(Runtime.At(Runtime.Field(BattleActor, FieldId::BattleActorActionValues), Index), Index2);
+			const GameValue ActionValueEntry = Runtime.At(Pool, Index2);
 
-			if ((Runtime.At(ActionValueEntry, 0) == 1) && (Runtime.At(ActionValueEntry, 0) == 1))
+			if (Runtime.At(ActionValueEntry, 0) == 1)
 			{
+				// Spell family 1 is the lightning shield, including weapons reassigned in the trainer.
+				const bool Shield = Hero &&
+					Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Index), 4) == 1;
+				Scope.SetAnchor(
+					Shield ? SpriteAnchor{.Actor = BattleActor, .Motion = SpriteMotion::Attachment} : SpriteAnchor{});
 				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
 				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
 				const GameValue EquipmentImageEntry = Runtime.At(EquipmentImages, Runtime.At(ActionValueEntry, 11));
@@ -58,8 +60,10 @@ void GameSessionLogic::DrawBattleActor(Engine& Runtime, GameValue Self, GameValu
 				const GameValue AnimationTable = Runtime.At(AnimationTables, Runtime.At(ActionValueEntry, 7));
 				const GameValue AnimationTableEntry = Runtime.At(
 					ModelFrameGroupEntry, Runtime.At(Runtime.At(AnimationTable, Runtime.At(ActionValueEntry, 6)), 1));
-				const GameValue ActionValueEntry2Entry = Runtime.At(ActionValueEntry, 3);
-				const GameValue DrawBattleActorPart = IntMath::Subtract(Runtime.At(ActionValueEntry, 4), 30);
+				const GameValue WorldX =
+					Shield ? Runtime.Field(BattleActor, FieldId::StageDataWorldX) : Runtime.At(ActionValueEntry, 3);
+				const GameValue WorldY =
+					Shield ? Runtime.Field(BattleActor, FieldId::StageDataWorldY) : Runtime.At(ActionValueEntry, 4);
 				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
 				const GameValue ModelFrameEntry = Runtime.At(ModelFrames, Runtime.At(ActionValueEntry, 11));
 				const GameValue ActionValueEntry2Entry2 = int8_t(Runtime.At(ActionValueEntry, 5));
@@ -73,8 +77,8 @@ void GameSessionLogic::DrawBattleActor(Engine& Runtime, GameValue Self, GameValu
 					Canvas,
 					EquipmentImageEntry,
 					AnimationTableEntry,
-					ActionValueEntry2Entry,
-					DrawBattleActorPart,
+					WorldX,
+					IntMath::Subtract(WorldY, 30),
 					ModelFrameEntry,
 					ActionValueEntry2Entry2,
 					CounterEntry,
@@ -2542,7 +2546,7 @@ void GameSessionLogic::PaintAnimationScene(Engine& Runtime, GameValue Self)
 			LayoutRules::GameSessionPaintAnimationSceneTextLineAnchorY,
 			17);
 		const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawScoreDialogLabel27);
+		const GameValue Text = Runtime.Intern(GameMessages::GameCanvasReturnLabel);
 		const GameValue AdjustedCanvas =
 			IntMath::Subtract(IntMath::Subtract(CanvasSize::Width,
 								  IntMath::ShiftLeft(Runtime.Field(Canvas, FieldId::GameCanvasCharacterWidth), 1)),
@@ -2597,625 +2601,591 @@ void GameSessionLogic::PaintMenuScreen(Engine& Runtime, GameValue Self)
 {
 	const int ScreenId = int(Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0));
 
-	if (ScreenId == 33 || ScreenId == 34)
+	switch (ScreenId)
 	{
-		const int DialogSelection = int(Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0));
-
-		if (DialogSelection == 40 || DialogSelection == 41 || DialogSelection == 42 || DialogSelection == 43 ||
-			DialogSelection == 44 || DialogSelection == 45 || DialogSelection == 46)
+		case 1:
+		{
+			const GameValue Selections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+			GameCanvasLogic::DrawOverwritePrompt(Runtime,
+				Runtime.Field(Self, FieldId::GameSessionCanvas),
+				Runtime.At(Selections, Runtime.Field(Self, FieldId::GameSessionActivePage)),
+				Runtime.Field(Self, FieldId::GameSessionDialogState),
+				Runtime.Field(Self, FieldId::GameSessionDialogObject),
+				Runtime.Field(Self, FieldId::GameSessionEquipmentImages),
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrames),
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		case 3:
 		{
 			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-			const GameValue UpgradeCategoryEntry =
-				Runtime.At(Runtime.Field(Self, FieldId::GameSessionDialogSelection), 0);
-			const GameValue HudValues = Runtime.Field(Self, FieldId::GameSessionConfiguration);
-			const GameValue ScoreText = Runtime.Field(Self, FieldId::GameSessionScoreText);
-			const GameValue ScoreEditing = Runtime.Field(Self, FieldId::GameSessionScoreEditing);
-			const GameValue Font = Runtime.At(Runtime.Static(Kind::DrawingContext, Shared::DrawingContextFonts), 0);
+			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+			const GameValue Audio = Runtime.Field(Self, FieldId::GameSessionAudio);
+			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+			GameCanvasLogic::DrawAudioOptions(Runtime,
+				Canvas,
+				EquipmentImages,
+				Audio,
+				ModelFrames,
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		case 4:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+			const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+			const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 66);
+			const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 67);
+			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+			GameCanvasLogic::DrawControlHelp(Runtime,
+				Canvas,
+				EquipmentImages,
+				InventoryObject,
+				Counter,
+				Counter2,
+				ModelFrames,
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		case 5:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
 			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
 			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-			GameCanvasLogic::DrawScoreDialog(Runtime,
+			GameCanvasLogic::DrawCredits(Runtime,
 				Canvas,
-				UpgradeCategoryEntry,
-				HudValues,
-				ScoreText,
-				ScoreEditing,
-				Font,
 				EquipmentImages,
 				ModelFrames,
 				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
 		}
-	}
-	else
-	{
-		switch (ScreenId)
+		case 11:
 		{
-			case 1:
-			{
-				const GameValue Selections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-				GameCanvasLogic::DrawOverwritePrompt(Runtime,
-					Runtime.Field(Self, FieldId::GameSessionCanvas),
-					Runtime.At(Selections, Runtime.Field(Self, FieldId::GameSessionActivePage)),
-					Runtime.Field(Self, FieldId::GameSessionDialogState),
-					Runtime.Field(Self, FieldId::GameSessionDialogObject),
-					Runtime.Field(Self, FieldId::GameSessionEquipmentImages),
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrames),
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 3:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue Audio = Runtime.Field(Self, FieldId::GameSessionAudio);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawAudioOptions(Runtime,
-					Canvas,
-					EquipmentImages,
-					Audio,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 4:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 66);
-				const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 67);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawControlHelp(Runtime,
-					Canvas,
-					EquipmentImages,
-					InventoryObject,
-					Counter,
-					Counter2,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 5:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawCredits(Runtime,
-					Canvas,
-					EquipmentImages,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 11:
-			{
-				const GameValue MenuPages = Runtime.Field(Self, FieldId::SessionTablesMenuPages);
+			const GameValue MenuPages = Runtime.Field(Self, FieldId::SessionTablesMenuPages);
 
-				switch (int(Runtime.At(MenuPages, Runtime.Field(Self, FieldId::GameSessionActivePage))))
+			switch (int(Runtime.At(MenuPages, Runtime.Field(Self, FieldId::GameSessionActivePage))))
+			{
+				case 21:
 				{
-					case 21:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue HitModifiers = Runtime.Field(Self, FieldId::ProgressDataHitModifiers);
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						const GameValue ModelFrameGroups =
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups);
-						const GameValue Hero2 = Hero;
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue HitModifiers = Runtime.Field(Self, FieldId::ProgressDataHitModifiers);
+					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					const GameValue ModelFrameGroups = Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups);
+					const GameValue Hero2 = Hero;
 
-						const GameValue EquipmentImages2 = EquipmentImages;
-						const GameValue Canvas2 = Canvas;
-						const GameValue EquipmentImageEntry = Runtime.At(EquipmentImages, 27);
-						const GameValue ModelFrameGroupEntry = Runtime.At(Runtime.At(ModelFrameGroups, 27), 1);
-						GameCanvasLogic::DrawSpriteParts(Runtime,
-							Canvas,
-							EquipmentImageEntry,
-							ModelFrameGroupEntry,
-							0,
-							CanvasSize::Height,
-							Runtime.At(ModelFrames, 27),
-							1,
-							0,
-							0,
-							0,
-							0,
-							CanvasSize::Width,
-							LayoutRules::GameSessionPaintMenuScreenSpritePartsHeight);
-						const GameValue EquipmentImages2Entry = Runtime.At(EquipmentImages2, 31);
-						const GameValue ModelFrameGroupEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 31), 12);
-						GameCanvasLogic::DrawSpriteParts(Runtime,
-							Canvas,
-							EquipmentImages2Entry,
-							ModelFrameGroupEntry2,
-							0,
-							CanvasSize::Height,
-							Runtime.At(ModelFrames, 31),
-							1,
-							0,
-							0,
-							0,
-							0,
-							CanvasSize::Width,
-							LayoutRules::GameSessionPaintMenuScreenSpritePartsHeight);
-						GameCanvasLogic::ConfigureFont(Runtime,
-							RenderColors::RgbFDFFCA,
-							Runtime.At(Runtime.Field(Canvas, FieldId::GameCanvasFonts), 0));
-						const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
+					const GameValue EquipmentImages2 = EquipmentImages;
+					const GameValue Canvas2 = Canvas;
+					const GameValue EquipmentImageEntry = Runtime.At(EquipmentImages, 27);
+					const GameValue ModelFrameGroupEntry = Runtime.At(Runtime.At(ModelFrameGroups, 27), 1);
+					GameCanvasLogic::DrawSpriteParts(Runtime,
+						Canvas,
+						EquipmentImageEntry,
+						ModelFrameGroupEntry,
+						0,
+						CanvasSize::Height,
+						Runtime.At(ModelFrames, 27),
+						1,
+						0,
+						0,
+						0,
+						0,
+						CanvasSize::Width,
+						LayoutRules::GameSessionPaintMenuScreenSpritePartsHeight);
+					const GameValue EquipmentImages2Entry = Runtime.At(EquipmentImages2, 31);
+					const GameValue ModelFrameGroupEntry2 = Runtime.At(Runtime.At(ModelFrameGroups, 31), 12);
+					GameCanvasLogic::DrawSpriteParts(Runtime,
+						Canvas,
+						EquipmentImages2Entry,
+						ModelFrameGroupEntry2,
+						0,
+						CanvasSize::Height,
+						Runtime.At(ModelFrames, 31),
+						1,
+						0,
+						0,
+						0,
+						0,
+						CanvasSize::Width,
+						LayoutRules::GameSessionPaintMenuScreenSpritePartsHeight);
+					GameCanvasLogic::ConfigureFont(Runtime,
+						RenderColors::RgbFDFFCA,
+						Runtime.At(Runtime.Field(Canvas, FieldId::GameCanvasFonts), 0));
+					const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder = Runtime.AppendText(
-							TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel16));
-						const GameValue TextBuilder2 = Runtime.AppendNumber(
-							TextBuilder, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorProgressValues), 0));
-						Runtime.DrawTextLine(Graphics,
-							Runtime.FinishText(
-								Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameSessionPaintLabel))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorY,
-							20);
-						const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder = Runtime.AppendText(
+						TextBuffer, Runtime.Intern(GameMessages::GameCanvasDrawEnchantmentPanelLabel16));
+					const GameValue TextBuilder2 = Runtime.AppendNumber(
+						TextBuilder, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorProgressValues), 0));
+					Runtime.DrawTextLine(Graphics,
+						Runtime.FinishText(
+							Runtime.AppendText(TextBuilder2, Runtime.Intern(GameMessages::GameSessionPaintLabel))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorY,
+						20);
+					const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer2 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder3 =
-							Runtime.AppendText(TextBuffer2, Runtime.Intern(GameMessages::GameSessionPaintLabel2));
-						const GameValue TextBuilder4 = Runtime.AppendNumber(
-							TextBuilder3, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorHealth), 0));
-						const GameValue TextBuilder5 =
-							Runtime.AppendText(TextBuilder4, Runtime.Intern(ResourceNames::Path));
-						Runtime.DrawTextLine(Graphics2,
-							Runtime.FinishText(Runtime.AppendNumber(
-								TextBuilder5, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorHealth), 1))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep2,
-							20);
-						const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer3 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder3 =
+						Runtime.AppendText(TextBuffer2, Runtime.Intern(GameMessages::GameSessionPaintLabel2));
+					const GameValue TextBuilder4 = Runtime.AppendNumber(
+						TextBuilder3, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorHealth), 0));
+					const GameValue TextBuilder5 =
+						Runtime.AppendText(TextBuilder4, Runtime.Intern(ResourceNames::Path));
+					Runtime.DrawTextLine(Graphics2,
+						Runtime.FinishText(Runtime.AppendNumber(
+							TextBuilder5, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorHealth), 1))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep2,
+						20);
+					const GameValue Graphics3 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer3 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder6 =
-							Runtime.AppendText(TextBuffer3, Runtime.Intern(GameMessages::GameSessionPaintLabel3));
-						const GameValue TextBuilder7 = Runtime.AppendNumber(
-							TextBuilder6, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorEnergy), 0));
-						const GameValue TextBuilder8 =
-							Runtime.AppendText(TextBuilder7, Runtime.Intern(ResourceNames::Path));
-						Runtime.DrawTextLine(Graphics3,
-							Runtime.FinishText(Runtime.AppendNumber(
-								TextBuilder8, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorEnergy), 1))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep3,
-							20);
-						const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer4 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder6 =
+						Runtime.AppendText(TextBuffer3, Runtime.Intern(GameMessages::GameSessionPaintLabel3));
+					const GameValue TextBuilder7 = Runtime.AppendNumber(
+						TextBuilder6, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorEnergy), 0));
+					const GameValue TextBuilder8 =
+						Runtime.AppendText(TextBuilder7, Runtime.Intern(ResourceNames::Path));
+					Runtime.DrawTextLine(Graphics3,
+						Runtime.FinishText(Runtime.AppendNumber(
+							TextBuilder8, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorEnergy), 1))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorX,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep3,
+						20);
+					const GameValue Graphics4 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer4 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder9 =
-							Runtime.AppendText(TextBuffer4, Runtime.Intern(GameMessages::GameSessionPaintLabel4));
-						const GameValue TextBuilder10 = Runtime.AppendNumber(
-							TextBuilder9, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorAttackValues), 0));
-						const GameValue TextBuilder11 =
-							Runtime.AppendText(TextBuilder10, Runtime.Intern(GameMessages::GameSessionPaintLabel5));
-						const GameValue Session2 = Runtime.Field(Runtime.Field(Canvas2, FieldId::GameCanvasSession),
-							FieldId::SessionTablesEnchantmentValues);
-						const GameValue UpgradeCategoryEntry =
-							Runtime.At(Session2, Runtime.Field(Hero, FieldId::BattleActorUpgradeCategory));
-						const GameValue Session3 = Runtime.Field(
-							Runtime.Field(Canvas2, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentBonuses);
-						Runtime.DrawTextLine(Graphics4,
-							Runtime.FinishText(Runtime.AppendNumber(TextBuilder11,
-								Runtime.Divide(
-									IntMath::Multiply(UpgradeCategoryEntry,
-										Runtime.At(Session3, Runtime.Field(Hero2, FieldId::BattleActorUpgradeIndex))),
-									100))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep4,
-							20);
-						const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer5 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder9 =
+						Runtime.AppendText(TextBuffer4, Runtime.Intern(GameMessages::GameSessionPaintLabel4));
+					const GameValue TextBuilder10 = Runtime.AppendNumber(
+						TextBuilder9, Runtime.At(Runtime.Field(Hero, FieldId::BattleActorAttackValues), 0));
+					const GameValue TextBuilder11 =
+						Runtime.AppendText(TextBuilder10, Runtime.Intern(GameMessages::GameSessionPaintLabel5));
+					const GameValue Session2 = Runtime.Field(
+						Runtime.Field(Canvas2, FieldId::GameCanvasSession), FieldId::SessionTablesEnchantmentValues);
+					const GameValue UpgradeCategoryEntry =
+						Runtime.At(Session2, Runtime.Field(Hero, FieldId::BattleActorUpgradeCategory));
+					const GameValue Session3 = Runtime.Field(
+						Runtime.Field(Canvas2, FieldId::GameCanvasSession), FieldId::SessionTablesEquipmentBonuses);
+					Runtime.DrawTextLine(Graphics4,
+						Runtime.FinishText(Runtime.AppendNumber(TextBuilder11,
+							Runtime.Divide(
+								IntMath::Multiply(UpgradeCategoryEntry,
+									Runtime.At(Session3, Runtime.Field(Hero2, FieldId::BattleActorUpgradeIndex))),
+								100))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep4,
+						20);
+					const GameValue Graphics5 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer5 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder12 =
-							Runtime.AppendText(TextBuffer5, Runtime.Intern(GameMessages::GameSessionPaintLabel6));
-						const GameValue TextBuilder13 = Runtime.AppendNumber(
-							TextBuilder12, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHitValues), 0));
-						const GameValue TextBuilder14 =
-							Runtime.AppendText(TextBuilder13, Runtime.Intern(GameMessages::GameSessionPaintLabel5));
-						const GameValue HitValueEntry =
-							Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHitValues), 0);
-						Runtime.DrawTextLine(Graphics5,
-							Runtime.FinishText(Runtime.AppendNumber(TextBuilder14,
-								Runtime.Divide(IntMath::Multiply(HitValueEntry, Runtime.At(HitModifiers, 2)), 100))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep5,
-							20);
-						const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer6 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder12 =
+						Runtime.AppendText(TextBuffer5, Runtime.Intern(GameMessages::GameSessionPaintLabel6));
+					const GameValue TextBuilder13 = Runtime.AppendNumber(
+						TextBuilder12, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHitValues), 0));
+					const GameValue TextBuilder14 =
+						Runtime.AppendText(TextBuilder13, Runtime.Intern(GameMessages::GameSessionPaintLabel5));
+					const GameValue HitValueEntry = Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHitValues), 0);
+					Runtime.DrawTextLine(Graphics5,
+						Runtime.FinishText(Runtime.AppendNumber(TextBuilder14,
+							Runtime.Divide(IntMath::Multiply(HitValueEntry, Runtime.At(HitModifiers, 2)), 100))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep5,
+						20);
+					const GameValue Graphics6 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer6 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder15 =
-							Runtime.AppendText(TextBuffer6, Runtime.Intern(GameMessages::GameSessionPaintLabel7));
-						const GameValue TextBuilder16 = Runtime.AppendNumber(
-							TextBuilder15, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHudValues), 0));
-						const GameValue TextBuilder17 =
-							Runtime.AppendText(TextBuilder16, Runtime.Intern(ResourceNames::Path));
-						Runtime.DrawTextLine(Graphics6,
-							Runtime.FinishText(Runtime.AppendNumber(
-								TextBuilder17, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHudValues), 1))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep6,
-							20);
-						const GameValue Graphics7 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer7 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder15 =
+						Runtime.AppendText(TextBuffer6, Runtime.Intern(GameMessages::GameSessionPaintLabel7));
+					const GameValue TextBuilder16 = Runtime.AppendNumber(
+						TextBuilder15, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHudValues), 0));
+					const GameValue TextBuilder17 =
+						Runtime.AppendText(TextBuilder16, Runtime.Intern(ResourceNames::Path));
+					Runtime.DrawTextLine(Graphics6,
+						Runtime.FinishText(Runtime.AppendNumber(
+							TextBuilder17, Runtime.At(Runtime.Field(Hero2, FieldId::BattleActorHudValues), 1))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep6,
+						20);
+					const GameValue Graphics7 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer7 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder18 =
-							Runtime.AppendText(TextBuffer7, Runtime.Intern(GameMessages::GameSessionPaintLabel8));
-						const GameValue TextBuilder19 =
-							Runtime.AppendNumber(TextBuilder18, IntMath::Add(Runtime.At(HitModifiers, 0), 100));
-						Runtime.DrawTextLine(Graphics7,
-							Runtime.FinishText(Runtime.AppendText(
-								TextBuilder19, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep7,
-							20);
-						const GameValue Graphics8 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-						const GameValue TextBuffer8 = Runtime.New(Kind::StringBuffer);
+					const GameValue TextBuilder18 =
+						Runtime.AppendText(TextBuffer7, Runtime.Intern(GameMessages::GameSessionPaintLabel8));
+					const GameValue TextBuilder19 =
+						Runtime.AppendNumber(TextBuilder18, IntMath::Add(Runtime.At(HitModifiers, 0), 100));
+					Runtime.DrawTextLine(Graphics7,
+						Runtime.FinishText(Runtime.AppendText(
+							TextBuilder19, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep7,
+						20);
+					const GameValue Graphics8 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+					const GameValue TextBuffer8 = Runtime.New(Kind::StringBuffer);
 
-						const GameValue TextBuilder20 =
-							Runtime.AppendText(TextBuffer8, Runtime.Intern(GameMessages::GameSessionPaintLabel9));
-						const GameValue TextBuilder21 =
-							Runtime.AppendNumber(TextBuilder20, IntMath::Add(Runtime.At(HitModifiers, 1), 100));
-						Runtime.DrawTextLine(Graphics8,
-							Runtime.FinishText(Runtime.AppendText(
-								TextBuilder21, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
-							LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep8,
-							20);
-						break;
-					}
-					case 22:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-						const GameValue MenuLayer =
-							Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-						const GameValue HudValues = Runtime.Field(Self, FieldId::SessionTablesHudValues);
-						const GameValue EquipmentOrder = Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder);
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawWeaponDetails(Runtime,
-							Canvas,
-							EquipmentImages,
-							MenuLayer,
-							DialogState,
-							InventoryObject,
-							UpgradeRows,
-							HudValues,
-							EquipmentOrder,
-							MenuSelection,
-							Hero,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					case 23:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-						const GameValue MenuLayer =
-							Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue ItemOrder = Runtime.Field(Self, FieldId::SessionTablesItemOrder);
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawConsumablePrompt(Runtime,
-							Canvas,
-							EquipmentImages,
-							MenuLayer,
-							InventoryObject,
-							ItemOrder,
-							MenuSelection,
-							Inventory,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					case 24:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue MenuLayout = Runtime.Field(Self, FieldId::SessionTablesMenuLayout);
-						const GameValue DialogEvents = Runtime.Field(Self, FieldId::ProgressDataDialogEvents);
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawUnlockConditions(Runtime,
-							Canvas,
-							EquipmentImages,
-							InventoryObject,
-							MenuLayout,
-							DialogEvents,
-							MenuSelection,
-							Hero,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					case 25:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue MenuSpacing = Runtime.Field(Self, FieldId::SessionTablesMenuSpacing);
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawPlayTimeRewards(Runtime,
-							Canvas,
-							EquipmentImages,
-							InventoryObject,
-							MenuSpacing,
-							MenuSelection,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					default:
-					{
-						break;
-					}
+					const GameValue TextBuilder20 =
+						Runtime.AppendText(TextBuffer8, Runtime.Intern(GameMessages::GameSessionPaintLabel9));
+					const GameValue TextBuilder21 =
+						Runtime.AppendNumber(TextBuilder20, IntMath::Add(Runtime.At(HitModifiers, 1), 100));
+					Runtime.DrawTextLine(Graphics8,
+						Runtime.FinishText(Runtime.AppendText(
+							TextBuilder21, Runtime.Intern(GameMessages::GameCanvasDrawPlayTimeRewardsLabel11))),
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorXStep2,
+						LayoutRules::GameSessionPaintMenuScreenTextLineAnchorYStep8,
+						20);
+					break;
 				}
-
-				break;
-			}
-			case 12:
-			{
-				const GameValue InventoryChoices = Runtime.Field(Self, FieldId::SessionTablesInventoryChoices);
-
-				switch (int(Runtime.At(InventoryChoices, Runtime.Field(Self, FieldId::GameSessionActivePage))))
+				case 22:
 				{
-					case 27:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
-						const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-						const GameValue StatChanges = Runtime.Field(Self, FieldId::SessionTablesStatChanges);
-						const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-						const GameValue MenuLayer =
-							Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawItemPanel(Runtime,
-							Canvas,
-							EquipmentImages,
-							InventoryObject,
-							DialogState,
-							Inventory,
-							StatChanges,
-							MenuLayer,
-							MenuSelection,
-							Hero,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					case 28:
-					{
-						const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-						const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-						const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-						const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
-						const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
-						const GameValue ItemChanges = Runtime.Field(Self, FieldId::SessionTablesItemChanges);
-						const GameValue EquipmentMenuOrder =
-							Runtime.Field(Self, FieldId::SessionTablesEquipmentMenuOrder);
-						const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-						const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-						const GameValue MenuLayer =
-							Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-						const GameValue MenuSelection =
-							Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-						const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-						const GameValue MenuTextEntry =
-							Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-						const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-						GameCanvasLogic::DrawSellDialog(Runtime,
-							Canvas,
-							EquipmentImages,
-							InventoryObject,
-							DialogState,
-							Inventory,
-							ItemChanges,
-							EquipmentMenuOrder,
-							UpgradeRows,
-							MenuLayer,
-							MenuSelection,
-							Hero,
-							MenuTextEntry,
-							ModelFrames,
-							Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-						break;
-					}
-					default:
-					{
-						break;
-					}
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+					const GameValue MenuLayer =
+						Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
+					const GameValue HudValues = Runtime.Field(Self, FieldId::SessionTablesHudValues);
+					const GameValue EquipmentOrder = Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder);
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawWeaponDetails(Runtime,
+						Canvas,
+						EquipmentImages,
+						MenuLayer,
+						DialogState,
+						InventoryObject,
+						UpgradeRows,
+						HudValues,
+						EquipmentOrder,
+						MenuSelection,
+						Hero,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
 				}
+				case 23:
+				{
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+					const GameValue MenuLayer =
+						Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue ItemOrder = Runtime.Field(Self, FieldId::SessionTablesItemOrder);
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawConsumablePrompt(Runtime,
+						Canvas,
+						EquipmentImages,
+						MenuLayer,
+						InventoryObject,
+						ItemOrder,
+						MenuSelection,
+						Inventory,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
+				}
+				case 24:
+				{
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue MenuLayout = Runtime.Field(Self, FieldId::SessionTablesMenuLayout);
+					const GameValue DialogEvents = Runtime.Field(Self, FieldId::ProgressDataDialogEvents);
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawUnlockConditions(Runtime,
+						Canvas,
+						EquipmentImages,
+						InventoryObject,
+						MenuLayout,
+						DialogEvents,
+						MenuSelection,
+						Hero,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
+				}
+				case 25:
+				{
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue MenuSpacing = Runtime.Field(Self, FieldId::SessionTablesMenuSpacing);
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawPlayTimeRewards(Runtime,
+						Canvas,
+						EquipmentImages,
+						InventoryObject,
+						MenuSpacing,
+						MenuSelection,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
+				}
+				default:
+				{
+					break;
+				}
+			}
 
-				break;
-			}
-			case 21:
+			break;
+		}
+		case 12:
+		{
+			const GameValue InventoryChoices = Runtime.Field(Self, FieldId::SessionTablesInventoryChoices);
+
+			switch (int(Runtime.At(InventoryChoices, Runtime.Field(Self, FieldId::GameSessionActivePage))))
 			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue DialogText = Runtime.Field(Self, FieldId::SessionResourcesDialogText);
-				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 42);
-				const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43);
-				const GameValue Counter3 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 65);
-				const GameValue Counter4 = Counter2;
-				const GameValue Canvas2 = Canvas;
-				Runtime.SetBrushColor(
-					Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbD0A460);
-				const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-				Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
-				Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
-					0,
-					0,
-					LayoutRules::GameSessionPaintMenuScreenSetClipBoxWidth,
-					LayoutRules::GameSessionPaintMenuScreenSetClipBoxHeight);
-				const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
-				const GameValue ScaledCounter = IntMath::ShiftRight(IntMath::Subtract(CanvasSize::Width, Counter3), 1);
-				GameCanvasLogic::Render(Runtime,
-					Graphics2,
-					DialogText,
-					RenderColors::RgbD0A460,
-					ScaledCounter,
-					Counter,
-					Counter4,
-					Counter3,
-					Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
-				GameCanvasLogic::FillRectangle(Runtime,
-					0,
-					LayoutRules::GameSessionPaintMenuScreenFillRectangleY,
-					LayoutRules::GameSessionPaintMenuScreenFillRectangleWidth,
-					LayoutRules::GameSessionPaintMenuScreenFillRectangleHeight,
-					RenderColors::Black);
-				const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEndingLabel7);
-				GameCanvasLogic::DrawString(Runtime,
-					Canvas2,
-					Text,
-					LayoutRules::GameSessionPaintMenuScreenStringLeft,
-					LayoutRules::GameSessionPaintMenuScreenStringTop,
-					17,
-					RenderColors::White,
-					Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
-				break;
+				case 27:
+				{
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
+					const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+					const GameValue StatChanges = Runtime.Field(Self, FieldId::SessionTablesStatChanges);
+					const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+					const GameValue MenuLayer =
+						Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawItemPanel(Runtime,
+						Canvas,
+						EquipmentImages,
+						InventoryObject,
+						DialogState,
+						Inventory,
+						StatChanges,
+						MenuLayer,
+						MenuSelection,
+						Hero,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
+				}
+				case 28:
+				{
+					const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+					const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+					const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+					const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
+					const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+					const GameValue ItemChanges = Runtime.Field(Self, FieldId::SessionTablesItemChanges);
+					const GameValue EquipmentMenuOrder = Runtime.Field(Self, FieldId::SessionTablesEquipmentMenuOrder);
+					const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
+					const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+					const GameValue MenuLayer =
+						Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+					const GameValue MenuSelection =
+						Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+					const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+					const GameValue MenuTextEntry =
+						Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+					const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+					GameCanvasLogic::DrawSellDialog(Runtime,
+						Canvas,
+						EquipmentImages,
+						InventoryObject,
+						DialogState,
+						Inventory,
+						ItemChanges,
+						EquipmentMenuOrder,
+						UpgradeRows,
+						MenuLayer,
+						MenuSelection,
+						Hero,
+						MenuTextEntry,
+						ModelFrames,
+						Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+					break;
+				}
+				default:
+				{
+					break;
+				}
 			}
-			case 28:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-				const GameValue HudValues = Runtime.Field(Self, FieldId::SessionTablesHudValues);
-				const GameValue MenuLayout = Runtime.Field(Self, FieldId::SessionTablesMenuLayout);
-				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-				const GameValue DialogEvents = Runtime.Field(Self, FieldId::ProgressDataDialogEvents);
-				const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-				const GameValue MenuLayer = Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-				const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
-				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-				const GameValue MenuSelection =
-					Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-				const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
-				const GameValue MenuTextEntry =
-					Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawEnchantmentPanel(Runtime,
-					Canvas,
-					EquipmentImages,
-					UpgradeRows,
-					HudValues,
-					MenuLayout,
-					InventoryObject,
-					DialogEvents,
-					MenuLayer,
-					DialogState,
-					MenuSelection,
-					Hero,
-					MenuTextEntry,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 30:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				GameCanvasLogic::DrawEnding(
-					Runtime, Canvas, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 39));
-				break;
-			}
-			case 31:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue RewardIndex = Runtime.Field(Self, FieldId::SessionTablesRewardIndex);
-				const GameValue RewardProgress = Runtime.Field(Self, FieldId::SessionTablesRewardProgress);
-				const GameValue RewardAmount = Runtime.Field(Self, FieldId::SessionTablesRewardAmount);
-				const GameValue MenuLabels = Runtime.Field(Self, FieldId::SessionTablesMenuLabels);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawEquipmentOptions(Runtime,
-					Canvas,
-					EquipmentImages,
-					RewardIndex,
-					RewardProgress,
-					RewardAmount,
-					MenuLabels,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			case 32:
-			{
-				const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
-				const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
-				const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
-				const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
-				const GameValue MenuLayer = Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
-				const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
-				const GameValue MenuSelection =
-					Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
-				const GameValue HelpText = Runtime.Field(Self, FieldId::SessionTablesHelpText);
-				const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 66);
-				const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 67);
-				const GameValue LinesPerPage = Runtime.Field(Self, FieldId::SessionTablesLinesPerPage);
-				const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
-				GameCanvasLogic::DrawBossList(Runtime,
-					Canvas,
-					EquipmentImages,
-					InventoryObject,
-					MenuLayer,
-					MenuSelection,
-					HelpText,
-					Counter,
-					Counter2,
-					LinesPerPage,
-					ModelFrames,
-					Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
-				break;
-			}
-			default:
-			{
-				break;
-			}
+
+			break;
+		}
+		case 21:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			const GameValue DialogText = Runtime.Field(Self, FieldId::SessionResourcesDialogText);
+			const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 42);
+			const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 43);
+			const GameValue Counter3 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 65);
+			const GameValue Counter4 = Counter2;
+			const GameValue Canvas2 = Canvas;
+			Runtime.SetBrushColor(
+				Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics), RenderColors::RgbD0A460);
+			const GameValue Graphics = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			Runtime.SetBrushFont(Graphics, Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
+			Runtime.SetClip(Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics),
+				0,
+				0,
+				LayoutRules::GameSessionPaintMenuScreenSetClipBoxWidth,
+				LayoutRules::GameSessionPaintMenuScreenSetClipBoxHeight);
+			const GameValue Graphics2 = Runtime.Static(Kind::GameCanvas, Shared::GameCanvasGraphics);
+			const GameValue ScaledCounter = IntMath::ShiftRight(IntMath::Subtract(CanvasSize::Width, Counter3), 1);
+			GameCanvasLogic::Render(Runtime,
+				Graphics2,
+				DialogText,
+				RenderColors::RgbD0A460,
+				ScaledCounter,
+				Counter,
+				Counter4,
+				Counter3,
+				Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
+			GameCanvasLogic::FillRectangle(Runtime,
+				0,
+				LayoutRules::GameSessionPaintMenuScreenFillRectangleY,
+				LayoutRules::GameSessionPaintMenuScreenFillRectangleWidth,
+				LayoutRules::GameSessionPaintMenuScreenFillRectangleHeight,
+				RenderColors::Black);
+			const GameValue Text = Runtime.Intern(GameMessages::GameCanvasDrawEndingLabel7);
+			GameCanvasLogic::DrawString(Runtime,
+				Canvas2,
+				Text,
+				LayoutRules::GameSessionPaintMenuScreenStringLeft,
+				LayoutRules::GameSessionPaintMenuScreenStringTop,
+				17,
+				RenderColors::White,
+				Runtime.At(Runtime.Field(Canvas2, FieldId::GameCanvasFonts), 0));
+			break;
+		}
+		case 28:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+			const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
+			const GameValue HudValues = Runtime.Field(Self, FieldId::SessionTablesHudValues);
+			const GameValue MenuLayout = Runtime.Field(Self, FieldId::SessionTablesMenuLayout);
+			const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+			const GameValue DialogEvents = Runtime.Field(Self, FieldId::ProgressDataDialogEvents);
+			const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+			const GameValue MenuLayer = Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+			const GameValue DialogState = Runtime.Field(Self, FieldId::GameSessionDialogState);
+			const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+			const GameValue MenuSelection =
+				Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+			const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+			const GameValue MenuTextEntry =
+				Runtime.At(Runtime.At(Runtime.Field(Self, FieldId::SessionResourcesMenuText), 1), 0);
+			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+			GameCanvasLogic::DrawEnchantmentPanel(Runtime,
+				Canvas,
+				EquipmentImages,
+				UpgradeRows,
+				HudValues,
+				MenuLayout,
+				InventoryObject,
+				DialogEvents,
+				MenuLayer,
+				DialogState,
+				MenuSelection,
+				Hero,
+				MenuTextEntry,
+				ModelFrames,
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		case 30:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			GameCanvasLogic::DrawEnding(
+				Runtime, Canvas, Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 39));
+			break;
+		}
+		case 31:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+			const GameValue RewardIndex = Runtime.Field(Self, FieldId::SessionTablesRewardIndex);
+			const GameValue RewardProgress = Runtime.Field(Self, FieldId::SessionTablesRewardProgress);
+			const GameValue RewardAmount = Runtime.Field(Self, FieldId::SessionTablesRewardAmount);
+			const GameValue MenuLabels = Runtime.Field(Self, FieldId::SessionTablesMenuLabels);
+			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+			GameCanvasLogic::DrawEquipmentOptions(Runtime,
+				Canvas,
+				EquipmentImages,
+				RewardIndex,
+				RewardProgress,
+				RewardAmount,
+				MenuLabels,
+				ModelFrames,
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		case 32:
+		{
+			const GameValue Canvas = Runtime.Field(Self, FieldId::GameSessionCanvas);
+			const GameValue EquipmentImages = Runtime.Field(Self, FieldId::GameSessionEquipmentImages);
+			const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
+			const GameValue MenuLayers = Runtime.Field(Self, FieldId::GameSessionMenuLayers);
+			const GameValue MenuLayer = Runtime.At(MenuLayers, Runtime.Field(Self, FieldId::GameSessionActivePage));
+			const GameValue MenuSelections = Runtime.Field(Self, FieldId::GameSessionMenuSelections);
+			const GameValue MenuSelection =
+				Runtime.At(MenuSelections, Runtime.Field(Self, FieldId::GameSessionActivePage));
+			const GameValue HelpText = Runtime.Field(Self, FieldId::SessionTablesHelpText);
+			const GameValue Counter = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 66);
+			const GameValue Counter2 = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 67);
+			const GameValue LinesPerPage = Runtime.Field(Self, FieldId::SessionTablesLinesPerPage);
+			const GameValue ModelFrames = Runtime.Field(Self, FieldId::AnimationLibraryModelFrames);
+			GameCanvasLogic::DrawBossList(Runtime,
+				Canvas,
+				EquipmentImages,
+				InventoryObject,
+				MenuLayer,
+				MenuSelection,
+				HelpText,
+				Counter,
+				Counter2,
+				LinesPerPage,
+				ModelFrames,
+				Runtime.Field(Self, FieldId::AnimationLibraryModelFrameGroups));
+			break;
+		}
+		default:
+		{
+			break;
 		}
 	}
 }

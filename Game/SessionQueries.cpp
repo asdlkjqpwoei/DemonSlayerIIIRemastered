@@ -584,6 +584,75 @@ GameValue GameSessionLogic::IntersectionBounds(Engine& Runtime,
 	return BuildHitRangeCells;
 }
 
+GameValue GameSessionLogic::ItemCapacity(Engine& Runtime, GameValue Self, GameValue Item)
+{
+	const GameValue Inventory = Runtime.Field(Self, FieldId::SessionTablesInventory);
+
+	if (Item < 0 || Item > 27)
+	{
+		return 0;
+	}
+
+	if (Item <= 2)
+	{
+		return Runtime.At(Inventory, Item) == 0;
+	}
+
+	if (Item == 3)
+	{
+		const GameValue Level =
+			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorProgressValues);
+		return Runtime.At(Level, 0) < Runtime.At(Level, 1);
+	}
+
+	if ((Item >= 4 && Item <= 7) || (Item >= 9 && Item <= 11))
+	{
+		// Permanent potions and coin drops take effect immediately.
+		return 1;
+	}
+
+	const GameValue Limit = Runtime.At(Inventory, 2) == 1 ? 999 : 10;
+	GameValue Space = Limit - ItemCount(Runtime, Self, Item);
+
+	if (Item >= 18)
+	{
+		const GameValue Slots = Runtime.Field(Self, FieldId::SessionTablesUpgradeRowCount);
+		Space = std::min(Space, Slots - Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder)));
+	}
+
+	return std::max<GameValue>(0, Space);
+}
+
+GameValue GameSessionLogic::ItemCount(Engine& Runtime, GameValue Self, GameValue Item)
+{
+	if (Item < 0 || Item > 27)
+	{
+		return 0;
+	}
+
+	if (Item < 18)
+	{
+		return Runtime.At(Runtime.Field(Self, FieldId::SessionTablesInventory), Item);
+	}
+
+	// The initial weapon is equipped before the inventory's weapon counts are populated.
+	const GameValue Order = Runtime.Field(Self, FieldId::SessionTablesEquipmentOrder);
+	const GameValue Weapons = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
+	GameValue Count = 0;
+
+	for (GameValue Index = 0; Index < Runtime.Length(Order); ++Index)
+	{
+		const GameValue Record = Runtime.At(Weapons, Runtime.At(Order, Index));
+
+		if (Runtime.At(Record, 1) == Item - 18)
+		{
+			++Count;
+		}
+	}
+
+	return Count;
+}
+
 GameValue GameSessionLogic::ItemValue(
 	Engine& Runtime, GameValue Self, GameValue InDrawItemPanelDataEntry, GameValue Index)
 {
@@ -864,6 +933,11 @@ GameValue GameSessionLogic::TierBonus(Engine& Runtime, GameValue Index)
 {
 	Frame Scope(Runtime, Kind::GameSession, __FUNCTION__);
 
+	if (Runtime.Combat().FreeMagic)
+	{
+		return 0;
+	}
+
 	const GameValue TierBonusCells = Runtime.LoadTable(GameTables::GameSessionTierBonusCells);
 	return Runtime.At(TierBonusCells, Index);
 }
@@ -872,8 +946,41 @@ GameValue GameSessionLogic::TierPercent(Engine& Runtime, GameValue Index)
 {
 	Frame Scope(Runtime, Kind::GameSession, __FUNCTION__);
 
+	if (Runtime.Combat().FreeMagic)
+	{
+		return 0;
+	}
+
 	const GameValue TierPercentCells = Runtime.LoadTable(GameTables::GameSessionTierPercentCells);
 	return Runtime.At(TierPercentCells, Index);
+}
+
+bool GameSessionLogic::TryCastMagic(Engine& Runtime, GameValue Self)
+{
+	const GameValue Remaining = Runtime.At(Runtime.Field(Self, FieldId::SessionTablesCounters), 6);
+
+	if (Remaining != 0)
+	{
+		return Remaining > 0;
+	}
+
+	const GameValue Hero = Runtime.Field(Self, FieldId::GameSessionHero);
+	const GameValue Energy = Runtime.Field(Hero, FieldId::BattleActorEnergy);
+	const GameValue Variant = Runtime.Field(Hero, FieldId::StageDataVariantIndex);
+	const GameValue Skill = Runtime.At(Runtime.Field(Self, FieldId::ProgressDataHeroAttributes), Variant);
+	const GameValue Cost = TierPercent(Runtime, Runtime.At(Skill, 12));
+
+	if (Runtime.At(Energy, 0) < Cost)
+	{
+		return false;
+	}
+
+	if (Runtime.Field(Self, FieldId::AnimationLibraryStageIndex))
+	{
+		Runtime.SetAt(Energy, 0, Runtime.At(Energy, 0) - Cost);
+	}
+
+	return true;
 }
 
 GameValue GameSessionLogic::UnlockPercentage(Engine& Runtime, GameValue Self)

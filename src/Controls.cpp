@@ -23,6 +23,11 @@ Wide Controls::Expand(std::wstring_view Line, bool Controller) const
 		const std::wstring_view Action = Token == L"Accept" ? (Controller ? L"Confirm" : L"Attack") : Token;
 		std::map<Wide, std::array<Wide, 2>, std::less<>>::const_iterator Found = Labels.find(Action);
 
+		if (Token == L"PauseMenu" && (Found == Labels.end() || Found->second[Controller].empty()))
+		{
+			Found = Labels.find(L"Confirm");
+		}
+
 		if (Token == L"Accept" && Found != Labels.end() && Found->second[Controller].empty())
 		{
 			const std::wstring_view Alternate = Controller ? L"Attack" : L"Confirm";
@@ -109,32 +114,30 @@ void Controls::Parse(const std::string& Document)
 	static const std::map<Text, int> Actions = {{"Attack", Attack},
 		{"Confirm", Confirm},
 		{"Back", Back},
+		{"PauseMenu", PauseMenu},
 		{"FastForward", FastForward},
 		{"Skip", Skip},
 		{"Up", Up},
 		{"Down", Down},
 		{"Left", Left},
 		{"Right", Right},
-		{"Digit0", Digit0},
-		{"Digit1", Digit1},
-		{"Digit2", Digit2},
-		{"Digit3", Digit3},
-		{"Digit4", Digit4},
-		{"Digit5", Digit5},
-		{"Digit6", Digit6},
-		{"Digit7", Digit7},
-		{"Digit8", Digit8},
-		{"Digit9", Digit9},
-		{"Star", Star},
-		{"Hash", Hash},
-		{"Reward1", Reward1},
-		{"Reward2", Reward2},
-		{"Reward3", Reward3},
-		{"Reward4", Reward4},
+		{"JumpLeft", JumpLeft},
+		{"JumpRight", JumpRight},
+		{"Magic", Magic},
+		{"ViewMap", ViewMap},
+		{"Shop", Shop},
+		{"Guide", Guide},
 		{"Pause", Pause},
 		{"Mute", Mute},
 		{"GameSpeed", GameSpeed},
 		{"Trainer", OpenTrainer}};
+	// Import only actions that still exist. Phone-only rows must not re-enable their alternate keys.
+	static const std::map<Text, Text> FormerNames = {{"Digit1", "JumpLeft"},
+		{"Digit3", "JumpRight"},
+		{"Digit9", "Magic"},
+		{"Digit0", "ViewMap"},
+		{"Star", "Shop"},
+		{"Hash", "Guide"}};
 	Controls Parsed;
 	std::set<int> Assigned;
 	std::istringstream Stream(Document.starts_with("\xEF\xBB\xBF") ? Document.substr(3) : Document);
@@ -152,7 +155,16 @@ void Controls::Parse(const std::string& Document)
 		size_t Break = Row.find(':');
 		Text Name = Trim(Row.substr(0, Break));
 
-		if ((Name == "Fullscreen" || Name == "DisplayMode") && Break != Text::npos)
+		const bool Former = FormerNames.contains(Name);
+
+		if (Former)
+		{
+			Name = FormerNames.at(Name);
+		}
+		else if ((Name == "Fullscreen" || Name == "DisplayMode" || Name == "Digit2" || Name == "Digit4" ||
+					 Name == "Digit5" || Name == "Digit6" || Name == "Digit7" || Name == "Digit8" ||
+					 Name == "Reward1" || Name == "Reward2" || Name == "Reward3" || Name == "Reward4") &&
+			Break != Text::npos)
 		{
 			continue;
 		}
@@ -179,6 +191,15 @@ void Controls::Parse(const std::string& Document)
 		{
 			size_t Comma = List.find(',');
 			Text Key = Trim(List.substr(0, Comma));
+			List = Comma == Text::npos ? Text{} : Trim(List.substr(Comma + 1));
+
+			if (Former &&
+				((Action == Magic && Key == "U") || (Action == ViewMap && Key == "I") ||
+					(Key.size() == 1 && Key[0] >= '0' && Key[0] <= '9') || Key.starts_with("Num")))
+			{
+				continue;
+			}
+
 			int Source = SourceId(Key);
 
 			if (!Source || !Layer.emplace(Source, Action).second)
@@ -209,37 +230,27 @@ void Controls::Parse(const std::string& Document)
 				const std::map<Text, Wide>::const_iterator Short = Compact.find(Physical);
 				Label = Short == Compact.end() ? Wide(Physical.begin(), Physical.end()) : Short->second;
 			}
-
-			List = Comma == Text::npos ? Text{} : Trim(List.substr(Comma + 1));
 		}
 	}
 
-	// Recognize the original phone layout without displacing custom Q/E bindings.
-	if (!Assigned.contains(OpenTrainer))
+	// Profiles from before PauseMenu used Esc as a second equipment/back key.
+	if (Assigned.insert(PauseMenu).second && Parsed.Lookup(VK_ESCAPE, false) == Back)
 	{
-		if (Parsed.Lookup('K', false) == Digit1 && Parsed.Lookup('M', false) == Digit3 && !Parsed.Lookup('Q', true) &&
-			!Parsed.Lookup('E', true))
-		{
-			Parsed.Normal['Q'] = Digit1;
-			Parsed.Normal['E'] = Digit3;
-			Parsed.Normal['K'] = Digit9;
-			Parsed.Normal['M'] = Digit0;
-			Parsed.Labels[L"Digit1"][0] = L"Q";
-			Parsed.Labels[L"Digit3"][0] = L"E";
-			Parsed.Labels[L"Digit9"][0] = L"K";
-			Parsed.Labels[L"Digit0"][0] = L"M";
+		Parsed.Normal[VK_ESCAPE] = PauseMenu;
+		Parsed.Labels[L"PauseMenu"][0] = L"Esc";
+	}
 
-			if (Parsed.Lookup('L', false) == Back && Parsed.Labels[L"Back"][0] == L"Esc")
-			{
-				Parsed.Labels[L"Back"][0] = L"L";
-			}
-		}
-
-		if (Parsed.Lookup('2', false) == Digit2 && Parsed.Lookup(VK_NUMPAD2, false) == Digit2)
-		{
-			Parsed.Normal.erase('2');
-			Parsed.Labels[L"Digit2"][0] = L"Num2";
-		}
+	if (!Assigned.contains(OpenTrainer) && Parsed.Lookup('K', false) == JumpLeft &&
+		Parsed.Lookup('M', false) == JumpRight && !Parsed.Lookup('Q', true) && !Parsed.Lookup('E', true))
+	{
+		Parsed.Normal['Q'] = JumpLeft;
+		Parsed.Normal['E'] = JumpRight;
+		Parsed.Normal['K'] = Magic;
+		Parsed.Normal['M'] = ViewMap;
+		Parsed.Labels[L"JumpLeft"][0] = L"Q";
+		Parsed.Labels[L"JumpRight"][0] = L"E";
+		Parsed.Labels[L"Magic"][0] = L"K";
+		Parsed.Labels[L"ViewMap"][0] = L"M";
 	}
 
 	// An explicit empty binding disables the corresponding shortcut.

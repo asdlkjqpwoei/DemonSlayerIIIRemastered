@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "ActorScript.h"
 #include "IntegerMath.h"
 #include "Symbols.h"
@@ -56,7 +57,7 @@ void ActorScript::Advance(int Words)
 
 void ActorScript::BranchOnAttack()
 {
-	if (GameSessionLogic::IsHeld(Runtime, Session, 53) != 1 && GameSessionLogic::IsHeld(Runtime, Session, -5) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Session, -5) != 1)
 	{
 		GameSessionLogic::SetActorState(Runtime, Actor, Operand(2), 0);
 		Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
@@ -94,10 +95,9 @@ void ActorScript::BranchOnCounter()
 void ActorScript::BranchOnDirection()
 {
 	if (Runtime.At(Runtime.Field(Session, FieldId::SessionTablesCounters), 0) != 0 ||
-		(GameSessionLogic::IsHeld(Runtime, Session, 52) != 1 && GameSessionLogic::IsHeld(Runtime, Session, -3) != 1 ||
+		(GameSessionLogic::IsHeld(Runtime, Session, -3) != 1 ||
 			Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero), FieldId::StageDataFacing) != 1) &&
-			(GameSessionLogic::IsHeld(Runtime, Session, 54) != 1 &&
-					GameSessionLogic::IsHeld(Runtime, Session, -4) != 1 ||
+			(GameSessionLogic::IsHeld(Runtime, Session, -4) != 1 ||
 				Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero), FieldId::StageDataFacing) != 2))
 	{
 		Runtime.SetAt(Runtime.Field(Session, FieldId::SessionTablesCounters), 0, int16_t(0));
@@ -115,83 +115,10 @@ void ActorScript::BranchOnDirection()
 
 void ActorScript::BranchOnSkill()
 {
-	if (GameSessionLogic::IsHeld(Runtime, Session, 57) != 1 && GameSessionLogic::IsHeld(Runtime, Session, 55) != 1)
-	{
-		GameSessionLogic::SetActorState(Runtime, Actor, Operand(2), 0);
-		Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
-	}
-	else
-	{
-		if (Runtime.At(Runtime.Field(Session, FieldId::SessionTablesCounters), 6) <= 0)
-		{
-			if (Runtime.At(Runtime.Field(Session, FieldId::SessionTablesCounters), 6) != 0)
-			{
-				GameSessionLogic::SetActorState(Runtime, Actor, Operand(2), 0);
-				Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
-			}
-			else
-			{
-				const GameValue HeroEntry = Runtime.At(
-					Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 0);
-				const GameValue HeroAttributes2 = Runtime.Field(Session, FieldId::ProgressDataHeroAttributes);
-
-				if (IntMath::Subtract(HeroEntry,
-						GameSessionLogic::TierPercent(Runtime,
-							Runtime.At(Runtime.At(HeroAttributes2,
-										   Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero),
-											   FieldId::StageDataVariantIndex)),
-								12))) < 0)
-				{
-					GameSessionLogic::SetActorState(Runtime, Actor, Operand(2), 0);
-					Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
-				}
-				else
-				{
-					if (Runtime.At(Runtime.Field(Session, FieldId::SessionTablesCounters), 6) == 0 &&
-						Runtime.Field(Session, FieldId::AnimationLibraryStageIndex) != 0)
-					{
-						const GameValue Energy =
-							Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-						const GameValue EnergyEntry = Runtime.At(Energy, 0);
-						const GameValue HeroAttributes = Runtime.Field(Session, FieldId::ProgressDataHeroAttributes);
-						Runtime.SetAt(Energy,
-							0,
-							IntMath::Subtract(EnergyEntry,
-								GameSessionLogic::TierPercent(Runtime,
-									Runtime.At(Runtime.At(HeroAttributes,
-												   Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero),
-													   FieldId::StageDataVariantIndex)),
-										12))));
-					}
-
-					GameSessionLogic::SetActorState(Runtime, Actor, Operand(1), 0);
-					Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
-				}
-			}
-		}
-		else
-		{
-			if (Runtime.At(Runtime.Field(Session, FieldId::SessionTablesCounters), 6) == 0 &&
-				Runtime.Field(Session, FieldId::AnimationLibraryStageIndex) != 0)
-			{
-				const GameValue Energy =
-					Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero), FieldId::BattleActorEnergy);
-				const GameValue EnergyEntry = Runtime.At(Energy, 0);
-				const GameValue HeroAttributes2 = Runtime.Field(Session, FieldId::ProgressDataHeroAttributes);
-				Runtime.SetAt(Energy,
-					0,
-					IntMath::Subtract(EnergyEntry,
-						GameSessionLogic::TierPercent(Runtime,
-							Runtime.At(Runtime.At(HeroAttributes2,
-										   Runtime.Field(Runtime.Field(Session, FieldId::GameSessionHero),
-											   FieldId::StageDataVariantIndex)),
-								12))));
-			}
-
-			GameSessionLogic::SetActorState(Runtime, Actor, Operand(1), 0);
-			Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
-		}
-	}
+	const bool Repeat = GameSessionLogic::IsHeld(Runtime, Session, ActionCode::Magic) &&
+		GameSessionLogic::TryCastMagic(Runtime, Session);
+	GameSessionLogic::SetActorState(Runtime, Actor, Operand(Repeat ? 1 : 2), 0);
+	Runtime.SetField(Actor, FieldId::StageDataRestartAction, 1);
 }
 
 void ActorScript::ChooseVariant()
@@ -637,7 +564,7 @@ bool ActorScript::Execute(GameValue Command)
 
 bool ActorScript::HandleHeroCommand()
 {
-	if (GameSessionLogic::IsHeld(Runtime, Session, 57) == 1 || GameSessionLogic::IsHeld(Runtime, Session, 55) == 1)
+	if (GameSessionLogic::IsHeld(Runtime, Session, ActionCode::Magic) == 1)
 	{
 		return false;
 	}

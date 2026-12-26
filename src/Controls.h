@@ -12,26 +12,18 @@ enum ActionCode : int
 	Back = -7,
 	FastForward = -8,
 	Skip = -9,
-	Hash = 35,
-	Star = 42,
-	Digit0 = 48,
-	Digit1,
-	Digit2,
-	Digit3,
-	Digit4,
-	Digit5,
-	Digit6,
-	Digit7,
-	Digit8,
-	Digit9,
-	Reward1 = 103,
-	Reward2,
-	Reward3,
-	Reward4,
+	// Preserve the action IDs used by recorded input and scripts.
+	Guide = 35,
+	Shop = 42,
+	ViewMap = 48,
+	JumpLeft = 49,
+	JumpRight = 51,
+	Magic = 57,
 	Pause = 200,
 	Mute,
 	GameSpeed = 203,
-	OpenTrainer
+	OpenTrainer,
+	PauseMenu
 };
 
 class Controls

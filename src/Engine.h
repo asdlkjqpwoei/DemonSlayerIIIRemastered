@@ -2,6 +2,7 @@
 #include "Symbols.h"
 #include "Config.h"
 #include "Tables.h"
+#include "Trainer.h"
 #include <tuple>
 #include <algorithm>
 #include <array>
@@ -125,7 +126,9 @@ struct Object
 enum class SpriteMotion
 {
 	Articulated,
+	Attachment,
 	Effect,
+	Hero,
 	Rigid,
 	Scenery
 };
@@ -190,8 +193,9 @@ struct CombatSettings
 {
 	bool OneHit = false;
 	bool Invincible = false;
-	int Movement = 100;
+	int Movement = CombatRules::DefaultMovementPercent;
 	int Attack = 100;
+	bool FreeMagic = false;
 
 	bool operator==(const CombatSettings&) const = default;
 };
@@ -202,15 +206,16 @@ class Engine
 		explicit Engine(Desktop& InHost);
 
 		void Boot();
+		bool CanOpenPauseMenu();
 		void Exercise();
 		void ExerciseCombat();
+		void ExerciseCombatSave();
 		void ExerciseHints();
 		void ExerciseTitle(bool Saved);
 		bool FinishedIntro();
 		bool InStory();
 		void Key(int Code, bool Down);
 		void RecordPose(GameValue Actor, const PoseTiming& Timing);
-		void Reward(int Action);
 		void UseController(bool Enabled);
 		void Validate(bool Strict);
 		void WaitForTick(GameValue Started, GameValue Interval);
@@ -230,6 +235,15 @@ class Engine
 		void ApplyCombat(const CombatSettings& Settings);
 		int HeroFrameTicks(GameValue Hero, GameValue State);
 		GameValue MovementDistance(GameValue Hero, GameValue State, GameValue Step);
+
+		void ClearWeaponEdits(GameValue Slot);
+		bool EditEquipment(TrainerField Option, int Slot, int Index, int Value);
+		bool GrantItem(int Item, int Quantity);
+		TrainerSheet InspectTrainer(TrainerSelection& Selection);
+		void RefreshEnchantments(GameValue Session);
+
+		void ReadEquipmentSave(GameValue Session, GameValue Cells, GameValue Used);
+		void WriteEquipmentSave(GameValue Session, GameValue Cells, GameValue Used);
 
 		GameValue String(const Wide& Content);
 		Wide ToString(GameValue Ref);
@@ -428,11 +442,26 @@ class Engine
 		void Store(const Wide& Name, const RecordFile& File);
 		void UpdateStory();
 
+		GameValue EditableSession();
+		int EnchantmentStrength(GameValue Session, int Slot, int Socket, int Skill);
+		void RefreshWeaponText(GameValue Session, GameValue Variant);
+		void SetWeaponRank(GameValue Session, int Slot, int Rank);
+		void SetWeaponSpell(GameValue Session, GameValue Variant, int Spell);
+		Wide TrainerLabel(GameValue Session, int Group, int Index);
+
+		void CheckCoinPrompts(GameValue Session);
 		void CheckContact(GameValue Session, GameValue Hero);
 		void CheckControls(GameValue Session, GameValue Hero);
+		void CheckDrops(GameValue Session, GameValue Hero, GameValue Enemy);
+		void CheckEquipment(GameValue Session, GameValue Hero);
+		void CheckEquipmentSave(GameValue Session);
 		void CheckGlyphs();
+		void CheckMagic(GameValue Session, GameValue Hero);
+		void CheckMenuExit(GameValue Session);
+		void CheckStageExits(GameValue Session);
 		void CheckTutorial(GameValue Session, GameValue Font, bool Controller);
 		void ExerciseKey(GameValue Session, int Source, int Ticks = 1);
+		void WriteTestCheckpoint(GameValue Session);
 
 	private:
 		friend class Frame;
@@ -443,6 +472,7 @@ class Engine
 		int AnimationRemainder = 0;
 		int MovementRemainder = 0;
 		int LastRate = 100;
+		std::map<int, std::array<EnchantmentOverride, 3>> SocketEdits;
 
 		std::vector<uint8_t> Ready;
 		std::vector<GameValue> Globals;

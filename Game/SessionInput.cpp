@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "SessionInput.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
@@ -14,10 +15,9 @@ GameValue GameSessionLogic::IsHeld(Engine& Runtime, GameValue Self, GameValue Ke
 GameValue GameSessionLogic::KeyIndex(Engine& Runtime, GameValue KeyCode)
 {
 	Frame Scope(Runtime, Kind::GameSession, __FUNCTION__);
-	// Indices match the bit positions used by the combat and inventory update routines.
-	static constexpr std::array<int, 21> Keys = {
-		-1982, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', -1, -2, -3, -4, -6, -7, -5, '#', '*', -11};
-	std::array<int, 21>::const_iterator Found = std::find(Keys.begin(), Keys.end(), KeyCode);
+	static constexpr std::array<int, 15> Keys = {
+		-1982, ViewMap, JumpLeft, JumpRight, Magic, Up, Down, Left, Right, Confirm, Back, Attack, Guide, Shop, -11};
+	std::array<int, Keys.size()>::const_iterator Found = std::find(Keys.begin(), Keys.end(), KeyCode);
 	return Found == Keys.end() ? -1 : GameValue(Found - Keys.begin());
 }
 
@@ -143,7 +143,7 @@ void SessionInput::ClearKeys()
 
 bool SessionInput::Confirm() const
 {
-	return Held(-6) || Held(-5) || Held('5');
+	return Held(-6) || Held(-5);
 }
 
 bool SessionInput::Held(GameValue Key) const
@@ -231,9 +231,9 @@ void SessionInput::Dispatch()
 		case 27:
 		{
 			if (Runtime.Field(Field(FieldId::GameSessionStageModel), FieldId::StageDataModelIndex) == 49 &&
-				!Counter(74) && Held('0'))
+				!Counter(74) && Held(ActionCode::ViewMap))
 			{
-				Release('0');
+				Release(ActionCode::ViewMap);
 				GameSessionLogic::BeginScreenTransition(Runtime, Session);
 				Runtime.SetAt(Field(FieldId::ProgressDataMessageValues), 0, 0);
 			}

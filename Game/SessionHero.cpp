@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
 
@@ -326,40 +327,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 		}
 	}
 
-	for (GameValue Index = 0; Index < Runtime.Length(Runtime.Field(Self, FieldId::ProgressDataHitModifiers));
-		Index = IntMath::Add(Index, 1))
-	{
-		Runtime.SetAt(Runtime.Field(Self, FieldId::ProgressDataHitModifiers), Index, 0);
-	}
-
-	for (GameValue Index2 = 0; Index2 < 3; Index2 = IntMath::Add(Index2, 1))
-	{
-		const GameValue UpgradeRows2 = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-		const GameValue HeroEntry5 = Runtime.At(UpgradeRows2,
-			Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
-
-		if (Runtime.At(HeroEntry5, IntMath::Add(3, IntMath::ShiftLeft(Index2, 1))) > 0)
-		{
-			const GameValue HitModifiers = Runtime.Field(Self, FieldId::ProgressDataHitModifiers);
-			const GameValue UpgradeRows3 = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-			const GameValue HeroEntry6 = Runtime.At(UpgradeRows3,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
-			const GameValue UpdateHeroStep = Runtime.Divide(
-				Runtime.At(HeroEntry6, IntMath::Add(IntMath::Add(3, IntMath::ShiftLeft(Index2, 1)), 1)), 3);
-			const GameValue HitModifierEntry = Runtime.At(HitModifiers, UpdateHeroStep);
-			const GameValue DialogEvents = Runtime.Field(Self, FieldId::ProgressDataDialogEvents);
-			const GameValue UpgradeRows = Runtime.Field(Self, FieldId::SessionTablesUpgradeRows);
-			const GameValue HeroEntry7 = Runtime.At(UpgradeRows,
-				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorUpgradeCategory));
-			Runtime.SetAt(HitModifiers,
-				UpdateHeroStep,
-				IntMath::Add(HitModifierEntry,
-					Runtime.At(
-						Runtime.At(DialogEvents,
-							Runtime.At(HeroEntry7, IntMath::Add(IntMath::Add(3, IntMath::ShiftLeft(Index2, 1)), 1))),
-						1)));
-		}
-	}
+	Runtime.RefreshEnchantments(Self);
 
 	if (Runtime.At(Runtime.Field(Self, FieldId::ProgressDataMessageValues), 0) != 0)
 	{
@@ -391,8 +359,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 								Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
 							Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
 							Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 1);
-							GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-							GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+							GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 							GameSessionLogic::SetTransition(Runtime, Self, 2, 16, 2);
 							Runtime.SetField(Self, FieldId::AnimationLibrarySelectedStage, 1);
 						}
@@ -616,8 +583,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 								IntMath::Add(Runtime.Field(Hero2, FieldId::StageDataScriptOffset), 3));
 						}
 
-						GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-						GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+						GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 					}
 				}
 				else
@@ -678,8 +644,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 						DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
 						Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
 						Runtime.SetField(Self, FieldId::ProgressDataItemEnabled, 1);
-						GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-						GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+						GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 						GameSessionLogic::SetTransition(Runtime, Self, 2, 16, 2);
 						Runtime.SetField(Self, FieldId::AnimationLibrarySelectedStage, 1);
 					}
@@ -899,8 +864,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 							IntMath::Add(Runtime.Field(Hero2, FieldId::StageDataScriptOffset), 3));
 					}
 
-					GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-					GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+					GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 				}
 			}
 			else
@@ -1115,8 +1079,7 @@ void GameSessionLogic::UpdateHero(Engine& Runtime, GameValue Self)
 					Runtime.SetField(Hero3,
 						FieldId::StageDataScriptOffset,
 						IntMath::Add(Runtime.Field(Hero3, FieldId::StageDataScriptOffset), 3));
-					GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-					GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+					GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 				}
 			}
 

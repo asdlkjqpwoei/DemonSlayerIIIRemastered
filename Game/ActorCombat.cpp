@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "ActorScript.h"
 #include "Symbols.h"
 #include "IntegerMath.h"
@@ -90,8 +91,7 @@ void GameSessionLogic::ApplyAttackReaction(
 								  0),
 					0,
 					int16_t(0));
-				GameSessionLogic::SetKeyState(Runtime, Self, 55, 0);
-				GameSessionLogic::SetKeyState(Runtime, Self, 57, 0);
+				GameSessionLogic::SetKeyState(Runtime, Self, ActionCode::Magic, 0);
 			}
 		}
 

@@ -21,16 +21,59 @@ FallbackFont,宋体
 LibraryNotice,Handled 
 LibraryNotice2,Error
 LibraryNotice3,Failed
-TrainerTitle,战斗修改器
-TrainerSubtitle,仅本次运行有效
+TrainerTitle,修改器
+TrainerSubtitle,战斗开关和倍率仅本次运行有效
 TrainerKill,一击必杀
 TrainerDefense,无敌
 TrainerRun,移动速度
-TrainerAttack,武器攻速
+TrainerAttack,攻击动作倍率
 TrainerOn,开启
 TrainerOff,关闭
 TrainerReset,恢复默认
 TrainerClose,返回游戏
-TrainerHint,上下选择    左右调整    Esc 返回
+TrainerHint,{JumpLeft} / {JumpRight} 切页　↑ ↓ 选择　← → 调整　{Accept} 确认　Esc 返回
 TrainerBadge,  ·  修改器
 TrainerShortcut,  ·  2 修改器
+TrainerCombat,战斗
+TrainerWeapon,武器
+TrainerSockets,附魔
+TrainerGrant,发放
+TrainerFreeMagic,武器魔法零消耗
+TrainerUnavailable,请进入可操作的游戏场景
+TrainerEquipped,已装备
+TrainerBackpack,背包
+TrainerPower,基础攻击力
+TrainerRank,武器等级
+TrainerMastery,熟练度
+TrainerSpeed,攻击速度
+TrainerSpell,武器魔法
+TrainerCritical,暴击率
+TrainerMultiplier,暴击伤害
+TrainerFast,快
+TrainerMedium,中
+TrainerSlow,慢
+TrainerSpeedPrefix,速度
+TrainerCriticalText,%暴击，
+TrainerSocket,附魔槽
+TrainerStrength,效果值
+TrainerEmpty,无附魔
+TrainerLocked,未开启
+TrainerNoSkill,先选附魔
+TrainerItem,道具
+TrainerKind,类别
+TrainerName,名称
+TrainerAmount,数量
+TrainerReceive,确认发放
+TrainerReceived,已发放
+TrainerFull,已达上限
+TrainerOwned,持有
+TrainerCapacity,还可发放
+TrainerBusy,请在施法结束后切换魔法
+TrainerSaved,随游戏存档
+TrainerShared,同名武器共用 · 随游戏存档
+TrainerEnchantHint,选择附魔会自动提升所需武器等级
+TrainerSocketHint,当前武器的效果值 · 随游戏存档
+TrainerPotionHint,获得后立即使用
+TrainerEditHint,输入数字　Enter 确定　Esc 取消
+TrainerSmallHint,{JumpLeft} / {JumpRight} 切页　{Accept} 确认　Esc 返回
+TrainerRange,可输入

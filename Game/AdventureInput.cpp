@@ -1,4 +1,5 @@
 #include "Logic.h"
+#include "Controls.h"
 #include "SessionInput.h"
 #include "IntegerMath.h"
 #include <algorithm>
@@ -6,7 +7,7 @@
 
 void SessionInput::Attack()
 {
-	bool Pressed = Held('5') || Held(-5);
+	bool Pressed = Held(-5);
 	GameValue State = ActorState();
 
 	if (State == 12 || State == 19)
@@ -24,7 +25,6 @@ void SessionInput::Attack()
 	// Interaction prompts consume the attack before it reaches the combo state.
 	if (Counter(37) == 1 || Counter(28) == 1 || Counter(49) == 1)
 	{
-		Release('5');
 		Release(-5);
 
 		if (Counter(37) == 1)
@@ -242,27 +242,26 @@ void SessionInput::HandleDefeat()
 
 void SessionInput::HandleMovement()
 {
-	if (Held('2') || Held(-1))
+	if (Held(-1))
 	{
-		Release('2');
 		Release(-1);
 		Jump(false);
 	}
 
-	if (Held('1') || Held('3'))
+	if (Held(ActionCode::JumpLeft) || Held(ActionCode::JumpRight))
 	{
 		Jump(true);
 		GameValue Direction = Runtime.Field(Hero(), FieldId::StageDataMovementState);
-		Runtime.SetField(Hero(), FieldId::StageDataMovementState, (Direction & 3) | (Held('3') ? 8 : 4));
-		Release('1');
-		Release('3');
+		Runtime.SetField(
+			Hero(), FieldId::StageDataMovementState, (Direction & 3) | (Held(ActionCode::JumpRight) ? 8 : 4));
+		Release(ActionCode::JumpLeft);
+		Release(ActionCode::JumpRight);
 	}
 
-	if (Held(-2) || Held('8'))
+	if (Held(-2))
 	{
 		SetFlag(16, true);
 		Release(-2);
-		Release('8');
 	}
 
 	if (ActorState() == 15 && Flag(5))
@@ -270,9 +269,9 @@ void SessionInput::HandleMovement()
 		return;
 	}
 
-	bool Left = Held('4') || Held(-3);
+	bool Left = Held(-3);
 
-	if (Left || Held('6') || Held(-4))
+	if (Left || Held(-4))
 	{
 		GameValue Direction = Runtime.Field(Hero(), FieldId::StageDataHitState);
 		Runtime.SetField(Hero(), FieldId::StageDataHitState, (Direction & 3) | (Left ? 4 : 8));
@@ -369,9 +368,9 @@ void SessionInput::HandlePauseMenu()
 
 void SessionInput::HandleShortcuts()
 {
-	if (Held(-6))
+	if (Held(ActionCode::Confirm))
 	{
-		Release(-6);
+		ClearKeys();
 		GameSessionLogic::ConfigureMapObject(Runtime, Session);
 		SetField(FieldId::GameSessionMenuOpen, 1);
 		ChangeScreen(2);
@@ -379,11 +378,12 @@ void SessionInput::HandleShortcuts()
 		GameSessionLogic::ResetMenus(Runtime, Session);
 		GameSessionLogic::StopMusic(Runtime, Session);
 		Runtime.SetAt(Runtime.At(Runtime.At(Field(FieldId::GameSessionMenuSelections), 0), 0), 0, 4);
+		return;
 	}
 
-	if (Held('0'))
+	if (Held(ActionCode::ViewMap))
 	{
-		Release('0');
+		Release(ActionCode::ViewMap);
 		GameSessionLogic::ConfigureStageMarker(Runtime, Session);
 		LocatePlayer();
 		GameSessionLogic::ConfigureMapObject(Runtime, Session);
@@ -405,15 +405,15 @@ void SessionInput::HandleShortcuts()
 		Runtime.SetAt(Field(FieldId::GameSessionOverlayTimers), 0, 0);
 	}
 
-	if (Runtime.At(Field(FieldId::SessionTablesInventory), 0) == 1 && Held('*'))
+	if (Runtime.At(Field(FieldId::SessionTablesInventory), 0) == 1 && Held(ActionCode::Shop))
 	{
-		Release('*');
+		Release(ActionCode::Shop);
 		GameSessionLogic::OpenMenuPage(Runtime, Session);
 	}
 
-	if (Held('#'))
+	if (Held(ActionCode::Guide))
 	{
-		Release('#');
+		Release(ActionCode::Guide);
 		GameValue Status = Runtime.At(Field(FieldId::SessionTablesRewardRows), 0);
 
 		if (Runtime.At(Status, 3) >= Runtime.At(Status, 2))
@@ -574,36 +574,20 @@ void SessionInput::LocatePlayer()
 
 void SessionInput::UseSkill()
 {
-	if (!Held('9') && !Held('7'))
+	if (!Held(ActionCode::Magic))
 	{
 		return;
 	}
 
 	constexpr std::array<int, 9> Ready = {0, 1, 2, 3, 7, 10, 12, 17, 19};
 
-	if (std::ranges::find(Ready, ActorState()) == Ready.end() || Counter(6) < 0)
+	if (std::ranges::find(Ready, ActorState()) == Ready.end() || !GameSessionLogic::TryCastMagic(Runtime, Session))
 	{
 		return;
 	}
 
 	GameValue Variant = Runtime.Field(Hero(), FieldId::StageDataVariantIndex);
 	GameValue Skill = Runtime.At(Field(FieldId::ProgressDataHeroAttributes), Variant);
-
-	if (Counter(6) == 0)
-	{
-		GameValue Energy = Runtime.Field(Hero(), FieldId::BattleActorEnergy);
-		GameValue Cost = GameSessionLogic::TierPercent(Runtime, Runtime.At(Skill, 12));
-
-		if (Runtime.At(Energy, 0) < Cost)
-		{
-			return;
-		}
-
-		if (Field(FieldId::AnimationLibraryStageIndex))
-		{
-			Runtime.SetAt(Energy, 0, IntMath::Subtract(Runtime.At(Energy, 0), Cost));
-		}
-	}
 
 	switch (Runtime.At(Skill, 4))
 	{
@@ -614,8 +598,7 @@ void SessionInput::UseSkill()
 		}
 		case 1:
 		{
-			Release('7');
-			Release('9');
+			Release(ActionCode::Magic);
 			ChangeAction(22);
 			break;
 		}

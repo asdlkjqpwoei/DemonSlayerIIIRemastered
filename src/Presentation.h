@@ -26,6 +26,8 @@ struct SpritePose
 	std::vector<SpritePart> Parts;
 	std::shared_ptr<const PoseTransition> Transition;
 	PoseTiming Timing;
+	int DeltaX = 0;
+	int DeltaY = 0;
 	bool Continuous = false;
 	bool Articulated = false;
 };

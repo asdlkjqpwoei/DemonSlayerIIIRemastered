@@ -16,7 +16,7 @@ def Emit(Output, FileName, Lines):
 
 
 def Quote(Text):
-    Plain = re.sub(r"\{(?:Accept|Attack|Back|FastForward|Skip|Left|Right|Down|Up|Digit[0-9]|Star|Hash|Confirm)\}", "", Text)
+    Plain = re.sub(r"\{(?:Accept|Attack|Back|FastForward|Skip|Left|Right|Down|Up|JumpLeft|JumpRight|Magic|ViewMap|Shop|Guide|Confirm|PauseMenu)\}", "", Text)
 
     if "{" in Plain or "}" in Plain:
         raise ValueError(f"Unknown or malformed control placeholder in {Text!r}")

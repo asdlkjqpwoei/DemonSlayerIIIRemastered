@@ -157,28 +157,6 @@ void Engine::RecordPose(GameValue Actor, const PoseTiming& Timing)
 	Host.Video.RecordPose(Actor, Timing);
 }
 
-void Engine::Reward(int Action)
-{
-	if (Action != 3 || !Canvas)
-	{
-		return;
-	}
-
-	const GameValue Session = Field(Canvas, FieldId::GameCanvasSession);
-
-	if (!Session)
-	{
-		return;
-	}
-
-	const GameValue Progress = Field(Session, FieldId::GameSessionMode);
-
-	if (Progress && Length(Progress) > 0 && At(Progress, 0) == 7)
-	{
-		GameSessionLogic::GrantBonus(*this, Session, 1);
-	}
-}
-
 void Engine::UseController(bool Enabled)
 {
 	if (ControllerHints == Enabled)
@@ -211,18 +189,18 @@ void Engine::Validate(bool Strict)
 	{
 		Host.Log(L"Mode " + std::to_wstring(At(Progress, 0)) + L" coins " + std::to_wstring(At(Money, 0)) + L" story " +
 			std::to_wstring(At(At(Access, 0), 3)) + L" level " + std::to_wstring(At(At(Access, 7), 3)));
-		Ok = At(At(Access, 0), 3) == 1 && At(At(Access, 7), 3) == 1 &&
-			At(Money, 0) >= RewardRules::SmallPurse + RewardRules::LargePurse + RewardRules::StageCoinPickup;
+		const GameValue Balance = At(Money, 0);
+		Ok = At(At(Access, 0), 3) == 1 && At(At(Access, 7), 3) == 1 && Balance >= RewardRules::StartingGold;
 
 		if (Strict)
 		{
+			WriteTestCheckpoint(State);
 			Stores.clear();
 			GameSessionLogic::SaveGame(*this, State);
 			GameSessionLogic::LoadGame(*this, State);
 			GameValue Loaded = Field(Field(State, FieldId::GameSessionHero), FieldId::HeroStatsWallet);
 			Host.Log(L"Restored balance " + std::to_wstring(At(Loaded, 0)));
-			Ok =
-				Ok && At(Loaded, 0) == RewardRules::SmallPurse + RewardRules::LargePurse + RewardRules::StageCoinPickup;
+			Ok = Ok && At(Loaded, 0) == Balance;
 		}
 	}
 	else

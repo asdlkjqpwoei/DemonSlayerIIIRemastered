@@ -2,6 +2,21 @@
 #include "Desktop.h"
 #include "Symbols.h"
 
+bool Engine::CanOpenPauseMenu()
+{
+	const GameValue Session = Canvas ? Field(Canvas, FieldId::GameCanvasSession) : 0;
+
+	if (!Session || !Field(Session, FieldId::GameSessionMode) || !Field(Session, FieldId::GameSessionScreen) ||
+		!FinishedIntro())
+	{
+		return false;
+	}
+
+	const GameValue Counters = Field(Session, FieldId::SessionTablesCounters);
+	// A modal message uses Back even when the underlying adventure screen is still active.
+	return Counters && !At(Counters, 44);
+}
+
 bool Engine::FinishedIntro()
 {
 	GameValue Session = Field(Canvas, FieldId::GameCanvasSession);
@@ -93,7 +108,7 @@ void Engine::UpdateStory()
 
 	if (StoryTicks % Period == 0)
 	{
-		StoryKey = SkipStory && StoryTicks % 16 == 0 ? Digit0 : Attack;
+		StoryKey = SkipStory && StoryTicks % 16 == 0 ? ViewMap : Attack;
 		Key(StoryKey, true);
 	}
 

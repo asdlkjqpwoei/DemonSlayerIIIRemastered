@@ -60,12 +60,6 @@ void GameSessionLogic::InitializeGameSession(Engine& Runtime, GameValue Self, Ga
 	Runtime.SetField(Self, FieldId::GameSessionCurrentTrack, -1);
 	Runtime.SetField(Self, FieldId::GameSessionConfiguration, Runtime.Array(Kind::ArrayOfInt, 34));
 	Runtime.Fill(Runtime.Array(Kind::ArrayOfInt, 5), 0, {1200000, 1200000, 1200000, 1200000, 1200000});
-	Runtime.SetField(Self, FieldId::GameSessionScoreText, Runtime.Intern(GameMessages::SlayerAppInitializeLabel));
-	Runtime.SetField(Self, FieldId::GameSessionMenuState, 0);
-	Runtime.SetField(Self, FieldId::GameSessionMenuActions, Runtime.LoadTable(GameTables::GameSessionMenuActions));
-	Runtime.SetField(Self, FieldId::GameSessionScoreEditing, 0);
-	Runtime.SetField(Self, FieldId::GameSessionScoreConfirmed, 1);
-	Runtime.SetField(Self, FieldId::GameSessionDialogSelection, Runtime.Array(Kind::ArrayOfInt, 3));
 	Runtime.SetField(Self, FieldId::GameSessionInitialSelection, -1);
 	Runtime.SetField(Self, FieldId::GameSessionCanvas, GameCanvas);
 	const GameValue InventoryObject = Runtime.Field(Self, FieldId::GameSessionInventoryObject);
@@ -216,8 +210,7 @@ void GameSessionLogic::PauseForHiddenCanvas(Engine& Runtime, GameValue Self)
 		default:
 		{
 			if (Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0) != 29 &&
-				Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) != 31 &&
-				Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) != 34)
+				Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 0) != 31)
 			{
 				Runtime.SetField(
 					Self, FieldId::GameSessionReturnMode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 0));

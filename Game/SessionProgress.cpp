@@ -6,7 +6,7 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 50) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -1) == 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -1) == 1)
 	{
 		GameSessionLogic::ClearKeys(Runtime, Self);
 
@@ -15,16 +15,9 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 			return;
 		}
 
-		if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 2)
+		if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 4)
 		{
-			Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 1);
-		}
-		else
-		{
-			if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 4)
-			{
-				Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 3);
-			}
+			Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 3);
 		}
 
 		const GameValue RewardRows = Runtime.Field(Self, FieldId::SessionTablesRewardRows);
@@ -53,7 +46,7 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 		return;
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 56) == 1 || GameSessionLogic::IsHeld(Runtime, Self, -2) == 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -2) == 1)
 	{
 		GameSessionLogic::ClearKeys(Runtime, Self);
 
@@ -62,16 +55,9 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 			return;
 		}
 
-		if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 1)
+		if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 3)
 		{
-			Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 2);
-		}
-		else
-		{
-			if (Runtime.Field(Self, FieldId::SessionTablesRewardIndex) == 3)
-			{
-				Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 4);
-			}
+			Runtime.SetField(Self, FieldId::SessionTablesRewardIndex, 4);
 		}
 
 		const GameValue RewardRows = Runtime.Field(Self, FieldId::SessionTablesRewardRows);
@@ -100,8 +86,7 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 		return;
 	}
 
-	if (GameSessionLogic::IsHeld(Runtime, Self, 53) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 &&
-		GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
+	if (GameSessionLogic::IsHeld(Runtime, Self, -6) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -5) != 1)
 	{
 		if (GameSessionLogic::IsHeld(Runtime, Self, -7) != 1 && GameSessionLogic::IsHeld(Runtime, Self, -11) != 1)
 		{
@@ -119,16 +104,6 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 			if (RewardIndex == 0 || RewardIndex == 7)
 			{
 				Runtime.SetField(Self, FieldId::GameSessionMenuOpen, 0);
-				const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
-				DrawingContextLogic::PushState(
-					Runtime, Mode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 1));
-				const GameValue Screen = Runtime.Field(Self, FieldId::GameSessionScreen);
-				DrawingContextLogic::PushByteState(
-					Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
-				return;
-			}
-			else if (RewardIndex == 1 || RewardIndex == 2)
-			{
 				const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
 				DrawingContextLogic::PushState(
 					Runtime, Mode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 1));
@@ -193,15 +168,6 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 					DrawingContextLogic::PushState(Runtime, Runtime.Field(Self, FieldId::GameSessionMode), 7);
 					DrawingContextLogic::PushByteState(Runtime, Runtime.Field(Self, FieldId::GameSessionScreen), 0);
 				}
-				else if (RewardIndex == 1 || RewardIndex == 2)
-				{
-					const GameValue Mode = Runtime.Field(Self, FieldId::GameSessionMode);
-					DrawingContextLogic::PushState(
-						Runtime, Mode, Runtime.At(Runtime.Field(Self, FieldId::GameSessionMode), 1));
-					const GameValue Screen = Runtime.Field(Self, FieldId::GameSessionScreen);
-					DrawingContextLogic::PushByteState(
-						Runtime, Screen, Runtime.At(Runtime.Field(Self, FieldId::GameSessionScreen), 1));
-				}
 				else if (RewardIndex == 3 || RewardIndex == 4)
 				{
 					Runtime.SetAt(Runtime.Field(Self, FieldId::SessionTablesCounters), 72, int16_t(0));
@@ -234,6 +200,12 @@ void GameSessionLogic::ApplyReward(Engine& Runtime, GameValue Self)
 void GameSessionLogic::GrantBonus(Engine& Runtime, GameValue Self, GameValue Index)
 {
 	Frame Scope(Runtime, Self, __FUNCTION__);
+
+	// Keep the resource row IDs stable for map objects and checkpoints.
+	if (Index == 1 || Index == 2)
+	{
+		return;
+	}
 
 	GameValue Matches = 0;
 
@@ -813,6 +785,8 @@ void GameSessionLogic::SaveGame(Engine& Runtime, GameValue Self)
 		GameSessionLogic::ExperienceForNextLevel(Runtime,
 			Runtime.At(
 				Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorProgressValues), 0)));
+
+	Runtime.ReadEquipmentSave(Self, SaveGameCells, Index54);
 }
 
 void GameSessionLogic::StartGame(Engine& Runtime, GameValue Self)
@@ -862,7 +836,9 @@ void GameSessionLogic::StartGame(Engine& Runtime, GameValue Self)
 		Runtime.At(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorEnergy), 1));
 	Runtime.SetAt(
 		Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::BattleActorProgressValues), 0, 1);
-	Runtime.SetAt(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::HeroStatsWallet), 0, 6000);
+	Runtime.SetAt(Runtime.Field(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::HeroStatsWallet),
+		0,
+		RewardRules::StartingGold);
 	Runtime.SetField(Runtime.Field(Self, FieldId::GameSessionHero), FieldId::StageDataFacing, 1);
 
 	for (GameValue Index = 0; Index < Runtime.Length(Runtime.Field(Self, FieldId::SessionTablesUpgradeRows));
@@ -1101,4 +1077,6 @@ void GameSessionLogic::StartGame(Engine& Runtime, GameValue Self)
 			}
 		}
 	}
+
+	Runtime.ReadEquipmentSave(Self, 0, 0);
 }
